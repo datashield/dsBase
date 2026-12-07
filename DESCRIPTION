@@ -78,7 +78,9 @@ Imports:
     glue
 Suggests:
     spelling,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),    
+    statbarnR
+Roxygen: list(roclets = c("rd", "namespace", "statbarnR::statbarn_roclet"))
 Encoding: UTF-8
 Language: en-GB
 Config/testthat/edition: 3
