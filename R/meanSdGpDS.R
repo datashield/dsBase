@@ -35,7 +35,7 @@ meanSdGpDS <- function (x, index){
   FUN.var <- function(x)  {stats::var(x,na.rm=TRUE)}
 
   #Strip missings from both X and INDEX
-  analysis.matrix<-cbind(X,INDEX)
+  analysis.matrix<-data.frame(X,INDEX)
   
   data.complete<-stats::complete.cases(analysis.matrix)
   
