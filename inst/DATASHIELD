@@ -68,6 +68,7 @@ AssignMethods:
     absDS,
     asCharacterDS,
     asDataFrameDS,
+    scaleDS,
     roundDS,
     dateDS,
     asDataMatrixDS,
