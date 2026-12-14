@@ -22,6 +22,21 @@
 #' @author Amadou Gaye, Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
+#' @statbarnClass Frequencies @ Histogram
+#' @hasRiskEvaluation ClassDisclosure: Suppression @ nfilter.levels.density
+#' @hasRiskEvaluation ClassDisclosure: Noise @ nfilter.kNN
+#' @hasRiskEvaluation Differencing: Noise @ nfilter.kNN
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.kNN
+#'
+#' @hasRiskEvaluation ClassDisclosure: Suppression @ nfilter.levels.density
+#' @hasRiskEvaluation ClassDisclosure: Noise @ nfilter.noise
+#' @hasRiskEvaluation Differencing: Noise @ nfilter.noise
+#' @hasRiskEvaluation LowCount: Noise @ nfilter.noise
+#'
+#' @hasRiskEvaluation ClassDisclosure: Suppression @ nfilter.levels.density
+#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
+#'
 #' @export
 #'
 histogramDS2 <- function (x, num.breaks, min, max, method.indicator, k, noise){
