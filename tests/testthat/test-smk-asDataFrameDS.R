@@ -45,3 +45,7 @@ test_that("simple asDataFrameDS", {
 
 context("asDataMatrixDS::smk::shutdown")
 context("asDataMatrixDS::smk::done")
+
+test_that("asDataFrameDS errors when the object does not exist", {
+  expect_error(asDataFrameDS("absent"), "does not exist")
+})

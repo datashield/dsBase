@@ -13,13 +13,7 @@
 #' @export
 asDataFrameDS <- function (x.name){
   
-  if(is.character(x.name)){
-    x<-eval(parse(text=x.name), envir = parent.frame())
-    
-  }else{
-    studysideMessage<-"ERROR: x.name must be specified as a character string"
-    stop(studysideMessage, call. = FALSE)
-  }
+  x <- .loadServersideObject(x.name)
   
   output <- data.frame(x)
   
