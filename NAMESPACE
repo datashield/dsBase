@@ -2,6 +2,7 @@
 
 export(absDS)
 export(asCharacterDS)
+export(asDataFrameDS)
 export(asDataMatrixDS)
 export(asFactor1DS)
 export(asFactor2DS)
