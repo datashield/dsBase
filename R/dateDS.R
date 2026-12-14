@@ -77,33 +77,10 @@ dateDS <- function(x=NULL, type=NULL,
   for (i in seq_along(x)) {
     element <- x[i]
     
-    # Each element must be a single string
-    if (!is.character(element) || length(element) != 1) stop(error_message, call. = FALSE)
+    inputs[[i]] <- .loadServersideObject(element)
     
-    # Check if it is a df$col reference
-    if (grepl("\\$", element, perl = TRUE)) {
-      parts <- strsplit(element, "\\$", perl = TRUE)[[1]]
-      
-      # Validate both parts
-      if (length(parts) != 2 || !nzchar(parts[1]) || !nzchar(parts[2])) stop(error_message, call. = FALSE)
-      
-      # Try to get the dataframe
-      df <- tryCatch(get(parts[1]), error = function(e) NULL)
-      if (is.null(df)) stop(error_message, call. = FALSE)
-      
-      # Check that column exists
-      if (!(parts[2] %in% names(df))) stop(error_message, call. = FALSE)
-      
-      # Save the column values in the list
-      inputs[[i]] <- df[[parts[2]]]
-      common_df <- parts[1]
-      
-    } else {
-      # It's a plain object, just get it
-      obj <- tryCatch(get(element), error = function(e) NULL)
-      if (is.null(obj)) stop(error_message, call. = FALSE)
-      
-      inputs[[i]] <- obj
+    if (grepl("$", element, fixed = TRUE)) {
+      common_df <- strsplit(element, "$", fixed = TRUE)[[1]][1]
     }
   }
   
@@ -178,7 +155,7 @@ dateDS <- function(x=NULL, type=NULL,
     return(result)
   } else {
     # Assign to common_df as a new column
-    df <- get(common_df)
+    df <- .loadServersideObject(common_df)
     df[[newobj]] <- result
     return(df)
   }
