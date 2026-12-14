@@ -17,14 +17,14 @@ elements (and only the non-disclosive elements) of a specified serverside glm
 and its corresponding summary_glm object.
 }
 \description{
-returns the non-disclosive elements to the clientside of a 
+returns the non-disclosive elements to the clientside of a
 glm object and the corresponding object holding the output
 of summary(glm object) on the serverside.
 }
 \details{
 Serverside aggregate function called by ds.glmSummary.
 ds.glmSummary first calls glmSummaryDS.ag to create a glm_summary
-object on the serverside based on applying native R's summary.glm() to a  
+object on the serverside based on applying native R's summary.glm() to a
 serverside glm object previously created by ds.glmSLMA. Then it calls
 glmSummaryDS.ag to return to the clientside all of the non-disclosive
 elements (and only the non-disclosive elements) of the serverside glm
@@ -34,4 +34,41 @@ and its corresponding summary_glm object.
 Paul Burton for DataSHIELD Development Team (20/7/20)
 
 Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+}
+\section{Statbarn framework}{
+
+	\itemize{
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+CorrelationCoefficients
+
+
+Correlation coefficients are statistical measures that quantify the relationship between two or more variables. This includes measures such as regression estimates, as well as single statistics such as Pearsons r, Spearmanss rank correlation coefficient (p) and Kendalls rank correlation coefficient tau.
+}
+		\itemize{ \item \strong{Statistical Term: }
+General Linear Model
+
+
+Models a continuous outcome as a linear combination of predictor variables.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowDegreesOfFreedom
+
+
+The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+Additional Automated Method Used
+
+
+This has multiple descriptions and a naming convention or generalisation may be required
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Suppression
+
+
+Sensitive cells or values are deliberately withheld or hidden to prevent disclosure risk.
+}
+	}
 }

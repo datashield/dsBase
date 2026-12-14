@@ -29,13 +29,19 @@
 #' of \code{ds.table}. Fully specified by <exclude> argument of \code{ds.table}
 #' @param useNA.transmit for information see help on <useNA> argument
 #' of \code{ds.table}. Fully specified by <useNA> argument of \code{ds.table}
-#' @param force.nfilter.transmit for information see help on <force.nfilter> argument 
+#' @param force.nfilter.transmit for information see help on <force.nfilter> argument
 #' of \code{ds.table}. Fully specified by <force.nfilter> argument of \code{ds.table}
 #' @return For information see help for \code{ds.table}
 #' @author Paul Burton for DataSHIELD Development Team, 13/11/2019
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass Frequencies @ Cross Tabs
+#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
+#'
 #' @export
-tableDS<-function(rvar.transmit, cvar.transmit, stvar.transmit, rvar.all.unique.levels.transmit, cvar.all.unique.levels.transmit, 
+tableDS<-function(rvar.transmit, cvar.transmit, stvar.transmit, rvar.all.unique.levels.transmit, cvar.all.unique.levels.transmit,
                   stvar.all.unique.levels.transmit, exclude.transmit, useNA.transmit, force.nfilter.transmit){
 
 
@@ -60,7 +66,7 @@ force.nfilter.active<-as.numeric(force.nfilter.transmit)
 
 	if(force.nfilter.active<nfilter.tab)
 	{
-	return.message<-paste0("Failed: if force.nfilter is non-null it must be >= to nfilter.tab i.e.",nfilter.tab)  
+	return.message<-paste0("Failed: if force.nfilter is non-null it must be >= to nfilter.tab i.e.",nfilter.tab)
 	stop(return.message, call. = FALSE)
 	}
 }
@@ -143,7 +149,7 @@ test.outobj<-table(rvar,cvar,stvar,exclude="NaN",useNA="no")
 numcells<-length(test.outobj)
 
 	for (cell in 1:numcells)
-	{ 
+	{
 		if(test.outobj[cell]>0&&test.outobj[cell]<nfilter.tab)
 		{
 		counts.valid<-FALSE
@@ -152,10 +158,10 @@ numcells<-length(test.outobj)
 
 	if(!counts.valid)
 	{
-	return.message<-paste0("Failed: at least one cell has a non-zero count less than nfilter.tab i.e. ",nfilter.tab)  
+	return.message<-paste0("Failed: at least one cell has a non-zero count less than nfilter.tab i.e. ",nfilter.tab)
 	stop(return.message, call. = FALSE)
 	}else{
-	outobj<-table(rvar,cvar,stvar,exclude=exclude,useNA=useNA.transmit)	
+	outobj<-table(rvar,cvar,stvar,exclude=exclude,useNA=useNA.transmit)
 	}
 
 }
@@ -169,7 +175,7 @@ test.outobj<-table(rvar,cvar,exclude="NaN",useNA="no")
 numcells<-length(test.outobj)
 
 	for (cell in 1:numcells)
-	{ 
+	{
 		if(test.outobj[cell]>0&&test.outobj[cell]<nfilter.tab)
 		{
 		counts.valid<-FALSE
@@ -178,10 +184,10 @@ numcells<-length(test.outobj)
 
 	if(!counts.valid)
 	{
-	return.message<-paste0("Failed: at least one cell has a non-zero count less than nfilter.tab i.e. ",nfilter.tab)  
+	return.message<-paste0("Failed: at least one cell has a non-zero count less than nfilter.tab i.e. ",nfilter.tab)
 	return(return.message)
 	}else{
-	outobj<-table(rvar,cvar,exclude=exclude,useNA=useNA.transmit)	
+	outobj<-table(rvar,cvar,exclude=exclude,useNA=useNA.transmit)
 	}
 
 }
@@ -195,7 +201,7 @@ test.outobj<-table(rvar,exclude="NaN",useNA="no")
 numcells<-length(test.outobj)
 
 	for (cell in 1:numcells)
-	{ 
+	{
 		if(test.outobj[cell]>0&&test.outobj[cell]<nfilter.tab)
 		{
 		counts.valid<-FALSE
@@ -204,7 +210,7 @@ numcells<-length(test.outobj)
 
 	if(!counts.valid)
 	{
-	return.message<-paste0("Failed: at least one cell has a non-zero count less than nfilter.tab i.e. ",nfilter.tab)  
+	return.message<-paste0("Failed: at least one cell has a non-zero count less than nfilter.tab i.e. ",nfilter.tab)
 	return(return.message)
 	}else{
 	outobj<-table(rvar,exclude=exclude,useNA=useNA.transmit)

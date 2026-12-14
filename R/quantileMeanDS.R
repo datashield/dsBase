@@ -1,4 +1,4 @@
-#' 
+#'
 #' @title Generates quantiles and mean information without maximum and minimum
 #' @description the probabilities 5%, 10%, 25%, 50%, 75%, 90%, 95% and the mean
 #' are used to compute the corresponding quantiles.
@@ -9,6 +9,16 @@
 #' @export
 #' @author Burton, P.; Gaye, A.
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass LinearAggregations @ Mean
+#' @hasRiskEvaluation LowCount: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Dominance: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#'
+#' @statbarnClass NotClassifiedYet @ Quantiles
+#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Suppression @ Additional Automated Method Used
+#'
 #'
 quantileMeanDS <- function (x) {
 

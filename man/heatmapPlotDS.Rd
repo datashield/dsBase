@@ -11,7 +11,7 @@ heatmapPlotDS(x.name, y.name, k, noise, method.indicator)
 
 \item{y.name}{a character string providing the name of a server-side numeric vector, the y-variable.}
 
-\item{k}{the number of the nearest neighbours for which their centroid is calculated if the 
+\item{k}{the number of the nearest neighbours for which their centroid is calculated if the
 \code{method.indicator} is equal to 1 (i.e. deterministic method).}
 
 \item{noise}{the percentage of the initial variance that is used as the variance of the embedded
@@ -30,7 +30,7 @@ This function calculates the coordinates of the centroids for each n nearest nei
 }
 \details{
 The function finds the n-1 nearest neighbours of each data point in a 2-dimensional space.
-The nearest neighbours are the data points with the minimum Euclidean distances from the point of 
+The nearest neighbours are the data points with the minimum Euclidean distances from the point of
 interest. Each point of interest and its n-1 nearest neighbours are then used for the calculation
 of the coordinates of the centroid of those n points. Centroid here is referred to the centre of mass,
 i.e. the x-coordinate of the centroid is the average value of the x-coordinates of the n nearest
@@ -42,4 +42,193 @@ plot of non-disclosive graphs (e.g. scatter plots, heatmap plots, contour plots,
 Demetris Avraam for DataSHIELD Development Team
 
 Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+}
+\section{Statbarn framework}{
+
+	\itemize{
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+Frequencies
+
+
+This class covers frequencies ie counts of things, either in tables (most common), in certain graphs such as histograms or bar charts, or single as in a description of the number of survey participants. This also includes frequencies expressed as a proportion of some total.
+}
+		\itemize{ \item \strong{Statistical Term: }
+Cross Tabs
+
+
+A tabular method for displaying the frequency distribution of two or more categorical variables.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+ClassDisclosure
+
+
+The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.kNN
+
+
+For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+Differencing
+
+
+A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.kNN
+
+
+For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowCount
+
+
+The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.kNN
+
+
+For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Suppression
+
+
+Sensitive cells or values are deliberately withheld or hidden to prevent disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+ClassDisclosure
+
+
+The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.noise
+
+
+Additive noise added to vector and new min and max values calculated from noisy vector
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+Differencing
+
+
+A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.noise
+
+
+Additive noise added to vector and new min and max values calculated from noisy vector
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowCount
+
+
+The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.noise
+
+
+Additive noise added to vector and new min and max values calculated from noisy vector
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+ClassDisclosure
+
+
+The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+No Automated Disclosure Method Available
+
+
+There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Non-technical Mitigation Recommended
+
+
+DataSHIELD mannual check recommended
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+Differencing
+
+
+A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+No Automated Disclosure Method Available
+
+
+There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Non-technical Mitigation Recommended
+
+
+DataSHIELD mannual check recommended
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowCount
+
+
+The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+Additional Automated Method Used
+
+
+This has multiple descriptions and a naming convention or generalisation may be required
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+	}
 }

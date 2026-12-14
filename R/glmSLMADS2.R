@@ -23,6 +23,11 @@
 #' standard errors.
 #' @author Paul Burton for DataSHIELD Development Team (14/7/20)
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass CorrelationCoefficients @ Linear Regression Coefficients
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.glm
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
+#'
 #' @export
 glmSLMADS2 <- function(formula, family, offset, weights, newobj, dataName){
 
@@ -59,11 +64,11 @@ errorMessage2<-"No errors"
 	dataDF<-NULL
 	}
 
- 
+
 	#formula2use <- stats::as.formula(paste0(Reduce(paste, deparse(originalFormula))), env = parent.frame()) # here we need the formula as a 'call' object
   formula2use <- formula
-  
-	################################################################## 
+
+	##################################################################
 	#sort out offset and weights
 	if(is.null(offset))
 	{
@@ -105,12 +110,12 @@ errorMessage2<-"No errors"
 #	mg <- stats::glm(formula2use, family=final.family.object, x=TRUE, offset=offset.to.use, weights=weights.to.use, data=dataDF)
 
 mg <- .loadServersideObject(newobj)
-	
+
 y.vect<-mg$y
 X.mat<-mg$x
 pw.vect<-mg$prior.weights
 offset.vect<-mg$offset
- 
+
 
 
 ##############################
@@ -121,7 +126,7 @@ offset.vect<-mg$offset
  glm.saturation.invalid<-0
  num.p<-as.numeric(dimX[2])
  num.N<-as.numeric(dimX[1])
-   
+
 if(num.p>(nfilter.glm*num.N)){
 glm.saturation.invalid<-1
 errorMessage.gos<-paste0("ERROR: Model is oversaturated (too many model parameters relative to sample size)",
@@ -152,15 +157,15 @@ errorMessage.gos<-paste0("ERROR: Model is oversaturated (too many model paramete
 		}
 
 
-#Check x matrix validity 
-#Check no dichotomous x vectors with between 1 and filter.threshold 
-#observations at either level 
+#Check x matrix validity
+#Check no dichotomous x vectors with between 1 and filter.threshold
+#observations at either level
 
 	Xpar.invalid<-rep(0,num.p)
 	x.invalid<-0 #Any x parameter invalud
 
         for(pj in 1:num.p){
-	unique.values.noNA<-unique((X.mat[,pj])[stats::complete.cases(X.mat[,pj])]) 
+	unique.values.noNA<-unique((X.mat[,pj])[stats::complete.cases(X.mat[,pj])])
 
 	if(length(unique.values.noNA)==2){
 		tabvar<-table(X.mat[,pj])[table(X.mat[,pj])>=1] #tabvar counts n in all categories with at least one observation
@@ -199,7 +204,7 @@ if(!is.null(pw.vect))
 	o.invalid<-0
 
 if(!is.null(offset.vect))
-{	
+{
 	#Keep vector name consistent
 	o.vect<-offset.vect
 
@@ -214,7 +219,7 @@ if(!is.null(offset.vect))
             }
 	}
 }
-	
+
 ###############################################
 #FIT MODEL AFTER CONFIRMING NO DISCLOSURE RISK#
 ###############################################
@@ -231,12 +236,12 @@ disclosure.risk<-1
 if(disclosure.risk==0)
 {
 #	mg <- stats::glm(formula2use, family=final.family.object, offset=offset.to.use, weights=weights.to.use, data=dataDF)
-  
+
 	Nvalid <- length(mg$residuals)
 	Nmissing <- length(mg$na.action)
 	Ntotal <- Nvalid+Nmissing
-	
-	outlist<-list(rank=mg$rank, aic=mg$aic, 
+
+	outlist<-list(rank=mg$rank, aic=mg$aic,
              iter=mg$iter, converged=mg$converged,
 			 boundary=mg$boundary, na.action=options("na.action"), call=summary(mg)$call, terms=summary(mg)$terms,
 			 contrasts=summary(mg)$contrasts, aliased=summary(mg)$aliased, dispersion=summary(mg)$dispersion,
@@ -248,33 +253,33 @@ if(disclosure.risk==0)
 }else{
 		errorMessage.d1<-"ERROR: Model failed in this source because of an enhanced risk of disclosure"
 		errorMessage.d2<-"The following message(s) identify the cause of this enhanced risk"
-		
+
 		outlist.1<-list(errorMessage.1=errorMessage.d1)
 		outlist.2<-list(errorMessage.2=errorMessage.d2)
 
 		outlist.gos<-NULL
 		if(glm.saturation.invalid==1){
-		outlist.gos<-list(errorMessage.gos=errorMessage.gos)		
+		outlist.gos<-list(errorMessage.gos=errorMessage.gos)
 		}
 
 		outlist.y<-NULL
 		if(y.invalid==1){
-		outlist.y<-list(errorMessage.y=errorMessage.y)		
+		outlist.y<-list(errorMessage.y=errorMessage.y)
 		}
 
 		outlist.x<-NULL
 		if(x.invalid==1){
-		outlist.x<-list(errorMessage.x=errorMessage.x)		
+		outlist.x<-list(errorMessage.x=errorMessage.x)
 		}
 
 		outlist.w<-NULL
 		if(w.invalid==1){
-		outlist.w<-list(errorMessage.w=errorMessage.w)		
+		outlist.w<-list(errorMessage.w=errorMessage.w)
 		}
 
 		outlist.o<-NULL
 		if(o.invalid==1){
-		outlist.o<-list(errorMessage.o=errorMessage.o)		
+		outlist.o<-list(errorMessage.o=errorMessage.o)
 		}
 
     outlist<-list(outlist.1,outlist.2,outlist.gos,outlist.y,outlist.x,outlist.w,outlist.o)

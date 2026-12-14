@@ -46,6 +46,11 @@
 #' retrieved using ds.message
 #' @author Paul Burton
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass NotApplicable @ Not Applicable
+#' @hasRiskEvaluation NotApplicable: Suppression @ nfilter.string
+#' @hasRiskEvaluation NotApplicable: Suppression @ nfilter.subset
+#'
 #' @export
 #'
 dataFrameSubsetDS1 <- function(df.name=NULL,V1.name=NULL,V2.name=NULL,Boolean.operator.n=NULL,keep.cols=NULL,rm.cols=NULL,keep.NAs=NULL){

@@ -37,7 +37,7 @@ function ds.glmerSLMA}
 \item{nAGQ}{integer scalar, defaulting to 1L. IN PRACTICE, IT MAY BE NECESSARY
 TO SET nAGQ TO 0L when the model appears to converge perfectly well (e.g. verbose=2
 demonstrates good initial convergence of both the log-likelihood and
-regression coefficients) but formal convergence does not get declared - 
+regression coefficients) but formal convergence does not get declared -
 so no output is produced - despite running the model for many iterations.
 The nAGQ argument is set by the nAGQ argument for ds.glmerSLMA and further
 details can be found in help(ds.glmerSLMA) and in the native R help for glmer()}
@@ -69,11 +69,67 @@ estimates and standard errors returned to the client thereby enabling cross-stud
 using study level meta-analysis (SLMA). By default the SLMA is undertaken
 using the metafor package, but as the SLMA occurs on the clientside which, as far
 as the user is concerned is just a standard R environment, the user can choose to use
-any approach to meta-analysis they choose. Additional information about fitting 
+any approach to meta-analysis they choose. Additional information about fitting
 glmes using the glmer engine can be obtained using R help for glmer and the lme4 package
 }
 \author{
 Tom Bishop, with some additions by Paul Burton
 
 Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+}
+\section{Statbarn framework}{
+
+	\itemize{
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+CorrelationCoefficients
+
+
+Correlation coefficients are statistical measures that quantify the relationship between two or more variables. This includes measures such as regression estimates, as well as single statistics such as Pearsons r, Spearmanss rank correlation coefficient (p) and Kendalls rank correlation coefficient tau.
+}
+		\itemize{ \item \strong{Statistical Term: }
+General Linear Model
+
+
+Models a continuous outcome as a linear combination of predictor variables.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowDegreesOfFreedom
+
+
+The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.glm
+
+
+Tests for over saturation of model by testing whether proportion of parameters is greater than pre-defined threshold
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Suppression
+
+
+Sensitive cells or values are deliberately withheld or hidden to prevent disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowDegreesOfFreedom
+
+
+The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.tab
+
+
+If cell size is below pre-defined threshold function stops and gives warning
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Suppression
+
+
+Sensitive cells or values are deliberately withheld or hidden to prevent disclosure risk.
+}
+	}
 }

@@ -10,6 +10,10 @@
 #' consistency checking
 #' @author Amadou Gaye, Demetris Avraam, for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass Shape @ Variance
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
+#'
 #' @export
 #'
 varDS <- function(x){

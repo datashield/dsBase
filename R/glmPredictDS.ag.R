@@ -35,8 +35,12 @@
 #' predict.glm in native R
 #' @author Paul Burton for DataSHIELD Development Team (20/7/20)
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass CorrelationCoefficients @ General Linear Model
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ Additional Automated Method Used
+#'
 #' @export
-#' 
+#'
 glmPredictDS.ag <- function(glmname.transmit, newdataname.transmit,
                             output.type,se.fit, dispersion, terms.transmit, na.action){
 
@@ -56,7 +60,7 @@ nfilter.stringShort<-as.numeric(thr$nfilter.stringShort)                #
 # glmPredictDS.ag
 
 
-#Check character string denoting <glmname.transmit> argument is not potentially disclosive because of length 
+#Check character string denoting <glmname.transmit> argument is not potentially disclosive because of length
 
 string.safe<-TRUE
 
@@ -78,7 +82,7 @@ if(!string.safe)
    stop(studysideMessage, call. = FALSE)
 }
 
-#Check character string denoting <newdataname.transmit> argument is not potentially disclosive because of length 
+#Check character string denoting <newdataname.transmit> argument is not potentially disclosive because of length
 
 if(!is.null(newdataname.transmit))
 {
@@ -104,7 +108,7 @@ if(!is.null(newdataname.transmit))
 	}
 }
 
-#Check character string denoting <output.type> argument is valid 
+#Check character string denoting <output.type> argument is valid
 
 string.safe<-TRUE
 
@@ -132,7 +136,7 @@ if(!string.safe)
 if(!is.character(na.action))
 {
   string.safe<-FALSE
-} 
+}
 if(is.character(na.action))
 {
 if((na.action!="na.fail")&&(na.action!="na.omit")&&(na.action!="na.exclude")&&(na.action!="na.pass"))
@@ -176,42 +180,42 @@ outlist<-stats::predict.glm(object=glmobj,newdata=newdf,type=output.type,
 if(is.numeric(outlist))
   {
   predict.outlist<-list(fit=unlist(outlist))
-  
-  fit.ag.return.Ntotal<-length(predict.outlist$fit)  
-  fit.ag.return.Nvalid<-sum(!is.na(predict.outlist$fit))  
+
+  fit.ag.return.Ntotal<-length(predict.outlist$fit)
+  fit.ag.return.Nvalid<-sum(!is.na(predict.outlist$fit))
   fit.ag.return.Nmiss<-fit.ag.return.Ntotal-fit.ag.return.Nvalid
   fit.ag.return.mean<-mean(predict.outlist$fit,na.rm=TRUE)
-  fit.ag.return.sd<-sqrt(stats::sd(predict.outlist$fit,na.rm=TRUE))  
+  fit.ag.return.sd<-sqrt(stats::sd(predict.outlist$fit,na.rm=TRUE))
   fit.ag.return.quantiles<-stats::quantile(predict.outlist$fit,c(0.05,0.1,0.25,0.5,0.75,0.9,0.95), na.rm=TRUE)
 
 
   safe.list<-list(glm.object=glmname.transmit,newdfname=newdataname.transmit,output.type=output.type,
 				  dispersion=dispersion,
 				  fit.Ntotal=fit.ag.return.Ntotal,fit.Nvalid=fit.ag.return.Nvalid,fit.Nmiss=fit.ag.return.Nmiss,
-				  fit.mean=fit.ag.return.mean,fit.sd=fit.ag.return.sd,fit.quantiles=fit.ag.return.quantiles)				  
+				  fit.mean=fit.ag.return.mean,fit.sd=fit.ag.return.sd,fit.quantiles=fit.ag.return.quantiles)
   return(list(safe.list=safe.list))
 
  }else{
 #MATRIX OF FITTED VALUES, SE etc CREATED (LIST OF LENGTH >1)
  predict.outlist<-outlist
- 
+
   if(output.type!="terms")
   {
 
-	fit.ag.return.Ntotal<-length(predict.outlist$fit)  
-	fit.ag.return.Nvalid<-sum(!is.na(predict.outlist$fit))  
+	fit.ag.return.Ntotal<-length(predict.outlist$fit)
+	fit.ag.return.Nvalid<-sum(!is.na(predict.outlist$fit))
 	fit.ag.return.Nmiss<-fit.ag.return.Ntotal-fit.ag.return.Nvalid
 	fit.ag.return.mean<-mean(predict.outlist$fit,na.rm=TRUE)
-	fit.ag.return.sd<-sqrt(stats::var(predict.outlist$fit,na.rm=TRUE))	
+	fit.ag.return.sd<-sqrt(stats::var(predict.outlist$fit,na.rm=TRUE))
 	fit.ag.return.quantiles<-stats::quantile(predict.outlist$fit,c(0.05,0.1,0.25,0.5,0.75,0.9,0.95), na.rm=TRUE)
 
-	se.fit.ag.return.Ntotal<-length(predict.outlist$se.fit)  
-	se.fit.ag.return.Nvalid<-sum(!is.na(predict.outlist$se.fit))  
+	se.fit.ag.return.Ntotal<-length(predict.outlist$se.fit)
+	se.fit.ag.return.Nvalid<-sum(!is.na(predict.outlist$se.fit))
 	se.fit.ag.return.Nmiss<-se.fit.ag.return.Ntotal-se.fit.ag.return.Nvalid
 	se.fit.ag.return.mean<-mean(predict.outlist$se.fit,na.rm=TRUE)
 	se.fit.ag.return.sd<-sqrt(stats::var(predict.outlist$se.fit,na.rm=TRUE))
 	se.fit.ag.return.quantiles<-stats::quantile(predict.outlist$se.fit,c(0.05,0.1,0.25,0.5,0.75,0.9,0.95), na.rm=TRUE)
-  
+
 	safe.list<-list(glm.object=glmname.transmit,newdfname=newdataname.transmit,output.type=output.type,
 				  dispersion=dispersion,
 				  fit.Ntotal=fit.ag.return.Ntotal,fit.Nvalid=fit.ag.return.Nvalid,fit.Nmiss=fit.ag.return.Nmiss,
@@ -225,7 +229,7 @@ if(is.numeric(outlist))
 
 	#fit
 	numterms<-(dim(predict.outlist$fit)[2])
-	
+
 	fit.Ntotal<-matrix(ncol=numterms,nrow=1)
 	fit.Nvalid<-matrix(ncol=numterms,nrow=1)
 	fit.Nmiss<-matrix(ncol=numterms,nrow=1)
@@ -235,24 +239,24 @@ if(is.numeric(outlist))
 
 	for(j in 1:numterms)
 	{
-	fit.Ntotal[j]<-length(predict.outlist$fit[,j])  
-	fit.Nvalid[j]<-sum(!is.na(predict.outlist$fit[,j]))   
-	fit.Nmiss[j]<-fit.Ntotal[j]-fit.Nvalid[j]  
+	fit.Ntotal[j]<-length(predict.outlist$fit[,j])
+	fit.Nvalid[j]<-sum(!is.na(predict.outlist$fit[,j]))
+	fit.Nmiss[j]<-fit.Ntotal[j]-fit.Nvalid[j]
 	fit.mean[j]<-mean(predict.outlist$fit[,j],na.rm=TRUE)
 	fit.sd[j]<-sqrt(stats::var(predict.outlist$fit[,j],na.rm=TRUE))
     fit.quantiles[,j]<-stats::quantile(predict.outlist$fit[,j],c(0.05,0.1,0.25,0.5,0.75,0.9,0.95), na.rm=TRUE)
 	}
-	
+
 	fit.matrix<-rbind(fit.Ntotal,fit.Nvalid,fit.Nmiss,fit.mean,fit.sd,fit.quantiles)
 	colnames(fit.matrix)<-term.names
 	rownames(fit.matrix)<-list("Ntotal","Nvalid","Nmiss","mean","stdev",
 	                            "quantile_0.05","quantile_0.1","quantile_0.25","quantile_0.5",
 								"quantile_0.75","quantile_0.9","quantile_0.95")
-	
+
 
 	#se.fit
 	numterms<-(dim(predict.outlist$se.fit)[2])
-	
+
 	se.fit.Ntotal<-matrix(ncol=numterms,nrow=1)
 	se.fit.Nvalid<-matrix(ncol=numterms,nrow=1)
 	se.fit.Nmiss<-matrix(ncol=numterms,nrow=1)
@@ -262,9 +266,9 @@ if(is.numeric(outlist))
 
 	for(j in 1:numterms)
 	{
-	se.fit.Ntotal[j]<-length(predict.outlist$se.fit[,j])  
-	se.fit.Nvalid[j]<-sum(!is.na(predict.outlist$se.fit[,j]))   
-	se.fit.Nmiss[j]<-se.fit.Ntotal[j]-se.fit.Nvalid[j]  
+	se.fit.Ntotal[j]<-length(predict.outlist$se.fit[,j])
+	se.fit.Nvalid[j]<-sum(!is.na(predict.outlist$se.fit[,j]))
+	se.fit.Nmiss[j]<-se.fit.Ntotal[j]-se.fit.Nvalid[j]
 	se.fit.mean[j]<-mean(predict.outlist$se.fit[,j],na.rm=TRUE)
 	se.fit.sd[j]<-sqrt(stats::var(predict.outlist$se.fit[,j],na.rm=TRUE))
 	se.fit.quantiles[,j]<-stats::quantile(predict.outlist$se.fit[,j],c(0.05,0.1,0.25,0.5,0.75,0.9,0.95), na.rm=TRUE)
@@ -275,14 +279,14 @@ if(is.numeric(outlist))
 	                            "quantile_0.05","quantile_0.1","quantile_0.25","quantile_0.5",
 								"quantile_0.75","quantile_0.9","quantile_0.95")
 
-	
+
 	#residual.scale
 	residual.scale<- (predict.outlist$residual.scale)
-	
+
 	}
 
 
-	
+
 
 	safe.list<-list(glm.object=glmname.transmit,newdfname=newdataname.transmit,output.type=output.type,
 				  dispersion=dispersion,fit.matrix=fit.matrix,se.fit.matrix=se.fit.matrix,residual.scale=residual.scale)
@@ -292,7 +296,7 @@ if(is.numeric(outlist))
 	}
 
   }
- 
+
 #AGGREGATE FUNCTION
 # glmPredictDS.ag
 

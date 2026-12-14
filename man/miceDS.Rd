@@ -20,32 +20,32 @@ miceDS(
 \arguments{
 \item{data}{a data frame or a matrix containing the incomplete data.}
 
-\item{m}{Number of multiple imputations. The default is m=5. The maximum allowed 
+\item{m}{Number of multiple imputations. The default is m=5. The maximum allowed
 number in DataSHIELD is m=20.}
 
-\item{maxit}{A scalar giving the number of iterations. The default is 5. The maximum 
+\item{maxit}{A scalar giving the number of iterations. The default is 5. The maximum
 allowed number in DataSHIELD is maxit=30.}
 
-\item{method}{Can be either a single string, or a vector of strings with length 
-ncol(data), specifying the imputation method to be used for each column in data. If 
-specified as a single string, the same method will be used for all blocks. The default 
-imputation method (when no argument is specified) depends on the measurement level of 
-the target column, as regulated by the defaultMethod argument in native R mice function. 
+\item{method}{Can be either a single string, or a vector of strings with length
+ncol(data), specifying the imputation method to be used for each column in data. If
+specified as a single string, the same method will be used for all blocks. The default
+imputation method (when no argument is specified) depends on the measurement level of
+the target column, as regulated by the defaultMethod argument in native R mice function.
 Columns that need not be imputed have the empty method "".}
 
-\item{post}{A vector of strings with length ncol(data) specifying expressions as strings. 
-Each string is parsed and executed within the sampler() function to post-process imputed 
-values during the iterations. The default is a vector of empty strings, indicating no 
+\item{post}{A vector of strings with length ncol(data) specifying expressions as strings.
+Each string is parsed and executed within the sampler() function to post-process imputed
+values during the iterations. The default is a vector of empty strings, indicating no
 post-processing. Multivariate (block) imputation methods ignore the post parameter.}
 
 \item{seed}{either NA (default) or "fixed". If seed is set to "fixed" then a fixed
 seed random number generator which is study-specific is used.}
 
-\item{predictorMatrix}{A numeric matrix of ncol(data) rows and ncol(data) columns, 
+\item{predictorMatrix}{A numeric matrix of ncol(data) rows and ncol(data) columns,
 containing 0/1 data specifying the set of predictors to be used for each target column.
-Each row corresponds to a variable to be imputed. A value of 1 means that the column 
+Each row corresponds to a variable to be imputed. A value of 1 means that the column
 variable is used as a predictor for the target variables (in the rows). By default, the
-predictorMatrix is a square matrix of ncol(data) rows and columns with all 1's, except 
+predictorMatrix is a square matrix of ncol(data) rows and columns with all 1's, except
 for the diagonal.}
 
 \item{ncol.pred.mat}{the number of columns of the predictorMatrix.}
@@ -53,20 +53,20 @@ for the diagonal.}
 \item{newobj_mids}{a character string that provides the name for the output mids object
 that is stored on the data servers. Default \code{mids_object}.}
 
-\item{newobj_df}{a character string that provides the name for the output dataframes 
-that are stored on the data servers. Default \code{imputationSet}. For example, if m=5, and 
+\item{newobj_df}{a character string that provides the name for the output dataframes
+that are stored on the data servers. Default \code{imputationSet}. For example, if m=5, and
 newobj_df="imputationSet", then five imputed dataframes are saved on the servers with names
 imputationSet.1, imputationSet.2, imputationSet.3, imputationSet.4, imputationSet.5.}
 }
 \value{
-a list with three elements: the method, the predictorMatrix and the post. 
-The function also saves in each server the mids object and all completed datasets as 
+a list with three elements: the method, the predictorMatrix and the post.
+The function also saves in each server the mids object and all completed datasets as
 dataframes.
 }
 \description{
-This function is a wrapper function of the mice from the mice R 
+This function is a wrapper function of the mice from the mice R
 package. The function creates multiple imputations (replacement values)
-for multivariate missing data. The method is based on Fully Conditional Specification, 
+for multivariate missing data. The method is based on Fully Conditional Specification,
 where each incomplete variable is imputed by a separate model. The MICE algorithm can
 impute mixes of continuous, binary, unordered categorical and ordered categorical data.
 In addition, MICE can impute continuous two-level data, and maintain consistency between
@@ -80,4 +80,41 @@ package.
 Demetris Avraam for DataSHIELD Development Team
 
 Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+}
+\section{Statbarn framework}{
+
+	\itemize{
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+CorrelationCoefficients
+
+
+Correlation coefficients are statistical measures that quantify the relationship between two or more variables. This includes measures such as regression estimates, as well as single statistics such as Pearsons r, Spearmanss rank correlation coefficient (p) and Kendalls rank correlation coefficient tau.
+}
+		\itemize{ \item \strong{Statistical Term: }
+Correlation Coefficients
+
+
+Correlation coefficients are statistical measures that quantify the relationship between two or more variables.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowDegreesOfFreedom
+
+
+The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+No Automated Disclosure Method Available
+
+
+There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Non-technical Mitigation Recommended
+
+
+DataSHIELD mannual check recommended
+}
+	}
 }

@@ -1,4 +1,4 @@
-#' 
+#'
 #' @title Heterogeneous Correlation Matrix
 #' @description This function is based on the hetcor function from the R package \code{polycor}.
 #' @details Computes a heterogeneous correlation matrix, consisting of Pearson product-moment
@@ -25,16 +25,20 @@
 #' FALSE for two-step estimates.
 #' @author Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass CorrelationCoefficients @ Correlation Coefficients
+#' @hasRiskEvaluation LowDegreesOfFreedom: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#'
 #' @export
-#' 
+#'
 hetcorDS <- function(data, ML, std.err, bins, pd, use){
-  
+
   data <- .loadServersideObject(data)
 
   out <- polycor::hetcor(data = data, ML = ML, std.err = std.err, bins = bins, pd = pd, use = use)
-  
+
   return(out)
-  
+
 }
 # AGGREGATE FUNCTION
 # hetcorDS

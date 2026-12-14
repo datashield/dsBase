@@ -12,7 +12,7 @@
 #' using study level meta-analysis (SLMA). By default the SLMA is undertaken
 #' using the metafor package, but as the SLMA occurs on the clientside which, as far
 #' as the user is concerned is just a standard R environment, the user can choose to use
-#' any approach to meta-analysis they choose. Additional information about fitting 
+#' any approach to meta-analysis they choose. Additional information about fitting
 #' glmes using the glmer engine can be obtained using R help for glmer and the lme4 package
 #' @param formula see help for ds.glmerSLMA
 #' @param offset see help for ds.glmerSLMA
@@ -21,14 +21,14 @@
 #' @param family see help for ds.glmerSLMA
 #' @param control_type see help for ds.glmerSLMA
 #' @param control_value.transmit see help for argument <control_value> for
-#' function ds.glmerSLMA 
+#' function ds.glmerSLMA
 #' @param nAGQ integer scalar, defaulting to 1L. IN PRACTICE, IT MAY BE NECESSARY
 #' TO SET nAGQ TO 0L when the model appears to converge perfectly well (e.g. verbose=2
 #' demonstrates good initial convergence of both the log-likelihood and
-#' regression coefficients) but formal convergence does not get declared - 
+#' regression coefficients) but formal convergence does not get declared -
 #' so no output is produced - despite running the model for many iterations.
 #' The nAGQ argument is set by the nAGQ argument for ds.glmerSLMA and further
-#' details can be found in help(ds.glmerSLMA) and in the native R help for glmer() 
+#' details can be found in help(ds.glmerSLMA) and in the native R help for glmer()
 #' @param verbose see help for ds.glmerSLMA
 #' @param theta see help for argument <start_theta> for
 #' function ds.glmerSLMA
@@ -37,10 +37,15 @@
 #' @return all key model components see help for ds.glmerSLMA
 #' @author Tom Bishop, with some additions by Paul Burton
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass CorrelationCoefficients @ General Linear Model
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.glm
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
+#'
 #' @export
 glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
                 control_type=NULL, control_value.transmit=NULL, nAGQ=1L, verbose = 0, theta = NULL, fixef = NULL){
- 
+
   errorMessage <- "No errors"
 
   #############################################################
@@ -49,17 +54,17 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
   nfilter.tab <- as.numeric(thr$nfilter.tab)
   nfilter.glm <- as.numeric(thr$nfilter.glm)
   #############################################################
-  
+
   # Get the value of the 'data' parameter provided as character on the client side
   # Same is done for offset and weights lower down function
-  
+
   if(!is.null(dataName)){
     dataDF <- .loadServersideObject(dataName)
     .checkClass(obj = dataDF, obj_name = dataName, permitted_classes = c("data.frame", "list"))
   }else{
     dataDF <- NULL
   }
-  
+
   # Put pipes back into formula
   #formula = as.formula(paste(formula,collapse="|"))
    formula <- Reduce(paste, deparse(formula))
@@ -69,19 +74,19 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
    formula <- gsub("ppp", "/", formula, fixed = TRUE)
    formula <- gsub("qqq", ":", formula, fixed = TRUE)
    formula <- stats::as.formula(formula)
-  
-   
+
+
   # Rewrite formula extracting variables nested in strutures like data frame or list
   # (e.g. D$A~D$B will be re-written A~B)
   # Note final product is a list of the variables in the model (yvector and covariates)
   # it is NOT a list of model terms - these are derived later
-  
+
   # Convert formula into an editable character string
   formulatext <- Reduce(paste, deparse(formula))
-  
+
   # First save original model formala
   originalFormula <- formulatext
-  
+
   # Convert formula string into separate variable names split by |
   formulatext <- gsub(" ", "", formulatext, fixed=TRUE)
   formulatext <- gsub("(", "", formulatext, fixed=TRUE)
@@ -94,11 +99,11 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
   formulatext <- gsub("/", "|", formulatext, fixed=TRUE)
   formulatext <- gsub(":", "|", formulatext, fixed=TRUE)
   formulatext <- gsub("||", "|", formulatext, fixed=TRUE)
-  
-  
-  # Remember model.variables and then varnames INCLUDE BOTH yvect AND linear predictor components 
+
+
+  # Remember model.variables and then varnames INCLUDE BOTH yvect AND linear predictor components
   model.variables <- unlist(strsplit(formulatext, split="|", fixed=TRUE))
-  
+
   varnames <- c()
   for(i in 1:length(model.variables)){
     elt <- unlist(strsplit(model.variables[i], split="$", fixed=TRUE))
@@ -111,7 +116,7 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
     }
   }
   varnames <- unique(varnames)
-  
+
   if(!is.null(dataName)){
     for(v in 1:length(varnames)){
       varnames[v]<-paste0(dataName,"$",varnames[v])
@@ -120,29 +125,29 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
       if(varnames[v]==test.string.0) varnames[v] <- "0"
       if(varnames[v]==test.string.1) varnames[v] <- "1"
     }
-    cbindraw.text <- paste0("cbind(", paste(varnames, collapse=","), ")")		
+    cbindraw.text <- paste0("cbind(", paste(varnames, collapse=","), ")")
   }else{
     cbindraw.text <- paste0("cbind(", paste(varnames, collapse=","), ")")
   }
-  
+
   # Identify and use variable names to count missings
   all.data <- eval(parse(text=cbindraw.text), envir = parent.frame())
-  
+
   Ntotal <- dim(all.data)[1]
-  
+
   nomiss.any <- stats::complete.cases(all.data)
   nomiss.any.data <- all.data[nomiss.any,]
   N.nomiss.any <- dim(nomiss.any.data)[1]
-  
+
   Nvalid <- N.nomiss.any
   Nmissing <- Ntotal-Nvalid
-  
+
   formula2use <- stats::as.formula(paste0(Reduce(paste, deparse(formula))), env = parent.frame()) # here we need the formula as a 'call' object
 
-  ################################################################## 
+  ##################################################################
   #sort out offset and weights
   varname.offset <- paste0(offset)
-  
+
   if(!(is.null(offset))){
     cbindtext.offset <- paste0("cbind(", offset,")")
     offset <- eval(parse(text=cbindtext.offset), envir = parent.frame())
@@ -150,9 +155,9 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
   else{
     assign(x = 'offset', value = NULL, envir = parent.frame())
   }
-  
+
   varname.weights<-paste0(weights)
-  
+
   if(!(is.null(weights))){
     cbindtext.weights <- paste0("cbind(", weights,")")
     weights <- eval(parse(text=cbindtext.weights), envir = parent.frame())
@@ -160,31 +165,31 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
   else{
     assign(x = 'weights', value = NULL, envir = parent.frame())
   }
-  
+
   #### BEFORE going further we use the glm1 checks
-  
+
   # This command creates a formula object without the grouping factors for running the standard glm checks
-  
+
   formula2use.glm <- lme4::nobars(formula2use)
-  
+
   mod.glm.ds <- stats::glm(formula2use.glm, family="gaussian", x=TRUE, offset=offset, weights=weights, data=dataDF)
 
   y.vect<-mod.glm.ds$y
   X.mat<-mod.glm.ds$x
   pw.vect<-mod.glm.ds$prior.weights
   offset.vect<-mod.glm.ds$offset
-  
-  
+
+
   ##############################
   #TEST FOR OVERSATURATED MODEL#
   ##############################
   dimX<-dim((X.mat))
-  
-  
+
+
   glm.saturation.invalid<-0
   num.p<-as.numeric(dimX[2])
   num.N<-as.numeric(dimX[1])
-  
+
   if(num.p>(nfilter.glm*num.N)){
     glm.saturation.invalid<-1
     errorMessage.gos<-paste0("ERROR: Model is oversaturated (too many model parameters relative to sample size)",
@@ -192,17 +197,17 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
                              num.p," parameters and nfilter.glm = ",round(nfilter.glm,4)," you need ",
                              round((num.p/nfilter.glm),0)," observations")
   }
-  
-  
+
+
   #########################
   #CHECK Y VECTOR VALIDITY#
   #########################
-  
+
   y.invalid<-0
-  
+
   #Count number of unique non-missing values - disclosure risk only arises with two levels
   unique.values.noNA.y<-unique(y.vect[stats::complete.cases(y.vect)])
-  
+
   #If two levels, check whether either level 0 < n < nfilter.tab
   if(length(unique.values.noNA.y)==2){
     tabvar<-table(y.vect)[table(y.vect)>=1]   #tabvar counts n in all categories with at least one observation
@@ -212,18 +217,18 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
       errorMessage.y<-"ERROR: y (response) vector is binary with one category less than filter threshold for table cell size"
     }
   }
-  
-  
-  #Check x matrix validity 
-  #Check no dichotomous x vectors with between 1 and filter.threshold 
-  #observations at either level 
-  
+
+
+  #Check x matrix validity
+  #Check no dichotomous x vectors with between 1 and filter.threshold
+  #observations at either level
+
   Xpar.invalid<-rep(0,num.p)
   x.invalid<-0 #Any x parameter invalid
-  
+
   for(pj in 1:num.p){
-    unique.values.noNA<-unique((X.mat[,pj])[stats::complete.cases(X.mat[,pj])]) 
-    
+    unique.values.noNA<-unique((X.mat[,pj])[stats::complete.cases(X.mat[,pj])])
+
     if(length(unique.values.noNA)==2){
       tabvar<-table(X.mat[,pj])[table(X.mat[,pj])>=1] #tabvar counts n in all categories with at least one observation
       min.category<-min(tabvar)
@@ -234,19 +239,19 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
       }
     }
   }
-  
-  
-  
-  
+
+
+
+
   #Check w vector validity
   w.invalid<-0
-  
+
   if(!is.null(pw.vect))
   {
     w.vect<-pw.vect
-    
+
     unique.values.noNA.w<-unique(w.vect[stats::complete.cases(w.vect)])
-    
+
     if(length(unique.values.noNA.w)==2){
       tabvar<-table(w.vect)[table(w.vect)>=1]   #tabvar counts n in all categories with at least one observation
       min.category<-min(tabvar)
@@ -256,17 +261,17 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
       }
     }
   }
-  
+
   #Check o vector validity
   o.invalid<-0
-  
+
   if(!is.null(offset.vect))
-  {	
+  {
     #Keep vector name consistent
     o.vect<-offset.vect
-    
+
     unique.values.noNA.o<-unique(o.vect[stats::complete.cases(o.vect)])
-    
+
     if(length(unique.values.noNA.o)==2){
       tabvar<-table(o.vect)[table(o.vect)>=1]   #tabvar counts n in all categories with at least one observation
       min.category<-min(tabvar)
@@ -280,9 +285,9 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
   ###############################################
   #FIT MODEL AFTER CONFIRMING NO DISCLOSURE RISK#
   ###############################################
-  
+
   disclosure.risk<-0
-  
+
   if(y.invalid>0||w.invalid>0||o.invalid>0||sum(Xpar.invalid)>0||glm.saturation.invalid>0){
     disclosure.risk<-1
   }
@@ -294,9 +299,9 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
 #########################
 # set up control object #
 #########################
-   
+
 #Temporary code to ensure control.obj is non-null and
-#defaults to standard default glmerControl values 
+#defaults to standard default glmerControl values
     control.obj<-lme4::glmerControl()
 
 
@@ -304,9 +309,9 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
 control.text<-"lme4::glmerControl("
 
 
-#Sort control_value 
+#Sort control_value
 if(!is.null(control_type)){
-	
+
 	if(!is.null(control_value.transmit))
 		{
 		if(!is.numeric(control_value.transmit))
@@ -324,7 +329,7 @@ if(!is.null(control_type)){
 
 if(is.null(control_type)){
 	  control_value<-NULL
-	 }	
+	 }
 
 
 
@@ -335,18 +340,18 @@ if(!is.null(control_type)){
 if(control_type=="check.conv.grad")
 		{
 			default.value<-1.0e-3 #default for glmerControl
-			
+
 			if(is.null(control_value)){
 			control_value<-default.value
 			}
       full.control.text<-paste0(control.text,"check.conv.grad = lme4::.makeCC('warning', tol=",control_value,", relTol=NULL))")
 			control.obj<-eval(parse(text=full.control.text))
-		}	
-		
+		}
+
     }
 
 ####################################################################################
-#THIS NEXT BLOCK OF CODE REMOVED BECAUSE AT PRESENT ANY NON-DEFAULT OPTIMIZER WILL 
+#THIS NEXT BLOCK OF CODE REMOVED BECAUSE AT PRESENT ANY NON-DEFAULT OPTIMIZER WILL
 #ALMOST CERTAINLY REQUIRE CODE MODIFICATION AND THE DEFAULT CONSISTS OF THE
 #TWO DIFFERENT OPTIMIZERS FOR STAGE 1 AND STAGE 2 WHICH IS SO SPECIFIC
 #IT IS BETTER TO AVOID ALLOWING THE OPTIMIZER TO BE SELECTED IN THE CLIENTSIDE
@@ -354,14 +359,14 @@ if(control_type=="check.conv.grad")
 # 	{
 #	control.obj$optimizer<-"Nelder_Mead" #default for glmerControl
 #	}
-#	
+#
 #if(is.null(optimizer))
 # 	{
 #	control.obj$optimizer<-"Nelder_Mead" #default for glmerControl
 #	}
 #############################################################################
-    
- 
+
+
  # sort out start values
     start = NULL
     if(!is.null(fixef)){
@@ -375,14 +380,14 @@ if(control_type=="check.conv.grad")
         start = list(theta=theta, fixef=fixef)
       }
     }
-    
-    
+
+
 	  #iterations <- utils::capture.output(try(mg <- lme4::glmer(formula2use, offset=offset, weights=weights, data=dataDF,
 	 #                                      family = family, nAGQ=nAGQ,verbose = verbose, control=control.obj, start = start)))
-	  
+
 	  iterations = utils::capture.output(mg <- try(lme4::glmer(formula2use, offset=offset, weights=weights, data=dataDF,
 	                                                           family = family, nAGQ=nAGQ,verbose = verbose, control=control.obj, start = start)))
-	  
+
 	  if(inherits(mg, "try-error")) {          # error happened
 	    summary_mg = list()
 	    summary_mg$errorMessage = conditionMessage(attr(mg, "condition"))  # the error message
@@ -400,49 +405,49 @@ if(control_type=="check.conv.grad")
 
 
     outlist <- summary_mg
-    
+
     outlist$Ntotal <- Ntotal
     outlist$Nvalid <- Nvalid
     outlist$Nmissing <- Nmissing
-    
+
   }else{ #i.e. if disclosure.risk !=0
-    
+
     errorMessage.d1<-"ERROR: Model failed in this source because of an enhanced risk of disclosure"
     errorMessage.d2<-"The following message(s) identify the cause of this enhanced risk"
-    
+
     outlist.1<-list(errorMessage.1=errorMessage.d1)
     outlist.2<-list(errorMessage.2=errorMessage.d2)
-    
+
     outlist.gos<-NULL
     if(glm.saturation.invalid==1){
-      outlist.gos<-list(errorMessage.gos=errorMessage.gos)		
+      outlist.gos<-list(errorMessage.gos=errorMessage.gos)
     }
-    
+
     outlist.y<-NULL
     if(y.invalid==1){
-      outlist.y<-list(errorMessage.y=errorMessage.y)		
+      outlist.y<-list(errorMessage.y=errorMessage.y)
     }
-    
+
     outlist.x<-NULL
     if(x.invalid==1){
-      outlist.x<-list(errorMessage.x=errorMessage.x)		
+      outlist.x<-list(errorMessage.x=errorMessage.x)
     }
-    
+
     outlist.w<-NULL
     if(w.invalid==1){
-      outlist.w<-list(errorMessage.w=errorMessage.w)		
+      outlist.w<-list(errorMessage.w=errorMessage.w)
     }
-    
+
     outlist.o<-NULL
     if(o.invalid==1){
-      outlist.o<-list(errorMessage.o=errorMessage.o)		
+      outlist.o<-list(errorMessage.o=errorMessage.o)
     }
 
     outlist<-list(outlist.1,outlist.2,outlist.gos,outlist.y,outlist.x,outlist.w,outlist.o, disclosure.risk = disclosure.risk)
- 
+
  }
   return(outlist)
-  
+
 }
 # AGGREGATE FUNCTION
 # glmerSLMADS2

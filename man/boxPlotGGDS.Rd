@@ -26,9 +26,65 @@ boxPlotGGDS(data_table.name, group = NULL, group2 = NULL)
 \description{
 In order to create a non disclosive box plot, the data that is passed to the client
 is purely geometrical aspects of the plot, as a ggplot object contains all the data inside, only the graphical
-parameters are passed. There are three different cases depending if there are grouping variables. 
+parameters are passed. There are three different cases depending if there are grouping variables.
 The outliers are also removed from the graphical parameters.
 }
 \author{
 Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+}
+\section{Statbarn framework}{
+
+	\itemize{
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+Position
+
+
+Position refers to a statistic that provides information on a central or typical value in a dataset. These include data points such as median, percentiles, or inter-quartile range.
+}
+		\itemize{ \item \strong{Statistical Term: }
+Box Plot
+
+
+A graphical display that summarises the distribution of a dataset using its minimum, first quartile, median, third quartile, and maximum.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+ClassDisclosure
+
+
+The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.subset
+
+
+If a table or grouping yielded a subset with lower count than the set minimum threshold then function stops and gives warning.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Suppression
+
+
+Sensitive cells or values are deliberately withheld or hidden to prevent disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowCount
+
+
+The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.subset
+
+
+If a table or grouping yielded a subset with lower count than the set minimum threshold then function stops and gives warning.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Suppression
+
+
+Sensitive cells or values are deliberately withheld or hidden to prevent disclosure risk.
+}
+	}
 }

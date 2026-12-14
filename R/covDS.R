@@ -25,6 +25,13 @@
 #' of the input object for client-side consistency checking.
 #' @author Amadou Gaye, Paul Burton, and Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass Frequencies @ Variance Covariance Matrix
+#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.glm
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
+#'
 #' @export
 #'
 covDS <- function(x=NULL, y=NULL, use=NULL){
@@ -37,7 +44,7 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
   #nfilter.subset <- as.numeric(thr$nfilter.subset)
   #nfilter.string <- as.numeric(thr$nfilter.string)
   #############################################################
-  
+
   x.val <- .loadServersideObject(x)
   .checkClass(obj = x.val, obj_name = x, permitted_classes = c("numeric", "integer", "factor", "matrix", "data.frame"))
 
@@ -69,45 +76,45 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
   ######################
   # DISCLOSURE CONTROLS
   ######################
-  
+
   ##############################################################
   # FIRST TYPE OF DISCLOSURE TRAP - TEST FOR OVERSATURATION
-  # TEST AGAINST nfilter.glm								
+  # TEST AGAINST nfilter.glm
   ##############################################################
-  
+
   varcov.saturation.invalid <- 0
-  
+
   if(N.vars > (nfilter.glm * nrow(dataframe))){
-    
+
     varcov.saturation.invalid <- 1
-    
+
     sums.of.products <- matrix(NA, ncol=N.vars, nrow=N.vars)
     rownames(sums.of.products) <- cls
     colnames(sums.of.products) <- cls
-    
+
     if(use=='casewise.complete'){
       sums <- matrix(NA, ncol=1, nrow=N.vars)
       rownames(sums) <- cls
-    }  
-  
+    }
+
     if(use=='pairwise.complete'){
       sums <- matrix(NA, ncol=N.vars, nrow=N.vars)
       rownames(sums) <- cls
     }
-    
+
     complete.counts <- matrix(NA, ncol=N.vars, nrow=N.vars)
     rownames(complete.counts) <- cls
     colnames(complete.counts) <- cls
-    
+
     column.NAs <- matrix(NA, ncol=N.vars, nrow=1)
     colnames(column.NAs) <- cls
-    
+
     casewise.NAs <- matrix(NA, ncol=1, nrow=1)
-    
+
     pairwise.NAs <- matrix(NA, ncol=N.vars, nrow=N.vars)
     rownames(pairwise.NAs) <- cls
     colnames(pairwise.NAs) <- cls
-    
+
     if (use=='casewise.complete'){
       na.counts <- list(column.NAs, casewise.NAs)
       names(na.counts) <- list(paste0("Number of NAs in each column"), paste0("Number of NAs casewise"))
@@ -116,10 +123,10 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
       na.counts <- list(column.NAs, pairwise.NAs)
       names(na.counts) <- list(paste0("Number of NAs in each column"), paste0("Number of NAs pairwise"))
     }
-    
+
     errorMessage <- "ERROR: The ratio of the number of variables over the number of individual-level records exceeds the allowed threshold, there is a possible risk of disclosure"
   }
-  
+
   # CHECK X MATRIX VALIDITY
   # Check no dichotomous X vectors with between 1 and nfilter.tab value
   # observations at either level
@@ -147,12 +154,12 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
     sums.of.products <- matrix(NA, ncol=N.vars, nrow=N.vars)
     rownames(sums.of.products) <- cls
     colnames(sums.of.products) <- cls
-    
+
     if(use=='casewise.complete'){
       sums <- matrix(NA, ncol=1, nrow=N.vars)
       rownames(sums) <- cls
-    }  
-    
+    }
+
     if(use=='pairwise.complete'){
       sums <- matrix(NA, ncol=N.vars, nrow=N.vars)
       rownames(sums) <- cls
@@ -170,7 +177,7 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
     pairwise.NAs <- matrix(NA, ncol=N.vars, nrow=N.vars)
     rownames(pairwise.NAs) <- cls
     colnames(pairwise.NAs) <- cls
-    
+
     if (use=='casewise.complete'){
 	    na.counts <- list(column.NAs, casewise.NAs)
       names(na.counts) <- list(paste0("Number of NAs in each column"), paste0("Number of NAs casewise"))
@@ -197,7 +204,7 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
     	column.NAs[1,i] <- length(dataframe[,i])-length(dataframe[stats::complete.cases(dataframe[,i]),i])
     }
 
-    # if use argument is set to 'casewise.complete', then remove any rows from the dataframe that include 
+    # if use argument is set to 'casewise.complete', then remove any rows from the dataframe that include
     # any NAs
     casewise.dataframe <- dataframe[stats::complete.cases(dataframe),]
 
@@ -304,7 +311,7 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
 
   # if all vectors in X matrix are valid then a NA error message is returned
   errorMessage <- NA
-  
+
   }
 
   return(list(sums.of.products=sums.of.products, sums=sums, complete.counts=complete.counts, na.counts=na.counts, errorMessage=errorMessage, class=class(x.val)))

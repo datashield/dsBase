@@ -18,6 +18,11 @@
 #' For more detailed information see help for ds.glmSLMA.
 #' @author Paul Burton for DataSHIELD Development Team (14/7/20)
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass CorrelationCoefficients @ General Linear Model
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.glm
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
+#'
 #' @export
 
 glmSLMADS1<- function(formula, family, weights, offset, data){
@@ -50,24 +55,24 @@ final.family.object<-eval(parse(text=family))
 
   # get the value of the 'data' and 'weights' parameters provided as character on the client side
   if(is.null(data)){
-    dataTable <- NULL 
+    dataTable <- NULL
   }else{
     dataTable <- .loadServersideObject(data)
     .checkClass(obj = dataTable, obj_name = data, permitted_classes = c("data.frame", "list"))
   }
-   
-   
+
+
 formula2use <- formula
 mod.glm.ds <- stats::glm(formula2use, family=final.family.object, x=TRUE, control=stats::glm.control(maxit=1), contrasts=NULL, data=dataTable)
 
 
    X.mat <- as.matrix(mod.glm.ds$x)
-  
+
    dimX<-dim((X.mat))
-   
- 
+
+
    y.vect<-as.vector(mod.glm.ds$y)
-   
+
 
 
 
@@ -80,14 +85,14 @@ mod.glm.ds <- stats::glm(formula2use, family=final.family.object, x=TRUE, contro
  glm.saturation.invalid<-0
  num.p<-dimX[2]
  num.N<-dimX[1]
-   
+
  if(num.p>nfilter.glm*num.N){
  glm.saturation.invalid<-1
  errorMessage<-"ERROR: Model has too many parameters, there is a possible risk of disclosure - please simplify model"
- 
+
 }
-   
-   
+
+
    coef.names<-names(mod.glm.ds$coefficients)
 
    if(is.null(weights)){
@@ -96,7 +101,7 @@ mod.glm.ds <- stats::glm(formula2use, family=final.family.object, x=TRUE, contro
     ftext <- paste0("cbind(",weights,")")
     w.vect <- eval(parse(text=ftext), envir = parent.frame())
   }
-  
+
     if(is.null(offset)){
     offsetvar <- rep(1,length(y.vect))
   }else{
@@ -108,7 +113,7 @@ mod.glm.ds <- stats::glm(formula2use, family=final.family.object, x=TRUE, contro
 ################################
 #SECOND TYPE OF DISCLOSURE TRAP#
 ################################
- 
+
 #If y, X or w data are invalid but user has modified clientside
 #function (ds.glm) to circumvent trap, model will get to this point without
 #giving a controlled shut down with a warning about invalid data.
@@ -136,9 +141,9 @@ mod.glm.ds <- stats::glm(formula2use, family=final.family.object, x=TRUE, contro
 		   }
 		}
 
-#CHECK X MATRIX VALIDITY 
-#Check no dichotomous X vectors with between 1 and filter.threshold 
-#observations at either level 
+#CHECK X MATRIX VALIDITY
+#Check no dichotomous X vectors with between 1 and filter.threshold
+#observations at either level
 	dimX<-dim((X.mat))
 
         num.Xpar<-dimX[2]
@@ -146,7 +151,7 @@ mod.glm.ds <- stats::glm(formula2use, family=final.family.object, x=TRUE, contro
 	Xpar.invalid<-rep(0,num.Xpar)
 
         for(pj in 1:num.Xpar){
-	unique.values.noNA<-unique((X.mat[,pj])[stats::complete.cases(X.mat[,pj])]) 
+	unique.values.noNA<-unique((X.mat[,pj])[stats::complete.cases(X.mat[,pj])])
 
 	if(length(unique.values.noNA)==2){
 		tabvar<-table(X.mat[,pj])[table(X.mat[,pj])>=1] #tabvar COUNTS N IN ALL CATEGORIES WITH AT LEAST ONE OBSERVATION
@@ -164,9 +169,9 @@ mod.glm.ds <- stats::glm(formula2use, family=final.family.object, x=TRUE, contro
   w.invalid<-0
 
 if(!is.null(w.vect))
-{  
+{
   unique.values.noNA.w<-unique(w.vect[stats::complete.cases(w.vect)])
-  
+
   if(length(unique.values.noNA.w)==2){
     tabvar<-table(w.vect)[table(w.vect)>=1]   #tabvar COUNTS N IN ALL CATEGORIES WITH AT LEAST ONE OBSERVATION
     min.category<-min(tabvar)
@@ -181,7 +186,7 @@ if(!is.null(w.vect))
 	o.invalid<-0
 
 if(!is.null(offsetvar))
-{	
+{
 	#Keep vector name consistent
 	o.vect<-offsetvar
 
@@ -197,25 +202,25 @@ if(!is.null(offsetvar))
 		}
 	}
 }
- 
+
   #If y, X, weights or offset data are invalid, or the model is overparameterized, this will be detected by glmDS1
   #and passed to ds.glm resulting in a warning and a controlled shut down of the function.
   #But in case someone modifies the client side function to circumvent the trap, so the
   #error is only apparent once the main main iterations have started via glmDS2
   #the equivalent tests in glmDS2 will destroy the info.matrix and score.vector in the affected study so
   #the model fitting will simply terminate.
-  
+
     if(!(y.invalid>0||w.invalid>0||o.invalid>0||sum(Xpar.invalid)>0||glm.saturation.invalid>0)){
 	errorMessage<-"No errors"
 	}else
 		{
 		errorMessage<-"STUDY DATA OR APPLIED MODEL INVALID FOR THIS SOURCE"
 		}
-		
+
   return(list(dimX=dimX,coef.names=coef.names,y.invalid=y.invalid,Xpar.invalid=Xpar.invalid,
               w.invalid=w.invalid,o.invalid=o.invalid,
               glm.saturation.invalid=glm.saturation.invalid,errorMessage=errorMessage))
-  
+
 }
 #AGGREGATE FUNCTION
 # glmSLMADS1

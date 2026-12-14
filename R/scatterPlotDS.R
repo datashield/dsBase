@@ -27,6 +27,16 @@
 #' the x and y inputs (\code{class.x} and \code{class.y})
 #' @author Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass Frequencies @ Scatter Graph
+#' @hasRiskEvaluation ClassDisclosure: Noise @ nfilter.kNN
+#' @hasRiskEvaluation Differencing: Noise @ nfilter.kNN
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.kNN
+#'
+#' @hasRiskEvaluation ClassDisclosure: Noise @ nfilter.noise
+#' @hasRiskEvaluation Differencing: Noise @ nfilter.noise
+#' @hasRiskEvaluation LowCount: Noise @ nfilter.noise
+#'
 #' @export
 #'
 scatterPlotDS <- function(x.name, y.name, method.indicator, k, noise){
@@ -49,33 +59,33 @@ scatterPlotDS <- function(x.name, y.name, method.indicator, k, noise){
   #nfilter.levels.density <- as.numeric(thr$nfilter.levels.density) #
   #nfilter.levels.max <- as.numeric(thr$nfilter.levels.max)         #
   ###################################################################
-  
+
   # back-up current .Random.seed and revert on.exit
   if (exists(x = ".Random.seed", envir = globalenv())) {
       assign(x = ".old_seed", value = .Random.seed, envir = parent.frame());
       on.exit({ assign(x = ".Random.seed", value = parent.frame()$.old_seed, envir = globalenv()); remove(".old_seed", envir = parent.frame()) }, add = TRUE)
   } else
       on.exit(if (exists(x = ".Random.seed", envir = globalenv())) remove(".Random.seed", envir = globalenv()), add = TRUE)
-  
+
   # Cbind the columns of the two variables and remove any rows that include NAs
   data.table <- cbind.data.frame(x, y)
   data.complete <- stats::na.omit(data.table)
-  
+
   x <- as.vector(data.complete[,1])
   y <- as.vector(data.complete[,2])
-  
+
   if(method.indicator==1){
-    
+
     # standardise the variables
     x.standardised <- (x-mean(x))/stats::sd(x)
     y.standardised <- (y-mean(y))/stats::sd(y)
-    
+
     # Create a data.frame for the variables
     data <- data.frame(x.standardised, y.standardised)
-    
+
     # Calculate the length of the data.frame after ommitting any rows with NAs
     N.data <- dim(data)[1]
-    
+
     # Check if k is integer and has a value greater than or equal to the pre-specified threshold
     # and less than or equal to the length of rows of data.complete minus the pre-specified threshold
     if(k < nfilter.kNN | k > (N.data - nfilter.kNN)){
@@ -83,10 +93,10 @@ scatterPlotDS <- function(x.name, y.name, method.indicator, k, noise){
     }else{
       neighbours = k
     }
-    
+
     # Find the k-1 nearest neighbours of each data point
     nearest <- RANN::nn2(data, k = neighbours)
-    
+
     # Calculate the centroid of each n nearest data points
     x.centroid <- matrix()
     y.centroid <- matrix()
@@ -94,29 +104,29 @@ scatterPlotDS <- function(x.name, y.name, method.indicator, k, noise){
       x.centroid[i] <- mean(x.standardised[nearest$nn.idx[i,1:neighbours]])
       y.centroid[i] <- mean(y.standardised[nearest$nn.idx[i,1:neighbours]])
     }
-    
+
     # Calculate the scaling factor
     x.scalingFactor <- stats::sd(x.standardised)/stats::sd(x.centroid)
     y.scalingFactor <- stats::sd(y.standardised)/stats::sd(y.centroid)
-    
+
     # Apply the scaling factor to the centroids
     x.masked <- x.centroid * x.scalingFactor
     y.masked <- y.centroid * y.scalingFactor
-    
+
     # Shift the centroids back to the actual position and scale of the original data
     x.new <- (x.masked * stats::sd(x)) + mean(x)
     y.new <- (y.masked * stats::sd(y)) + mean(y)
-    
+
   }
-  
+
   if (method.indicator==2){
-    
+
     # Create a data.frame for the variables
     data <- data.frame(x, y)
-    
+
     # Calculate the length of the data.frame after ommitting any rows with NAs
     N.data <- dim(data)[1]
-    
+
     # Check if the percentage of the variance that is specified in the argument 'noise'
     # and is used as the variance of the embedded noise is a greater
     # than the minimum threshold specified in the filter 'nfilter.noise'
@@ -125,7 +135,7 @@ scatterPlotDS <- function(x.name, y.name, method.indicator, k, noise){
     }else{
       percentage <- noise
     }
-    
+
     # the study-specific seed for random number generation
     seed <- getOption("datashield.seed")
     if (is.null(seed)){
@@ -136,7 +146,7 @@ scatterPlotDS <- function(x.name, y.name, method.indicator, k, noise){
       y.new <- y + stats::rnorm(n=N.data, mean=0, sd=sqrt(percentage*stats::var(y)))
     }
   }
-  
+
   # Return a list with the x and y coordinates of the centroids
   return(list(x.new, y.new, class.x=class(x), class.y=class(y)))
 

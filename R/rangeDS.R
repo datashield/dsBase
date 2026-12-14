@@ -6,6 +6,11 @@
 #' @return a numeric vector which contains the minimum and the maximum values of the vector
 #' @author Amadou Gaye, Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass EndPoints @ Range
+#' @hasRiskEvaluation ClassDisclosure: Noise @ Additional Automated Method Used
+#' @hasRiskEvaluation LowCount: Noise @ Additional Automated Method Used
+#'
 #' @export
 #'
 rangeDS <- function(x) {

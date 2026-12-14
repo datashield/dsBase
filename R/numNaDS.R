@@ -8,6 +8,12 @@
 #'   client-side consistency checking)
 #' @author Gaye, A.
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass Frequencies @ Frequency Tables
+#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#'
 #' @export
 #'
 numNaDS <- function(x){

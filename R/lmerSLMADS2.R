@@ -22,18 +22,23 @@
 #' @param REML see help for ds.lmerSLMA
 #' @param control_type see help for ds.lmerSLMA
 #' @param control_value.transmit see help for argument <control_value> for
-#' function ds.lmerSLMA 
+#' function ds.lmerSLMA
 #' @param optimizer see help for ds.lmerSLMA
 #' @param verbose see help for ds.lmerSLMA
 #' @return all key model components see help for ds.lmerSLMA
 #' @author Tom Bishop, with some additions by Paul Burton
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass CorrelationCoefficients @ General Linear Model
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.glm
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
+#'
 #' @export
 lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
 			   control_type, control_value.transmit, optimizer, verbose=0){
 
   errorMessage <- "No errors"
-  
+
   #############################################################
   #MODULE 1: CAPTURE THE nfilter SETTINGS
    thr <- dsBase::listDisclosureSettingsDS()
@@ -42,17 +47,17 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
   #nfilter.subset <- as.numeric(thr$nfilter.subset)
   #nfilter.string <- as.numeric(thr$nfilter.string)
   #############################################################
-  
+
   # Get the value of the 'data' parameter provided as character on the client side
   # Same is done for offset and weights lower down function
-  
+
   if(!is.null(dataName)){
     dataDF <- .loadServersideObject(dataName)
     .checkClass(obj = dataDF, obj_name = dataName, permitted_classes = c("data.frame", "list"))
   }else{
     dataDF <- NULL
   }
-  
+
   # Put pipes back into formula
   #formula = as.formula(paste(formula,collapse="|"))
    formula <- Reduce(paste, deparse(formula))
@@ -63,13 +68,13 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
    formula <- gsub("qqq", ":", formula, fixed = TRUE)
 
    formula2use <- stats::as.formula(formula, env = parent.frame())
-   
-  
+
+
   # # Rewrite formula extracting variables nested in strutures like data frame or list
   # # (e.g. D$A~D$B will be re-written A~B)
   # # Note final product is a list of the variables in the model (yvector and covariates)
   # # it is NOT a list of model terms - these are derived later
-  # 
+  #
   # Convert formula into an editable character string
   formulatext <- Reduce(paste, deparse(stats::as.formula(formula)))
 
@@ -133,7 +138,7 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
 
   # formula2use <- stats::as.formula(paste0(Reduce(paste, deparse(originalFormula))), env = parent.frame()) # here we need the formula as a 'call' object
 
-   ################################################################## 
+   ##################################################################
    #sort out offset and weights
    # stats::glm() finds offset.to.use/weights.to.use in the caller's frame
    # (environment(formula2use)) but lme4::lmer() in this function's own frame,
@@ -146,14 +151,14 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
    }else{
      varname.offset <- paste0(offset)
    }
-   
+
    if(!(is.null(offset)))
    {
      cbindtext.offset <- paste0("cbind(", offset,")")
      offset.to.use <- eval(parse(text=cbindtext.offset), envir = parent.frame())
      assign("offset.to.use", offset.to.use, envir = parent.frame())
    }
-   
+
    if(is.null(weights))
    {
      varname.weights<-NULL
@@ -162,39 +167,39 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
    }else{
      varname.weights <- paste0(weights)
    }
-   
-   
+
+
    if(!(is.null(weights)))
    {
      cbindtext.weights <- paste0("cbind(", weights,")")
      weights.to.use <- eval(parse(text=cbindtext.weights), envir = parent.frame())
      assign("weights.to.use", weights.to.use, envir = parent.frame())
    }
-  
+
   #### BEFORE going further we use the glm1 checks
 
   # This command creates a formula object without the grouping factors for running the standard glm checks
-  
+
   formula2use.glm <- lme4::nobars(formula2use)
-  
+
   mod.glm.ds <- stats::glm(formula2use.glm, family="gaussian", x=TRUE, offset=offset.to.use, weights=weights.to.use, data=dataDF)
 
   y.vect<-mod.glm.ds$y
   X.mat<-mod.glm.ds$x
   pw.vect<-mod.glm.ds$prior.weights
   offset.vect<-mod.glm.ds$offset
-  
-  
+
+
   ##############################
   #TEST FOR OVERSATURATED MODEL#
   ##############################
   dimX<-dim((X.mat))
-  
-  
+
+
   glm.saturation.invalid<-0
   num.p<-as.numeric(dimX[2])
   num.N<-as.numeric(dimX[1])
-  
+
   if(num.p>(nfilter.glm*num.N)){
     glm.saturation.invalid<-1
     errorMessage.gos<-paste0("ERROR: Model is oversaturated (too many model parameters relative to sample size)",
@@ -202,17 +207,17 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
                              num.p," parameters and nfilter.glm = ",round(nfilter.glm,4)," you need ",
                              round((num.p/nfilter.glm),0)," observations")
   }
-  
-  
+
+
   #########################
   #CHECK Y VECTOR VALIDITY#
   #########################
-  
+
   y.invalid<-0
-  
+
   #Count number of unique non-missing values - disclosure risk only arises with two levels
   unique.values.noNA.y<-unique(y.vect[stats::complete.cases(y.vect)])
-  
+
   #If two levels, check whether either level 0 < n < nfilter.tab
   if(length(unique.values.noNA.y)==2){
     tabvar<-table(y.vect)[table(y.vect)>=1]   #tabvar counts n in all categories with at least one observation
@@ -222,18 +227,18 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
       errorMessage.y<-"ERROR: y (response) vector is binary with one category less than filter threshold for table cell size"
     }
   }
-  
-  
-  #Check x matrix validity 
-  #Check no dichotomous x vectors with between 1 and filter.threshold 
-  #observations at either level 
-  
+
+
+  #Check x matrix validity
+  #Check no dichotomous x vectors with between 1 and filter.threshold
+  #observations at either level
+
   Xpar.invalid<-rep(0,num.p)
   x.invalid<-0 #Any x parameter invalud
-  
+
   for(pj in 1:num.p){
-    unique.values.noNA<-unique((X.mat[,pj])[stats::complete.cases(X.mat[,pj])]) 
-    
+    unique.values.noNA<-unique((X.mat[,pj])[stats::complete.cases(X.mat[,pj])])
+
     if(length(unique.values.noNA)==2){
       tabvar<-table(X.mat[,pj])[table(X.mat[,pj])>=1] #tabvar counts n in all categories with at least one observation
       min.category<-min(tabvar)
@@ -244,19 +249,19 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
       }
     }
   }
-  
-  
-  
-  
+
+
+
+
   #Check w vector validity
   w.invalid<-0
-  
+
   if(!is.null(pw.vect))
   {
     w.vect<-pw.vect
-    
+
     unique.values.noNA.w<-unique(w.vect[stats::complete.cases(w.vect)])
-    
+
     if(length(unique.values.noNA.w)==2){
       tabvar<-table(w.vect)[table(w.vect)>=1]   #tabvar counts n in all categories with at least one observation
       min.category<-min(tabvar)
@@ -266,17 +271,17 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
       }
     }
   }
-  
+
   #Check o vector validity
   o.invalid<-0
-  
+
   if(!is.null(offset.vect))
-  {	
+  {
     #Keep vector name consistent
     o.vect<-offset.vect
-    
+
     unique.values.noNA.o<-unique(o.vect[stats::complete.cases(o.vect)])
-    
+
     if(length(unique.values.noNA.o)==2){
       tabvar<-table(o.vect)[table(o.vect)>=1]   #tabvar counts n in all categories with at least one observation
       min.category<-min(tabvar)
@@ -290,20 +295,20 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
   ###############################################
   #FIT MODEL AFTER CONFIRMING NO DISCLOSURE RISK#
   ###############################################
-  
+
   disclosure.risk<-0
-  
+
   if(y.invalid>0||w.invalid>0||o.invalid>0||sum(Xpar.invalid)>0||glm.saturation.invalid>0){
     disclosure.risk<-1
   }
-  
+
   if(disclosure.risk==0)
   {
 
 ########################
 # set up control object#
 ########################
-   
+
 #Temporary code
     control.obj<-lme4::lmerControl()
 
@@ -312,9 +317,9 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
 control.text<-"lme4::lmerControl("
 
 
-#Sort control_value 
+#Sort control_value
 if(!is.null(control_type)){
-	
+
 	if(!is.null(control_value.transmit))
 	{
 		if(!is.numeric(control_value.transmit))
@@ -331,7 +336,7 @@ if(!is.null(control_type)){
 if(is.null(control_type)){
 	  control_value<-NULL
 	 }
-}	
+}
 
 #Sort control_type
 if(!is.null(control_type)){
@@ -340,27 +345,27 @@ if(!is.null(control_type)){
 if(control_type=="check.conv.grad")
 		{
 			default.value<-2.0e-3
-			
+
 			if(is.null(control_value)){
 			control_value<-default.value
 			}
       full.control.text<-paste0(control.text,"check.conv.grad = lme4::.makeCC('warning', tol=",control_value,", relTol=NULL))")
 			control.obj<-eval(parse(text=full.control.text))
 		}
-		
-#Code for xtol_rel	
+
+#Code for xtol_rel
 		if(control_type=="xtol_rel")
 		{
 			default.value<-1.0e-7
-			
+
 			if(is.null(control_value)){
 			control_value<-default.value
 			}
-			
+
             full.control.text<-paste0(control.text,"optCtrl=list(",control_type,"=",control_value,"))")
 			control.obj<-eval(parse(text=full.control.text))
 		}
-		
+
     }
 
 if(!is.null(optimizer)&&optimizer!="nloptwrap")
@@ -371,7 +376,7 @@ if(!is.null(optimizer)&&optimizer!="nloptwrap")
 
     #mg <- lme4::lmer(formula2use, offset=offset, weights=weights, data=dataDF, REML = REML, verbose = verbose, control = control.obj)
     #iterations <- utils::capture.output(try(mg <- lme4::lmer(formula2use, offset=offset.to.use, weights=weights.to.use, data=dataDF, REML = REML, verbose = verbose, control = control.obj)))
-    
+
     iterations = utils::capture.output(mg <- try(lme4::lmer(formula2use, offset=offset.to.use, weights=weights.to.use, data=dataDF, REML = REML, verbose = verbose, control = control.obj)))
 
     if(inherits(mg, "try-error")) {          # error happened
@@ -389,41 +394,41 @@ if(!is.null(optimizer)&&optimizer!="nloptwrap")
     }
 
     outlist = summary_mg
-    
+
     outlist$Ntotal <- Ntotal
     outlist$Nvalid <- Nvalid
     outlist$Nmissing <- Nmissing
-    
+
   }else{
     errorMessage.d1<-"ERROR: Model failed in this source because of an enhanced risk of disclosure"
     errorMessage.d2<-"The following message(s) identify the cause of this enhanced risk"
-    
+
     outlist.1<-list(errorMessage.1=errorMessage.d1)
     outlist.2<-list(errorMessage.2=errorMessage.d2)
-    
+
     outlist.gos<-NULL
     if(glm.saturation.invalid==1){
-      outlist.gos<-list(errorMessage.gos=errorMessage.gos)		
+      outlist.gos<-list(errorMessage.gos=errorMessage.gos)
     }
-    
+
     outlist.y<-NULL
     if(y.invalid==1){
-      outlist.y<-list(errorMessage.y=errorMessage.y)		
+      outlist.y<-list(errorMessage.y=errorMessage.y)
     }
-    
+
     outlist.x<-NULL
     if(x.invalid==1){
-      outlist.x<-list(errorMessage.x=errorMessage.x)		
+      outlist.x<-list(errorMessage.x=errorMessage.x)
     }
-    
+
     outlist.w<-NULL
     if(w.invalid==1){
-      outlist.w<-list(errorMessage.w=errorMessage.w)		
+      outlist.w<-list(errorMessage.w=errorMessage.w)
     }
-    
+
     outlist.o<-NULL
     if(o.invalid==1){
-      outlist.o<-list(errorMessage.o=errorMessage.o)		
+      outlist.o<-list(errorMessage.o=errorMessage.o)
     }
 
     outlist<-list(outlist.1,outlist.2,outlist.gos,outlist.y,outlist.x,outlist.w,outlist.o, disclosure.risk = disclosure.risk)
@@ -432,7 +437,7 @@ if(!is.null(optimizer)&&optimizer!="nloptwrap")
   eval(quote(rm(offset.to.use)), envir = parent.frame())
   eval(quote(rm(weights.to.use)), envir = parent.frame())
   return(outlist)
-  
+
 }
 # AGGREGATE FUNCTION
 # lmerSLMADS2

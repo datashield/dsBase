@@ -1,4 +1,4 @@
-#' 
+#'
 #' @title Generates a density grid with or without a priori defined limits
 #' @description Generates a density grid that can then be used for heatmap or contour plots.
 #' @details Invalid cells (cells with count < to the set filter value for the minimum allowed
@@ -17,6 +17,12 @@
 #' (\code{class.x} and \code{class.y})
 #' @author Julia Isaeva, Amadou Gaye, Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass Frequencies @ Cross Tabs
+#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
+#'
 #' @export
 #'
 densityGridDS  <- function(x, y, limits=FALSE, x.min=NULL, x.max=NULL, y.min=NULL, y.max=NULL, numints=20){
@@ -28,29 +34,29 @@ densityGridDS  <- function(x, y, limits=FALSE, x.min=NULL, x.max=NULL, y.min=NUL
 
   #############################################################
   # MODULE 1: CAPTURE THE nfilter SETTINGS
-  thr <- dsBase::listDisclosureSettingsDS()				
-  nfilter.tab <- as.numeric(thr$nfilter.tab)					
-  #nfilter.glm <- as.numeric(thr$nfilter.glm)					
+  thr <- dsBase::listDisclosureSettingsDS()
+  nfilter.tab <- as.numeric(thr$nfilter.tab)
+  #nfilter.glm <- as.numeric(thr$nfilter.glm)
   #nfilter.subset <- as.numeric(thr$nfilter.subset)
-  #nfilter.string <- as.numeric(thr$nfilter.string)            
-  #nfilter.stringShort <- as.numeric(thr$nfilter.stringShort)  
-  #nfilter.kNN <- as.numeric(thr$nfilter.kNN)                  
+  #nfilter.string <- as.numeric(thr$nfilter.string)
+  #nfilter.stringShort <- as.numeric(thr$nfilter.stringShort)
+  #nfilter.kNN <- as.numeric(thr$nfilter.kNN)
   #############################################################
-    
+
   xvect.save <- xvect
   yvect.save <- yvect
-  
+
   xvect.not.missing <- 1-(is.na(xvect)*1)
   yvect.not.missing <- 1-(is.na(yvect)*1)
-  
+
   x.and.y.present <- xvect.not.missing * yvect.not.missing
-  
+
   xvect <- xvect.save[x.and.y.present==1]
   yvect <- yvect.save[x.and.y.present==1]
-  
-  if(limits==FALSE){ 
+
+  if(limits==FALSE){
     if((!is.null(x.min)) | (!is.null(x.max)) | (!is.null(y.min)) | (!is.null(y.max))){
-      stop('Density grid range should not be defined when variable limits is FALSE') 
+      stop('Density grid range should not be defined when variable limits is FALSE')
 	}else{
       y.min <- min(yvect)
       x.min <- min(xvect)
@@ -63,27 +69,27 @@ densityGridDS  <- function(x, y, limits=FALSE, x.min=NULL, x.max=NULL, y.min=NUL
         stop('All ranges for density grid should be defined')
       }
 	  }
-  }	
-  
+  }
+
   y.range <- y.max-y.min
   x.range <- x.max-x.min
-  
+
   y.interval <- y.range/numints
   x.interval <- x.range/numints
-  
+
   y.cuts <- seq(from=y.min, to=y.max, by=y.interval)
   y.mids <- seq(from=(y.min+y.interval/2), to=(y.max-y.interval/2), by=y.interval)
   y.cuts[numints+1] <- y.cuts[numints+1] * 1.001
-  
+
   x.cuts <- seq(from=x.min, to=x.max, by=x.interval)
   x.mids <- seq(from=(x.min+x.interval/2), to=(x.max-x.interval/2), by=x.interval)
   x.cuts[numints+1] <- x.cuts[numints+1] * 1.001
-  
+
   grid.density <- matrix(0, nrow=numints, ncol=numints)
   cell.count <- 0
-  
+
   # check if the counts in each grid meet the DataSHIELD privacy criteria and
-  # replace the grid.density to 0 if the counts are less than the filter value 
+  # replace the grid.density to 0 if the counts are less than the filter value
   for(j in 1:numints){
     for(k in 1:numints){
       grid.density[j,k] <- sum(1*(yvect >= y.cuts[k] & yvect < y.cuts[k+1] & xvect >= x.cuts[j] & xvect < x.cuts[j+1]), na.rm=TRUE)
@@ -93,11 +99,11 @@ densityGridDS  <- function(x, y, limits=FALSE, x.min=NULL, x.max=NULL, y.min=NUL
       }
     }
   }
-  
+
   grid.density.obj <- cbind(grid.density, x.mids, y.mids)
-  
+
   title.text <- paste('Number of invalid cells (cells with counts >0 and < nfilter.tab ) is ', cell.count, sep='')
-  
+
   names(dimnames(grid.density.obj))[2] <- title.text
   names(dimnames(grid.density.obj))[1] <- ''
 

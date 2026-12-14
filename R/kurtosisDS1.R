@@ -1,8 +1,8 @@
-#' 
+#'
 #' @title Calculates the kurtosis of a numeric variable
 #' @description This function calculates the kurtosis of a numeric variable for each study separately.
-#' @details The function calculates the kurtosis of an input variable x with three different methods. 
-#' The method is specified by the argument \code{method} in the client-side \code{ds.kurtosis} function. 
+#' @details The function calculates the kurtosis of an input variable x with three different methods.
+#' The method is specified by the argument \code{method} in the client-side \code{ds.kurtosis} function.
 #' @param x a string character, the name of a numeric variable.
 #' @param method an integer between 1 and 3 selecting one of the algorithms for computing kurtosis
 #' detailed in the headers of the client-side \code{ds.kurtosis} function.
@@ -10,6 +10,10 @@
 #' \code{class}, the class of the input object for client-side consistency checking.
 #' @author Demetris Avraam, for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass Shape @ Kurtosis
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
+#'
 #' @export
 #'
 kurtosisDS1 <- function (x, method){
@@ -19,19 +23,19 @@ kurtosisDS1 <- function (x, method){
   thr <- dsBase::listDisclosureSettingsDS()
   nfilter.tab <- as.numeric(thr$nfilter.tab)
   #############################################################
-  
+
   x.val <- .loadServersideObject(x)
   .checkClass(obj = x.val, obj_name = x, permitted_classes = c("numeric", "integer"))
   x <- x.val[stats::complete.cases(x.val)]
-  
+
   if(length(x) < nfilter.tab){
     kurtosis.out <- NA
     studysideMessage <- "FAILED: Nvalid less than nfilter.tab"
     stop(studysideMessage, call. = FALSE)
   }else{
-    
+
     g2 <- length(x) * sum((x - mean(x))^4)/(sum((x - mean(x))^2)^2) - 3
-    
+
     if(method==1){
       kurtosis.out <- g2
     }
@@ -45,7 +49,7 @@ kurtosisDS1 <- function (x, method){
 
   out.obj <- list(Kurtosis=kurtosis.out, Nvalid=length(x), class=class(x.val))
   return(out.obj)
-  
+
 }
 #AGGREGATE FUNCTION
 # kurtosisDS1

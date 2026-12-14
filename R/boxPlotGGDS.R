@@ -1,25 +1,30 @@
 #' @title Create the identity stats and necessary data to draw a plot on the client
-#' 
+#'
 #' @description In order to create a non disclosive box plot, the data that is passed to the client
 #' is purely geometrical aspects of the plot, as a ggplot object contains all the data inside, only the graphical
-#' parameters are passed. There are three different cases depending if there are grouping variables. 
+#' parameters are passed. There are three different cases depending if there are grouping variables.
 #' The outliers are also removed from the graphical parameters.
 #'
 #' @param data_table.name \code{character} Name of a server-side data frame that holds the information to be plotted, arranged as: \cr
-#' 
+#'
 #'  Column 'x': Names on the X axis of the boxplot, aka variables to plot \cr
 #'  Column 'value': Values for that variable (raw data of columns rbinded) \cr
 #'  Column 'group': (Optional) Values of the grouping variable \cr
 #'  Column 'group2': (Optional) Values of the second grouping variable \cr
-#' 
-#' @param group \code{character} (default \code{NULL}) Name of the first grouping variable. 
-#' @param group2 \code{character} (default \code{NULL}) Name of the second grouping variable. 
+#'
+#' @param group \code{character} (default \code{NULL}) Name of the first grouping variable.
+#' @param group2 \code{character} (default \code{NULL}) Name of the second grouping variable.
 #'
 #' @return \code{list} with: \cr
 #' -\code{data frame} Geometrical parameters (identity stats of ggplot) \cr
 #' -\code{character} Type of plot (single_group, double_group or no_group) \cr
 #'
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass Position @ Box Plot
+#' @hasRiskEvaluation ClassDisclosure: Suppression @ nfilter.subset
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.subset
+#'
 #' @export
 
 boxPlotGGDS <- function(data_table.name, group = NULL, group2 = NULL){
@@ -31,7 +36,7 @@ boxPlotGGDS <- function(data_table.name, group = NULL, group2 = NULL){
   thr <- dsBase::listDisclosureSettingsDS()                         #
   nfilter.subset <- as.numeric(thr$nfilter.subset)                  #
   ###################################################################
-  
+
   if(!is.null(group) & is.null(group2)){
     stats_full <- stats::aggregate(.~group+x, data_table, function(x){stats::quantile(x,c(0.05,0.25,0.5,0.75,0.95))})
     stats_n <- stats::aggregate(.~group+x, data_table, function(x){length(x)})$value
@@ -39,7 +44,7 @@ boxPlotGGDS <- function(data_table.name, group = NULL, group2 = NULL){
     stats_full$value <- NULL
     stats_full <- cbind(stats_full, stats, stats_n)
     colnames(stats_full) <- c("group", "x", "ymin", "lower", "middle", "upper", "ymax", "n")
-    
+
     results <- list(data = stats_full, "single_group")
   }
   else if(!is.null(group) & !is.null(group2)){
@@ -49,7 +54,7 @@ boxPlotGGDS <- function(data_table.name, group = NULL, group2 = NULL){
     stats_full$value <- NULL
     stats_full <- cbind(stats_full, stats, stats_n)
     colnames(stats_full) <- c("group", "group2", "x", "ymin", "lower", "middle", "upper", "ymax", "n")
-    
+
     results <- list(data = stats_full, "double_group")
   }
   else{

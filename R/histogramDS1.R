@@ -1,9 +1,9 @@
-#' 
+#'
 #' @title returns the minimum and the maximum of the input numeric vector
 #' @description this function returns the minimum and maximum of the input numeric vector which
-#' depends on the argument \code{method.indicator}. If the method.indicator is set to 1 (i.e. the 
+#' depends on the argument \code{method.indicator}. If the method.indicator is set to 1 (i.e. the
 #' 'smallCellsRule' is used) the computed minimum and maximum values are multiplied by a very small
-#' random number. If the method.indicator is set to 2 (i.e. the 'deterministic' method is used) the 
+#' random number. If the method.indicator is set to 2 (i.e. the 'deterministic' method is used) the
 #' function returns the minimum and maximum values of the vector with the scaled centroids. If the
 #' method.indicator is set to 3 (i.e. the 'probabilistic' method is used) the function returns the
 #' minimum and maximum values of the generated 'noisy' vector.
@@ -12,7 +12,7 @@
 #' control that is used for the generation of the histogram. If the value is equal to 1 then the
 #' 'smallCellsRule' is used. If the value is equal to 2 then the 'deterministic' method is used.
 #' If the value is set to 3 then the 'probabilistic' method is used.
-#' @param k the number of the nearest neighbours for which their centroid is calculated if the 
+#' @param k the number of the nearest neighbours for which their centroid is calculated if the
 #' \code{method.indicator} is equal to 2 (i.e. deterministic method).
 #' @param noise the percentage of the initial variance that is used as the variance of the embedded
 #' noise if the \code{method.indicator} is equal to 3 (i.e. probabilistic method).
@@ -20,6 +20,18 @@
 #' vector (\code{range}) and the class of the input vector (\code{class})
 #' @author Amadou Gaye, Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass EndPoints @ Maximum
+#' @statbarnClass EndPoints @ Minimum
+#' @hasRiskEvaluation ClassDisclosure: Noise @ Additional Automated Method Used
+#' @hasRiskEvaluation LowCount: Noise @ Additional Automated Method Used
+#'
+#' @hasRiskEvaluation ClassDisclosure: Noise @ nfilter.kNN
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.kNN
+#'
+#' @hasRiskEvaluation ClassDisclosure: Noise @ nfilter.noise
+#' @hasRiskEvaluation LowCount: Noise @ nfilter.noise
+#'
 #' @export
 #'
 histogramDS1 <- function(x, method.indicator, k, noise){
@@ -40,14 +52,14 @@ histogramDS1 <- function(x, method.indicator, k, noise){
   nfilter.levels.density <- as.numeric(thr$nfilter.levels.density) #
   nfilter.levels.max <- as.numeric(thr$nfilter.levels.max)         #
   ##################################################################
-  
+
   # back-up current .Random.seed and revert on.exit
   if (exists(x = ".Random.seed", envir = globalenv())) {
       assign(x = ".old_seed", value = .Random.seed, envir = parent.frame());
       on.exit({ assign(x = ".Random.seed", value = parent.frame()$.old_seed, envir = globalenv()); remove(".old_seed", envir = parent.frame()) }, add = TRUE)
   } else
       on.exit(if (exists(x = ".Random.seed", envir = globalenv())) remove(".Random.seed", envir = globalenv()), add = TRUE)
-  
+
   if (method.indicator==1){
 
     # the study-specific seed for random number generation

@@ -20,11 +20,48 @@ a list including the kurtosis of the input numeric variable, the number of valid
 This function calculates the kurtosis of a numeric variable for each study separately.
 }
 \details{
-The function calculates the kurtosis of an input variable x with three different methods. 
+The function calculates the kurtosis of an input variable x with three different methods.
 The method is specified by the argument \code{method} in the client-side \code{ds.kurtosis} function.
 }
 \author{
 Demetris Avraam, for DataSHIELD Development Team
 
 Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+}
+\section{Statbarn framework}{
+
+	\itemize{
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+Shape
+
+
+Shape outputs refer to measures that describe or show the characteristics of data distributions. They provide information on elements such as symmetry, peaks and tail behaviour. These comprise standard deviation, skewness, and kurtosis.
+}
+		\itemize{ \item \strong{Statistical Term: }
+Kurtosis
+
+
+A statistical measure that describes the “tailedness” or peakedness of a data distribution.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowDegreesOfFreedom
+
+
+The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.tab
+
+
+If cell size is below pre-defined threshold function stops and gives warning
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Suppression
+
+
+Sensitive cells or values are deliberately withheld or hidden to prevent disclosure risk.
+}
+	}
 }

@@ -14,6 +14,29 @@
 #' is returned to the clientside. It has the same number of dimensions as INDEX.
 #' @author Paul Burton, Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#'
+#' @statbarnClass Frequencies @ Frequency Tables
+#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
+#'
+#' @statbarnClass LinearAggregations @ Mean
+#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Dominance: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
+#'
+#' @statbarnClass NotClassifiedYet @ Quantiles
+#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
+#'
+#' @statbarnClass Shape @ Standard Deviation
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
+#'
+#' @statbarnClass LinearAggregations @ Sum
+#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Dominance: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
+#'
 #' @export
 tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
 
@@ -43,12 +66,12 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
     active.factor <- .loadServersideObject(active.factor.name)
     length.test.vector[g] <- length(active.factor)
   }
-  
+
   for(h in 1:num.factors){
     if(length.2.test!=length.test.vector[h]){
       return.message <- "Error: the output variable and all indexing factors must be of equal length"
       stop(return.message, call. = FALSE)
-    }  
+    }
   }
 
   # convert INDEX.names format from transmittable to actionable form (a list of vectors)
@@ -61,21 +84,21 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
   df <- as.data.frame(cbind(X, do.call(cbind, INDEX)))
   colnames(df) <- c(X.name, INDEX.factors)
   df.complete <- df[stats::complete.cases(df),]
-   
+
   X.complete <- df.complete[,X.name]
   INDEX.complete <- df.complete[,c(INDEX.factors)]
-   
+
   INDEX.complete.list <- list()
   if(num.factors > 1){
     for(i in 1:ncol(INDEX.complete)) {
       INDEX.complete.list[[i]] <- INDEX.complete[,i]
     }
-    names(INDEX.complete.list) <- colnames(INDEX.complete) 
+    names(INDEX.complete.list) <- colnames(INDEX.complete)
     INDEX <- INDEX.complete.list
   }else{
     INDEX <- list(INDEX.complete)
-  }   
-   
+  }
+
   ##################
   #disclosure traps#
   ##################
@@ -89,10 +112,10 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
   #################
   #Valid functions#
   #################
-  
+
   # N
   if(FUN.name=="N" || FUN.name=="length" || FUN.name=="Length" || FUN.name=="LENGTH"){
-    
+
     # make output neat if up to two INDEX factors
     if(num.factors==1){
       factor1.levels <- levels(factor(INDEX[[1]]))
@@ -102,7 +125,7 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
       }
       dimnames(N.count)[[1]] <- factor1.level.names
     }
-    
+
     if(num.factors==2){
       factor1.levels <- levels(factor(INDEX[[1]]))
       factor1.level.names <- factor1.levels
@@ -117,17 +140,17 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
       dimnames(N.count)[[1]] <- factor1.level.names
       dimnames(N.count)[[2]] <- factor2.level.names
     }
-    
+
     output <- list(N=N.count)
     return(output)
   }
-  
-  
+
+
   # MEAN
   if(FUN.name=="mean" || FUN.name=="Mean" || FUN.name=="MEAN"){
-    
+
     Mean <- tapply(X.complete, INDEX, base::mean)
-    
+
     # make output neat if up to two INDEX factors
     if(num.factors==1){
       factor1.levels <- levels(factor(INDEX[[1]]))
@@ -138,7 +161,7 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
       dimnames(Mean)[[1]] <- factor1.level.names
       dimnames(N.count)[[1]] <- factor1.level.names
     }
-    
+
     if(num.factors==2){
       factor1.levels <- levels(factor(INDEX[[1]]))
       factor1.level.names <- factor1.levels
@@ -155,16 +178,16 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
       dimnames(N.count)[[1]] <- factor1.level.names
       dimnames(N.count)[[2]] <- factor2.level.names
     }
-    
+
     output <- list(Mean=Mean, N=N.count)
     return(output)
   }
-  
+
   # SD
   if(FUN.name=="sd" || FUN.name=="SD"){
-    
+
     SD <- tapply(X.complete, INDEX, stats::sd)
-    
+
     # make output neat if up to two INDEX factors
     if(num.factors==1){
       factor1.levels <- levels(factor(INDEX[[1]]))
@@ -175,7 +198,7 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
       dimnames(SD)[[1]] <- factor1.level.names
       dimnames(N.count)[[1]] <- factor1.level.names
     }
-    
+
     if(num.factors==2){
       factor1.levels <- levels(factor(INDEX[[1]]))
       factor1.level.names <- factor1.levels
@@ -192,16 +215,16 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
       dimnames(N.count)[[1]] <- factor1.level.names
       dimnames(N.count)[[2]] <- factor2.level.names
     }
-    
+
     output <- list(SD=SD, N=N.count)
     return(output)
   }
-  
+
   # SUM
   if(FUN.name=="sum" || FUN.name=="Sum" || FUN.name=="SUM"){
-    
+
     Sum <- tapply(X.complete, INDEX, base::sum)
-    
+
     # make output neat if up to two INDEX factors
     if(num.factors==1){
       factor1.levels <- levels(factor(INDEX[[1]]))
@@ -212,7 +235,7 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
       dimnames(Sum)[[1]] <- factor1.level.names
       dimnames(N.count)[[1]] <- factor1.level.names
     }
-    
+
     if(num.factors==2){
       factor1.levels <- levels(factor(INDEX[[1]]))
       factor1.level.names <- factor1.levels
@@ -229,35 +252,35 @@ tapplyDS <- function(X.name, INDEX.names.transmit, FUN.name){
       dimnames(N.count)[[1]] <- factor1.level.names
       dimnames(N.count)[[2]] <- factor2.level.names
     }
-    
+
     output <- list(Sum=Sum, N=N.count)
     return(output)
   }
-  
-  
+
+
   # QUANTILE
   if(FUN.name=="quantile" || FUN.name=="Quantile" || FUN.name=="QUANTILE"){
-    
+
     if(num.factors > 1){
       studysideMessage <- "Quantile will only work with one indexing factor but you can combine several factors into one. e.g. two factors with f1 and f2 levels respectively can be combined into one with f1 x f2 levels"
       stop(studysideMessage, call. = FALSE)
     }
     probs.vector <- c(0.05,0.1,0.2,0.25,0.3,0.33,0.4,0.5,0.6,0.67,0.7,0.75,0.8,0.9,0.95)
     Quantile <- tapply(X.complete, INDEX, stats::quantile, probs=probs.vector)
-    
+
     factor1.levels <- levels(factor(INDEX[[1]]))
     factor1.level.names <- factor1.levels
     for(u in 1:length(factor1.levels)){
       factor1.level.names[u] <- paste0(INDEX.factors[1], ".", factor1.levels[u])
     }
     dimnames(Quantile)[[1]] <- factor1.level.names
-    
+
     return(Quantile)
   }
-  
+
   return.message <- "Please specify a valid DataSHIELD tapply function e.g. FUN.name='mean' or FUN.name='sd'"
   return(return.message)
- 
+
 }
 # AGGREGATE.FUNCTION
 # tapplyDS

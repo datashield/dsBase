@@ -23,3 +23,129 @@ Burton, P.; Gaye, A.
 
 Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 }
+\section{Statbarn framework}{
+
+	\itemize{
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+LinearAggregations
+
+
+This class covers sums, means, ratios etc. These are stats that provide a snapshot of the datas characteristics that dont relate to any one data point and instead are calculated with many or all of the points in a data set. This class also includes linear concentration ratios (eg share of the top N observations).
+}
+		\itemize{ \item \strong{Statistical Term: }
+Mean
+
+
+The arithmetic average of a set of values, calculated by summing all values and dividing by their count.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowCount
+
+
+The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+No Automated Disclosure Method Available
+
+
+There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Non-technical Mitigation Recommended
+
+
+DataSHIELD mannual check recommended
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+Dominance
+
+
+The risk that a small number of individuals contribute a disproportionately large share of a cells value, making it easier to identify or infer their data.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+No Automated Disclosure Method Available
+
+
+There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Non-technical Mitigation Recommended
+
+
+DataSHIELD mannual check recommended
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+Differencing
+
+
+A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+No Automated Disclosure Method Available
+
+
+There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Non-technical Mitigation Recommended
+
+
+DataSHIELD mannual check recommended
+}
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+NotClassifiedYet
+
+
+Statistical term has not yet been classified into a Statbarn.
+}
+		\itemize{ \item \strong{Statistical Term: }
+Quantiles
+
+
+a quantile is a data item which corresponds to specific elements x in the range of a variate X
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+ClassDisclosure
+
+
+The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+No Automated Disclosure Method Available
+
+
+There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Non-technical Mitigation Recommended
+
+
+DataSHIELD mannual check recommended
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowCount
+
+
+The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+Additional Automated Method Used
+
+
+This has multiple descriptions and a naming convention or generalisation may be required
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Suppression
+
+
+Sensitive cells or values are deliberately withheld or hidden to prevent disclosure risk.
+}
+	}
+}

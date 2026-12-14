@@ -14,7 +14,7 @@ control that is used for the generation of the histogram. If the value is equal 
 'smallCellsRule' is used. If the value is equal to 2 then the 'deterministic' method is used.
 If the value is set to 3 then the 'probabilistic' method is used.}
 
-\item{k}{the number of the nearest neighbours for which their centroid is calculated if the 
+\item{k}{the number of the nearest neighbours for which their centroid is calculated if the
 \code{method.indicator} is equal to 2 (i.e. deterministic method).}
 
 \item{noise}{the percentage of the initial variance that is used as the variance of the embedded
@@ -26,9 +26,9 @@ vector (\code{range}) and the class of the input vector (\code{class})
 }
 \description{
 this function returns the minimum and maximum of the input numeric vector which
-depends on the argument \code{method.indicator}. If the method.indicator is set to 1 (i.e. the 
+depends on the argument \code{method.indicator}. If the method.indicator is set to 1 (i.e. the
 'smallCellsRule' is used) the computed minimum and maximum values are multiplied by a very small
-random number. If the method.indicator is set to 2 (i.e. the 'deterministic' method is used) the 
+random number. If the method.indicator is set to 2 (i.e. the 'deterministic' method is used) the
 function returns the minimum and maximum values of the vector with the scaled centroids. If the
 method.indicator is set to 3 (i.e. the 'probabilistic' method is used) the function returns the
 minimum and maximum values of the generated 'noisy' vector.
@@ -37,4 +37,149 @@ minimum and maximum values of the generated 'noisy' vector.
 Amadou Gaye, Demetris Avraam for DataSHIELD Development Team
 
 Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+}
+\section{Statbarn framework}{
+
+	\itemize{
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+EndPoints
+
+
+Minimum and maximum values for a variable.
+}
+		\itemize{ \item \strong{Statistical Term: }
+Maximum
+
+
+The highest observed or recorded values of outcome.
+}
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+EndPoints
+
+
+Minimum and maximum values for a variable.
+}
+		\itemize{ \item \strong{Statistical Term: }
+Minimum
+
+
+The lowest observed or recorded values of outcome.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+ClassDisclosure
+
+
+The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+Additional Automated Method Used
+
+
+This has multiple descriptions and a naming convention or generalisation may be required
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowCount
+
+
+The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+Additional Automated Method Used
+
+
+This has multiple descriptions and a naming convention or generalisation may be required
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+ClassDisclosure
+
+
+The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.kNN
+
+
+For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowCount
+
+
+The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.kNN
+
+
+For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Suppression
+
+
+Sensitive cells or values are deliberately withheld or hidden to prevent disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+ClassDisclosure
+
+
+The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.noise
+
+
+Additive noise added to vector and new min and max values calculated from noisy vector
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+\item \strong{Associated Risks and Mitigation Measures }
+		\itemize{ \item \strong{Risk: }
+LowCount
+
+
+The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
+}
+		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+nfilter.noise
+
+
+Additive noise added to vector and new min and max values calculated from noisy vector
+}
+		\itemize{ \item \strong{Is Mitigated By Measure: }
+Noise
+
+
+Random or controlled perturbation added to data or outputs to mask individual contributions and reduce disclosure risk.
+}
+	}
 }

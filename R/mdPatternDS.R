@@ -1,6 +1,6 @@
 #'
 #' @title Missing data pattern with disclosure control
-#' @description This function is a serverside aggregate function that computes the 
+#' @description This function is a serverside aggregate function that computes the
 #' missing data pattern using mice::md.pattern and applies disclosure control to
 #' prevent revealing small cell counts.
 #' @details This function calls the mice::md.pattern function to generate a matrix
@@ -40,6 +40,12 @@
 #' @author Xavier Escribà montagut for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #' @import mice
+#'
+#' @statbarnClass Frequencies @ Frequency Tables
+#' @hasRiskEvaluation ClassDisclosure: Suppression @ nfilter.tab
+#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
+#'
 #' @export
 #'
 mdPatternDS <- function(x){
@@ -96,9 +102,9 @@ mdPatternDS <- function(x){
   return(list(
     pattern = pattern,
     valid = (validity == "valid"),
-    message = ifelse(validity == "valid", 
+    message = ifelse(validity == "valid",
                      "Valid: all pattern counts meet disclosure requirements",
-                     paste0("Invalid: some pattern counts below threshold (", 
+                     paste0("Invalid: some pattern counts below threshold (",
                             nfilter.tab, ") have been suppressed")),
     class = class(x.val)
   ))
