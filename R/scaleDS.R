@@ -35,10 +35,10 @@ scaleDS <- function(x=NULL, newobj=NULL, add.column=NULL) {
       dataframe_name <- strsplit(x, "\\$")[[1]][1]
       column_name <- strsplit(x, "\\$")[[1]][2]
       
-      df <-get(dataframe_name)
+      df <- .loadServersideObject(dataframe_name)
     } else {
       
-      object <-get(x)
+      object <- .loadServersideObject(x)
     }
   }
   
