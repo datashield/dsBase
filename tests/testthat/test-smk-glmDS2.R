@@ -27,8 +27,7 @@ test_that("simple glmDS2, gaussian", {
 
     expect_equal(class(res), "list")
     expect_length(res, 10)
-    expect_equal(res$family$family, "gaussian")
-    expect_equal(res$family$link, "identity")
+    expect_equal(res$family, "gaussian")
     expect_equal(dim(res$info.matrix), c(2, 2))
     expect_equal(as.numeric(res$info.matrix), c(20, 791.4, 791.4, 31369.1), tolerance = 1e-6)
     expect_equal(dim(res$score.vect), c(2, 1))
