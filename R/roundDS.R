@@ -29,14 +29,6 @@
 #'
 roundDS <- function(x, type, digits, add.column, newobj) {
   
-  # If x is NULL, throw and error.
-  if (is.null(x)) {
-    stop("Input object couldn't be found, please provide an object for rounding in the correct format. 
-          For vectors, supply an existing object name; for columns, use the format dataframe$column, 
-          where 'dataframe' is the name of the data frame and 'column' is the column name, 
-          and ensure that both exist.", call. = FALSE)
-  }
-  
   add.column <- as.logical(add.column)
   
   # Check if object is a column (contains $), if it is then save the dataframe name for later use if necessary
@@ -49,13 +41,9 @@ roundDS <- function(x, type, digits, add.column, newobj) {
   }
   
   
-  if(!is.null(x)&&!(is_column))
-  {
-    object <- get(x)
-    
-  } else if(!is.null(x)&&is_column){
-    df <- get(dataframe_name)
-    object <- df[[column_name]] 
+  object <- .loadServersideObject(x)
+  if(is_column){
+    df <- .loadServersideObject(dataframe_name)
   }
   
   result <- switch(type,
