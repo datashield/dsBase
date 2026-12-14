@@ -132,7 +132,7 @@ The risk that released statistical outputs allow an attacker to infer details ab
 nfilter.noise
 
 
-Additive noise added to vector and new min and max values calculated from noisy vector
+Additive noise added to vector and new min and max values calculated from noisy vector.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
 Noise
@@ -151,7 +151,7 @@ A risk that combining multiple outputs allows to deduce sensitive information ab
 nfilter.noise
 
 
-Additive noise added to vector and new min and max values calculated from noisy vector
+Additive noise added to vector and new min and max values calculated from noisy vector.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
 Noise
@@ -170,7 +170,7 @@ The disclosure risk that arises when cells in a table have very few observations
 nfilter.noise
 
 
-Additive noise added to vector and new min and max values calculated from noisy vector
+Additive noise added to vector and new min and max values calculated from noisy vector.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
 Noise

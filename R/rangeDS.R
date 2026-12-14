@@ -8,8 +8,8 @@
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
 #' @statbarnClass EndPoints @ Range
-#' @hasRiskEvaluation ClassDisclosure: Noise @ Additional Automated Method Used
-#' @hasRiskEvaluation LowCount: Noise @ Additional Automated Method Used
+#' @hasRiskEvaluation ClassDisclosure: Noise @ Additional Automated Method Used (Multiplicative Noise)
+#' @hasRiskEvaluation LowCount: Noise @ Additional Automated Method Used (Multiplicative Noise)
 #'
 #' @export
 #'

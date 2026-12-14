@@ -82,7 +82,7 @@ The risk that released statistical outputs allow an attacker to infer details ab
 nfilter.tab
 
 
-If cell size is below pre-defined threshold function stops and gives warning
+If cell size is below pre-defined threshold function stops and gives warning.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
 Suppression
@@ -120,7 +120,7 @@ The disclosure risk that arises when cells in a table have very few observations
 nfilter.tab
 
 
-If cell size is below pre-defined threshold function stops and gives warning
+If cell size is below pre-defined threshold function stops and gives warning.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
 Suppression

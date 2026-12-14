@@ -23,8 +23,8 @@
 #'
 #' @statbarnClass EndPoints @ Maximum
 #' @statbarnClass EndPoints @ Minimum
-#' @hasRiskEvaluation ClassDisclosure: Noise @ Additional Automated Method Used
-#' @hasRiskEvaluation LowCount: Noise @ Additional Automated Method Used
+#' @hasRiskEvaluation ClassDisclosure: Noise @ Additional Automated Method Used (Multiplicative Noise)
+#' @hasRiskEvaluation LowCount: Noise @ Additional Automated Method Used (Multiplicative Noise)
 #'
 #' @hasRiskEvaluation ClassDisclosure: Noise @ nfilter.kNN
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.kNN

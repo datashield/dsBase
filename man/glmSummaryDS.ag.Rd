@@ -59,10 +59,10 @@ LowDegreesOfFreedom
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
 }
 		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
-Additional Automated Method Used
+Additional Automated Method Used (Suppression)
 
 
-This has multiple descriptions and a naming convention or generalisation may be required
+Only returns non-disclosive components computed from a general linear model used for the prediction of regression responses.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
 Suppression

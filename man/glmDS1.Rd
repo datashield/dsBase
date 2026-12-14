@@ -66,7 +66,7 @@ The risk that statistical outputs are based on very few independent pieces of in
 nfilter.glm
 
 
-Tests for over saturation of model by testing whether proportion of parameters is greater than pre-defined threshold
+Tests for over saturation of model by testing whether proportion of parameters is greater than pre-defined threshold.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
 Suppression
@@ -85,7 +85,7 @@ The risk that statistical outputs are based on very few independent pieces of in
 nfilter.tab
 
 
-If cell size is below pre-defined threshold function stops and gives warning
+If cell size is below pre-defined threshold function stops and gives warning.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
 Suppression

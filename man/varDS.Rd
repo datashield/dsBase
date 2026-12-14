@@ -54,7 +54,7 @@ The risk that statistical outputs are based on very few independent pieces of in
 nfilter.tab
 
 
-If cell size is below pre-defined threshold function stops and gives warning
+If cell size is below pre-defined threshold function stops and gives warning.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
 Suppression

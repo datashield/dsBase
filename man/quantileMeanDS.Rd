@@ -136,10 +136,10 @@ LowCount
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
 		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
-Additional Automated Method Used
+Additional Automated Method Used (Other)
 
 
-This has multiple descriptions and a naming convention or generalisation may be required
+This function uses the isValidDS fuction to check input vector is not smaller than pre-defined threshold using nfilter.tab.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
 Suppression

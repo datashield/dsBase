@@ -12,9 +12,9 @@
 #' @return List with `max.time`
 #'
 #' @statbarnClass EndPoints @ Maximum
-#' @hasRiskEvaluation ClassDisclosure: Noise @ Additional Automated Method Used
+#' @hasRiskEvaluation ClassDisclosure: Noise @ Additional Automated Method Used (Multiplicative Noise)
 #' @hasRiskEvaluation ClassDisclosure: Suppression @ nfilter.string
-#' @hasRiskEvaluation LowCount: Noise @ Additional Automated Method Used
+#' @hasRiskEvaluation LowCount: Noise @ Additional Automated Method Used (Multiplicative Noise)
 #'
 #' @export
 #'

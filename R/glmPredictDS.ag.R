@@ -37,7 +37,7 @@
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
 #' @statbarnClass CorrelationCoefficients @ General Linear Model
-#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ Additional Automated Method Used
+#' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ Additional Automated Method Used (Suppression)
 #'
 #' @export
 #'

@@ -17,7 +17,7 @@
 #'
 #' @statbarnClass NotClassifiedYet @ Quantiles
 #' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation LowCount: Suppression @ Additional Automated Method Used
+#' @hasRiskEvaluation LowCount: Suppression @ Additional Automated Method Used (Other)
 #'
 #'
 quantileMeanDS <- function (x) {
