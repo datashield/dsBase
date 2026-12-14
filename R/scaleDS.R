@@ -13,6 +13,7 @@
 #' if \code{TRUE}, the result is added as a new column in the existing data-frame. Default is \code{FALSE}.
 #' 
 #' @author Zulal Bekerecioglu
+#' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #' @return the created numeric vector or the updated dataframe with the added column
 #' @export
 #'

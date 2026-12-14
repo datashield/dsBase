@@ -26,4 +26,6 @@ This assign function is based on the native R function \code{data.frame}
 }
 \author{
 Tim Cadman
+
+Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 }

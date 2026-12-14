@@ -36,4 +36,6 @@ Note: \code{add.column = TRUE} is only valid for data-frame inputs.
 }
 \author{
 Zulal Bekerecioglu
+
+Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 }

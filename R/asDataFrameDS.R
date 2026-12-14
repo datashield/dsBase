@@ -10,6 +10,7 @@
 #' "asdataframe.newobj") which is written to the serverside. For further
 #' details see help on the clientside function \code{ds.asDataMatrix}
 #' @author Tim Cadman
+#' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #' @export
 asDataFrameDS <- function (x.name){
   

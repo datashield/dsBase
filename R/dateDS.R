@@ -22,6 +22,7 @@
 #' 
 #' 
 #' @author Zulal Bekerecioglu
+#' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #' @return the created numeric vector or date object, or the updated dataframe with the added column
 #' @export
 #'
