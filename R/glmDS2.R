@@ -375,7 +375,7 @@ glmDS2 <- function (formula, family, beta.vect, offset, weights, dataName) {
   
   if(y.invalid>0||w.invalid>0||o.invalid>0||sum(Xpar.invalid)>0||glm.saturation.invalid>0){
     info.matrix <- NA
-    score.vector <- NA
+    score.vect <- NA
     disclosure.risk <- 1
     errorMessage.combined <- c(errorMessage.combined,"MODEL FAILED: model or data invalid, info.matrix and score.vector destroyed")
   }else{
