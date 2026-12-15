@@ -12,13 +12,13 @@
 # Set up
 #
 
-context("asDataFrameDS::smk::setup")
+# context("asDataFrameDS::smk::setup")
 
 #
 # Tests
 #
 
-context("asDataFrameDS::smk::simple")
+# context("asDataFrameDS::smk::simple")
 test_that("simple asDataFrameDS", {
     input <- tibble(v1 = c(0.0, 1.0, 2.0, 3.0, 4.0), v2 = c(4.0, 3.0, 2.0, 1.0, 0.0))
 
@@ -43,8 +43,8 @@ test_that("simple asDataFrameDS", {
 # Done
 #
 
-context("asDataMatrixDS::smk::shutdown")
-context("asDataMatrixDS::smk::done")
+# context("asDataMatrixDS::smk::shutdown")
+# context("asDataMatrixDS::smk::done")
 
 test_that("asDataFrameDS errors when the object does not exist", {
   expect_error(asDataFrameDS("absent"), "does not exist")
