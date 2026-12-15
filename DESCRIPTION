@@ -75,7 +75,8 @@ Imports:
     gamlss.dist,
     mice,
     childsds, 
-    glue
+    glue,
+    lubridate
 Suggests:
     spelling,
     testthat (>= 3.0.0)

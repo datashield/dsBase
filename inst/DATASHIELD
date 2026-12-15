@@ -67,6 +67,10 @@ AggregateMethods:
 AssignMethods:
     absDS,
     asCharacterDS,
+    asDataFrameDS,
+    scaleDS,
+    roundDS,
+    dateDS,
     asDataMatrixDS,
     asFactor2DS,
     asFactorSimpleDS,
