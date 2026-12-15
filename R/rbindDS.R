@@ -1,9 +1,9 @@
 #' @title rbindDS called by ds.rbind
 #' @description serverside assign function that takes a
 #' sequence of vector, matrix or data-frame arguments
-#' and combines them by row to produce a matrix.
+#' and combines them by row to produce a data frame.
 #' @details A sequence of vector, matrix or data-frame arguments
-#' is combined row by row to produce a matrix
+#' is combined row by row to produce a data frame
 #' which is written to the serverside. For more details see
 #' help for \code{ds.rbind} and the native R function \code{rbind}.
 #' @param x.names.transmit This is a vector of character strings
@@ -63,8 +63,7 @@ rbindDS<-function(x.names.transmit=NULL,colnames.transmit=NULL){
   for(k in numobj:1){
     object.2.rbind<-.loadServersideObject(x.names.active[k])
 
-    #coerce all input objects to data.matrix (like as.matrix but stays as numeric if numeric)
-    object.2.rbind<-data.matrix(object.2.rbind)
+    object.2.rbind<-as.data.frame(object.2.rbind)
 
     required.length.colnames.vector<-ncol(object.2.rbind)
     colnames.2.use<-colnames.active[1:required.length.colnames.vector]
