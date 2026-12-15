@@ -21,6 +21,7 @@
 #' 
 #' @author Paul Burton, for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
+#' @author Yannick Marcon, OBiBa
 #' 
 #' @return List with values from GLM model
 #' @export
