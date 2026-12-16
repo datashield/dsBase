@@ -63,6 +63,19 @@ Correlation Coefficients
 
 Correlation coefficients are statistical measures that quantify the relationship between two or more variables.
 }
+\item \strong{Statbarn and Statistical Classifications }
+		\itemize{ \item \strong{Statbarn Class: }
+StatisticalHypothesisTests
+
+
+Statistical tests are used to make inferences and observe differences in data. These involve a wide range of tests including t-tests, p-values, F-tests, or confidence intervals.
+}
+		\itemize{ \item \strong{Statistical Term: }
+Pearsons Product Moment Correlation Coefficient
+
+
+Statistic that measures the strength and direction of the linear relationship between two continuous variables.
+}
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
 LowDegreesOfFreedom
@@ -77,7 +90,7 @@ No Automated Disclosure Method Available
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
 DataSHIELD mannual check recommended

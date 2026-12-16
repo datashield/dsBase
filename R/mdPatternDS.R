@@ -43,7 +43,7 @@
 #'
 #' @statbarnClass Frequencies @ Frequency Tables
 #' @hasRiskEvaluation ClassDisclosure: Suppression @ nfilter.tab
-#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Suppression @ nfilter.tab
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @export

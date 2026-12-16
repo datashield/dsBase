@@ -64,7 +64,7 @@ No Automated Disclosure Method Available
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
 DataSHIELD mannual check recommended
@@ -83,7 +83,7 @@ No Automated Disclosure Method Available
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
 DataSHIELD mannual check recommended
@@ -134,7 +134,7 @@ No Automated Disclosure Method Available
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
 DataSHIELD mannual check recommended
@@ -153,7 +153,7 @@ No Automated Disclosure Method Available
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
 DataSHIELD mannual check recommended
@@ -204,7 +204,7 @@ No Automated Disclosure Method Available
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
 DataSHIELD mannual check recommended
@@ -287,7 +287,7 @@ No Automated Disclosure Method Available
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
 DataSHIELD mannual check recommended
@@ -306,7 +306,7 @@ No Automated Disclosure Method Available
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
 DataSHIELD mannual check recommended

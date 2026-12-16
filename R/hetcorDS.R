@@ -27,7 +27,8 @@
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
 #' @statbarnClass CorrelationCoefficients @ Correlation Coefficients
-#' @hasRiskEvaluation LowDegreesOfFreedom: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @statbarnClass StatisticalHypothesisTests @ Pearsons Product Moment Correlation Coefficient
+#' @hasRiskEvaluation LowDegreesOfFreedom: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
 #'
 #' @export
 #'

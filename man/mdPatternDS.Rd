@@ -98,16 +98,16 @@ Differencing
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
 		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
-No Automated Disclosure Method Available
+nfilter.tab
 
 
-There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
+If cell size is below pre-defined threshold function stops and gives warning.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Suppression
 
 
-DataSHIELD mannual check recommended
+Sensitive cells or values are deliberately withheld or hidden to prevent disclosure risk.
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
