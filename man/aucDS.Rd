@@ -38,7 +38,7 @@ NotClassifiedYet
 Statistical term has not yet been classified into a Statbarn.
 }
 		\itemize{ \item \strong{Statistical Term: }
-AUC Specificity Curves
+AUCSpecificityCurves
 
 
 A graphical display that shows the discriminatory power of a predictive model
@@ -50,7 +50,7 @@ TBD
 
 This statistical term has not yet been classified by Statbarn. Therefore its associated risks are not yet known.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 No Automated Disclosure Method Available
 
 

@@ -73,7 +73,7 @@
 #' @import gamlss
 #' @import gamlss.dist
 #'
-#' @statbarnClass CorrelationCoefficients @ General Linear Model
+#' @statbarnClass CorrelationCoefficients @ GeneralLinearModel
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.glm
 #'
 #' @export

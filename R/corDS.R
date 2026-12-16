@@ -19,7 +19,7 @@
 #' @author Paul Burton, and Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
-#' @statbarnClass CorrelationCoefficients @ Zero Order Correlation
+#' @statbarnClass CorrelationCoefficients @ ZeroOrderCorrelation
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.glm
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
 #'

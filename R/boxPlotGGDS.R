@@ -21,7 +21,7 @@
 #'
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
-#' @statbarnClass Position @ Box Plot
+#' @statbarnClass Position @ BoxPlot
 #' @hasRiskEvaluation ClassDisclosure: Suppression @ nfilter.subset
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.subset
 #'

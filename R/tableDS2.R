@@ -30,10 +30,10 @@
 #' @author Paul Burton for DataSHIELD Development Team, 13/11/2019
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
-#' @statbarnClass Frequencies @ Cross Tabs
-#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation LowCount: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @statbarnClass Frequencies @ Crosstabs
+#' @hasRiskEvaluation ClassDisclosure: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
 #'
 #' @export
 tableDS2 <- function(newobj,rvar.transmit,cvar.transmit,stvar.transmit){

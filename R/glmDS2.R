@@ -24,7 +24,7 @@
 #'
 #' @return List with values from GLM model
 #'
-#' @statbarnClass CorrelationCoefficients @ General Linear Model
+#' @statbarnClass CorrelationCoefficients @ GeneralLinearModel
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.glm
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
 #'

@@ -59,7 +59,7 @@ Frequencies
 This class covers frequencies ie counts of things, either in tables (most common), in certain graphs such as histograms or bar charts, or single as in a description of the number of survey participants. This also includes frequencies expressed as a proportion of some total.
 }
 		\itemize{ \item \strong{Statistical Term: }
-Scatter Graph
+ScatterGraph
 
 
 Also reffered to as scatter plot, a chart that displays individual data points on a two-dimensional plane, showing the relationship or correlation between two continuous variables.
@@ -71,7 +71,7 @@ ClassDisclosure
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.kNN
 
 
@@ -90,7 +90,7 @@ Differencing
 
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.kNN
 
 
@@ -109,7 +109,7 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.kNN
 
 
@@ -128,7 +128,7 @@ ClassDisclosure
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.noise
 
 
@@ -147,7 +147,7 @@ Differencing
 
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.noise
 
 
@@ -166,7 +166,7 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.noise
 
 

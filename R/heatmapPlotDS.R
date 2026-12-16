@@ -23,7 +23,7 @@
 #' @author Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
-#' @statbarnClass Frequencies @ Cross Tabs
+#' @statbarnClass Frequencies @ Crosstabs
 #' @hasRiskEvaluation ClassDisclosure: Noise @ nfilter.kNN
 #' @hasRiskEvaluation Differencing: Noise @ nfilter.kNN
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.kNN
@@ -32,8 +32,8 @@
 #' @hasRiskEvaluation Differencing: Noise @ nfilter.noise
 #' @hasRiskEvaluation LowCount: Noise @ nfilter.noise
 #'
-#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation ClassDisclosure: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
 #' @hasRiskEvaluation LowCount: Noise @ Additional Automated Method Used (Multiplicative Noise)
 #'
 #' @export

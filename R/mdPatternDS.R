@@ -41,9 +41,9 @@
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #' @import mice
 #'
-#' @statbarnClass Frequencies @ Frequency Tables
+#' @statbarnClass Frequencies @ FrequencyTable
 #' @hasRiskEvaluation ClassDisclosure: Suppression @ nfilter.tab
-#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Suppression @ nfilter.tab
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @export

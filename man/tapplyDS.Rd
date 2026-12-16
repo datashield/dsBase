@@ -45,7 +45,7 @@ Frequencies
 This class covers frequencies ie counts of things, either in tables (most common), in certain graphs such as histograms or bar charts, or single as in a description of the number of survey participants. This also includes frequencies expressed as a proportion of some total.
 }
 		\itemize{ \item \strong{Statistical Term: }
-Frequency Tables
+FrequencyTable
 
 
 This class covers frequencies, i.e, counts of things, either in tables (most common), in certain graphs such as histograms or bar charts, or single as in a description of the number of survey participants. This also includes frequencies expressed as a proportion of some total.
@@ -57,17 +57,17 @@ ClassDisclosure
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
-DataSHIELD mannual check recommended
+Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -76,17 +76,17 @@ Differencing
 
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
-DataSHIELD mannual check recommended
+Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -95,7 +95,7 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.tab
 
 
@@ -127,17 +127,17 @@ Differencing
 
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
-DataSHIELD mannual check recommended
+Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -146,17 +146,17 @@ Dominance
 
 The risk that a small number of individuals contribute a disproportionately large share of a cells value, making it easier to identify or infer their data.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
-DataSHIELD mannual check recommended
+Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -165,7 +165,7 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.tab
 
 
@@ -188,7 +188,7 @@ Statistical term has not yet been classified into a Statbarn.
 Quantiles
 
 
-a quantile is a data item which corresponds to specific elements x in the range of a variate X
+A quantile is a data item which corresponds to specific elements x in the range of a variate X
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -197,17 +197,17 @@ ClassDisclosure
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
-DataSHIELD mannual check recommended
+Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -216,7 +216,7 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.tab
 
 
@@ -236,7 +236,7 @@ Shape
 Shape outputs refer to measures that describe or show the characteristics of data distributions. They provide information on elements such as symmetry, peaks and tail behaviour. These comprise standard deviation, skewness, and kurtosis.
 }
 		\itemize{ \item \strong{Statistical Term: }
-Standard Deviation
+StandardDeviation
 
 
 A measure of how spread out or dispersed the values in a dataset are from the mean.
@@ -248,7 +248,7 @@ LowDegreesOfFreedom
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.tab
 
 
@@ -280,17 +280,17 @@ Differencing
 
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
-DataSHIELD mannual check recommended
+Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -299,17 +299,17 @@ Dominance
 
 The risk that a small number of individuals contribute a disproportionately large share of a cells value, making it easier to identify or infer their data.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
-DataSHIELD mannual check recommended
+Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -318,7 +318,7 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.tab
 
 

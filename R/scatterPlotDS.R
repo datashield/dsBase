@@ -28,7 +28,7 @@
 #' @author Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
-#' @statbarnClass Frequencies @ Scatter Graph
+#' @statbarnClass Frequencies @ ScatterGraph
 #' @hasRiskEvaluation ClassDisclosure: Noise @ nfilter.kNN
 #' @hasRiskEvaluation Differencing: Noise @ nfilter.kNN
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.kNN

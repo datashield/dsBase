@@ -15,26 +15,26 @@
 #' @author Paul Burton, Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
-#' @statbarnClass Frequencies @ Frequency Tables
-#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @statbarnClass Frequencies @ FrequencyTable
+#' @hasRiskEvaluation ClassDisclosure: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @statbarnClass LinearAggregations @ Mean
-#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Dominance: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Dominance: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @statbarnClass NotClassifiedYet @ Quantiles
-#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation ClassDisclosure: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
-#' @statbarnClass Shape @ Standard Deviation
+#' @statbarnClass Shape @ StandardDeviation
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
 #'
 #' @statbarnClass LinearAggregations @ Sum
-#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Dominance: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Dominance: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @export

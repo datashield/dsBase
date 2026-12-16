@@ -11,12 +11,12 @@
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
 #' @statbarnClass LinearAggregations @ Mean
-#' @hasRiskEvaluation LowCount: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Dominance: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Differencing: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowCount: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Dominance: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
 #'
 #' @statbarnClass NotClassifiedYet @ Quantiles
-#' @hasRiskEvaluation ClassDisclosure: Non-technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation ClassDisclosure: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
 #' @hasRiskEvaluation LowCount: Suppression @ Additional Automated Method Used (Other)
 #'
 #'

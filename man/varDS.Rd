@@ -41,7 +41,7 @@ Shape outputs refer to measures that describe or show the characteristics of dat
 Variance
 
 
-variance is a data item about a random variable or probability distribution. it is equivalent to the square of the standard deviation.
+Variance is a data item about a random variable or probability distribution. it is equivalent to the square of the standard deviation.
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -50,7 +50,7 @@ LowDegreesOfFreedom
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.tab
 
 

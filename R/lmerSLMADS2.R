@@ -29,7 +29,7 @@
 #' @author Tom Bishop, with some additions by Paul Burton
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
-#' @statbarnClass CorrelationCoefficients @ General Linear Model
+#' @statbarnClass CorrelationCoefficients @ GeneralLinearModel
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.glm
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
 #'

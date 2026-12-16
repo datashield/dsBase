@@ -49,17 +49,17 @@ Differencing
 
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
-DataSHIELD mannual check recommended
+Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -68,17 +68,17 @@ Dominance
 
 The risk that a small number of individuals contribute a disproportionately large share of a cells value, making it easier to identify or infer their data.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-technical Mitigation Recommended
+Non-Technical Mitigation Recommended
 
 
-DataSHIELD mannual check recommended
+Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
@@ -87,7 +87,7 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 nfilter.tab
 
 

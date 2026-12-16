@@ -19,7 +19,7 @@
 #' @author Paul Burton for DataSHIELD Development Team (14/7/20)
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
-#' @statbarnClass CorrelationCoefficients @ General Linear Model
+#' @statbarnClass CorrelationCoefficients @ GeneralLinearModel
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.glm
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
 #'

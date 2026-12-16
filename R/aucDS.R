@@ -10,7 +10,7 @@
 #' @author Demetris Avraam for DataSHIELD Development Team
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
-#' @statbarnClass NotClassifiedYet @ AUC Specificity Curves
+#' @statbarnClass NotClassifiedYet @ AUCSpecificityCurves
 #' @hasRiskEvaluation TBD: TBD @ No Automated Disclosure Method Available
 #'
 #' @export

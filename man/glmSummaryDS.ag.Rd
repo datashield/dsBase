@@ -46,7 +46,7 @@ CorrelationCoefficients
 Correlation coefficients are statistical measures that quantify the relationship between two or more variables. This includes measures such as regression estimates, as well as single statistics such as Pearsons r, Spearmanss rank correlation coefficient (p) and Kendalls rank correlation coefficient tau.
 }
 		\itemize{ \item \strong{Statistical Term: }
-General Linear Model
+GeneralLinearModel
 
 
 Models a continuous outcome as a linear combination of predictor variables.
@@ -58,7 +58,7 @@ LowDegreesOfFreedom
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
 }
-		\itemize{ \item \strong{DataSHIELD Disclosure Control: }
+		\itemize{ \item \strong{Disclosure Control: }
 Additional Automated Method Used (Suppression)
 
 

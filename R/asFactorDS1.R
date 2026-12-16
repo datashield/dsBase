@@ -8,11 +8,6 @@
 #' @param input.var.name the name of the variable that is to be converted to a factor.
 #' @return the levels of the input variable.
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
-#'
-#' @statbarnClass NotApplicable @ Not Applicable
-#' @hasRiskEvaluation NotApplicable: Suppression @ nfilter.levels.density
-#' @hasRiskEvaluation NotApplicable: Suppression @ nfilter.levels.max
-#'
 #' @export
 #'
 asFactorDS1 <- function(input.var.name=NULL){
