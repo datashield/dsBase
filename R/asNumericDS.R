@@ -20,11 +20,11 @@ asNumericDS <- function(x.name){
   # Check that it doesn't match any non-number
   numbers_only <- function(vec) !grepl("\\D", vec)
   
-  logical <- numbers_only(x)
+  is.number <- numbers_only(x)
   
-  if((is.factor(x) & any(logical==FALSE)==FALSE) | (is.character(x) & any(logical==FALSE)==FALSE)){
+  if((is.factor(x) && all(is.number)) || (is.character(x) && all(is.number))){
     output <- as.numeric(as.character(x))
-  }else if((is.factor(x) & any(logical==FALSE)==TRUE) | (is.character(x) & any(logical==FALSE)==TRUE)){
+  }else if((is.factor(x) && !all(is.number)) || (is.character(x) && !all(is.number))){
     output <- as.numeric(as.factor(x))
   }else{
     output <- as.numeric(x)

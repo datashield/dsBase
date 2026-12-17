@@ -22,8 +22,8 @@ set.standard.disclosure.settings()
 #
 
 test_that("mergeDS happy path, simple merge", {
-    x.df <- data.frame(id = c(1, 2, 3), val_x = c("a", "b", "c"))
-    y.df <- data.frame(id = c(1, 2, 3), val_y = c("d", "e", "f"))
+    x.df <- data.frame(id = c(1, 2, 3), val_x = c("a", "b", "c"), stringsAsFactors = FALSE)
+    y.df <- data.frame(id = c(1, 2, 3), val_y = c("d", "e", "f"), stringsAsFactors = FALSE)
 
     res <- mergeDS("x.df", "y.df", "id", "id", FALSE, FALSE, TRUE, ".x,.y", TRUE, NULL)
 
@@ -34,7 +34,7 @@ test_that("mergeDS happy path, simple merge", {
 })
 
 test_that("mergeDS errors when x.name object does not exist", {
-    y.df <- data.frame(id = c(1, 2, 3), val_y = c("d", "e", "f"))
+    y.df <- data.frame(id = c(1, 2, 3), val_y = c("d", "e", "f"), stringsAsFactors = FALSE)
 
     expect_error(
         mergeDS("nonexistent_object", "y.df", "id", "id", FALSE, FALSE, TRUE, ".x,.y", TRUE, NULL),
@@ -43,7 +43,7 @@ test_that("mergeDS errors when x.name object does not exist", {
 })
 
 test_that("mergeDS errors when y.name object does not exist", {
-    x.df <- data.frame(id = c(1, 2, 3), val_x = c("a", "b", "c"))
+    x.df <- data.frame(id = c(1, 2, 3), val_x = c("a", "b", "c"), stringsAsFactors = FALSE)
 
     expect_error(
         mergeDS("x.df", "nonexistent_object", "id", "id", FALSE, FALSE, TRUE, ".x,.y", TRUE, NULL),
@@ -53,7 +53,7 @@ test_that("mergeDS errors when y.name object does not exist", {
 
 test_that("mergeDS errors when x.name is not a data.frame", {
     x.df <- c(1, 2, 3)
-    y.df <- data.frame(id = c(1, 2, 3), val_y = c("d", "e", "f"))
+    y.df <- data.frame(id = c(1, 2, 3), val_y = c("d", "e", "f"), stringsAsFactors = FALSE)
 
     expect_error(
         mergeDS("x.df", "y.df", "id", "id", FALSE, FALSE, TRUE, ".x,.y", TRUE, NULL),
@@ -62,7 +62,7 @@ test_that("mergeDS errors when x.name is not a data.frame", {
 })
 
 test_that("mergeDS errors when y.name is not a data.frame", {
-    x.df <- data.frame(id = c(1, 2, 3), val_x = c("a", "b", "c"))
+    x.df <- data.frame(id = c(1, 2, 3), val_x = c("a", "b", "c"), stringsAsFactors = FALSE)
     y.df <- c(1, 2, 3)
 
     expect_error(

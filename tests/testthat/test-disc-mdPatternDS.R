@@ -29,9 +29,9 @@ test_that("mdPatternDS: sample incomplete data.frame", {
 
     expect_length(res, 4)
     expect_length(class(res), 1)
-    expect_true(all(class(res) %in% c("list")))
+    expect_identical(class(res), "list")
     expect_length(class(res$pattern), 2)
-    expect_true(all(class(res$pattern) %in% c("matrix", "array")))
+    expect_identical(class(res$pattern), c("matrix", "array"))
 
     expect_length(colnames(res$pattern), 3)
     expect_equal(colnames(res$pattern)[1], "v2")
@@ -53,10 +53,10 @@ test_that("mdPatternDS: sample incomplete data.frame", {
     expect_true(is.na(res$pattern[3, 3]))
 
     expect_length(class(res$valid), 1)
-    expect_true(all(class(res$valid) %in% c("logical")))
+    expect_identical(class(res$valid), "logical")
     expect_false(res$valid)
     expect_length(class(res$message), 1)
-    expect_true(all(class(res$message) %in% c("character")))
+    expect_identical(class(res$message), "character")
     expect_equal(res$message, "Invalid: some pattern counts below threshold (3) have been suppressed")
 })
 

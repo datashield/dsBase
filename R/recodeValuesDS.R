@@ -78,7 +78,7 @@ recodeValuesDS <- function(var.name.text=NULL, values2replace.text=NULL, new.val
   if (var.class == 'factor'){
     expr <- as.list(new.values)
     names(expr) <- values2replace
-    var.recoded <- dplyr::recode_factor(var2recode, !!!(expr))
+    var.recoded <- recode_factor(var2recode, !!!(expr))
     if (!is.null(missing)){
       var.recoded.tmp <- var.recoded
       var.recoded <- addNA(var.recoded.tmp)
@@ -88,18 +88,18 @@ recodeValuesDS <- function(var.name.text=NULL, values2replace.text=NULL, new.val
   if (var.class == 'character'){
     expr <- as.list(new.values)
     names(expr) <- values2replace
-    var.recoded <- dplyr::recode(var2recode, !!!(expr), .missing=if(is.null(missing)){NULL}else{paste0("'", missing, "'")})
+    var.recoded <- recode(var2recode, !!!(expr), .missing=if(is.null(missing)){NULL}else{paste0("'", missing, "'")})
   }
   if (var.class == 'numeric'){
     expr <- as.list(as.numeric(new.values))
     names(expr) <- values2replace
-    var.recoded <- dplyr::recode(var2recode, !!!(expr), .missing=missing)
+    var.recoded <- recode(var2recode, !!!(expr), .missing=missing)
   }
   if (var.class == 'integer'){
     expr <- as.list(as.numeric(new.values))
     names(expr) <- values2replace
     var2recode.n <- as.numeric(var2recode)
-    var.recoded <- dplyr::recode(var2recode.n, !!!(expr), .missing=missing)
+    var.recoded <- recode(var2recode.n, !!!(expr), .missing=missing)
     var.recoded <- as.integer(var.recoded)
   }
   

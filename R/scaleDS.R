@@ -36,7 +36,7 @@ scaleDS <- function(x=NULL, newobj=NULL, add.column=NULL) {
       dataframe_name <- strsplit(x, "\\$")[[1]][1]
       column_name <- strsplit(x, "\\$")[[1]][2]
       
-      df <- .loadServersideObject(dataframe_name)
+      df.obj <- .loadServersideObject(dataframe_name)
     } else {
       
       object <- .loadServersideObject(x)
@@ -45,15 +45,15 @@ scaleDS <- function(x=NULL, newobj=NULL, add.column=NULL) {
   
   
   if(is_dataframe) {
-    result <- as.numeric(scale(df[[column_name]])) # scale the column
+    result <- as.numeric(scale(df.obj[[column_name]])) # scale the column
   } else {
     result <- as.numeric(scale(object)) # scale the vector
   }
   
   # Return the dataframe with the added column, or the new object.
   if(is_dataframe&&add.column) {
-    df[[newobj]] <- result
-    return(df)
+    df.obj[[newobj]] <- result
+    return(df.obj)
   } else {
     return(result)
   }

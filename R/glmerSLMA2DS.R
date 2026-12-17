@@ -80,7 +80,6 @@ glmerSLMA2DS <- function(formula, offset, weights, dataName, family,
   formulatext <- Reduce(paste, deparse(formula))
   
   # First save original model formala
-  originalFormula <- formulatext
   
   # Convert formula string into separate variable names split by |
   formulatext <- gsub(" ", "", formulatext, fixed=TRUE)
@@ -100,11 +99,10 @@ glmerSLMA2DS <- function(formula, offset, weights, dataName, family,
   model.variables <- unlist(strsplit(formulatext, split="|", fixed=TRUE))
   
   varnames <- c()
-  for(i in 1:length(model.variables)){
+  for(i in seq_along(model.variables)){
     elt <- unlist(strsplit(model.variables[i], split="$", fixed=TRUE))
     if(length(elt) > 1){
       assign(elt[length(elt)], eval(parse(text=model.variables[i]), envir = parent.frame()), envir = parent.frame())
-      originalFormula.modified <- gsub(model.variables[i], elt[length(elt)], originalFormula, fixed=TRUE)
       varnames <- append(varnames, elt[length(elt)])
     }else{
       varnames <- append(varnames, elt)
@@ -113,7 +111,7 @@ glmerSLMA2DS <- function(formula, offset, weights, dataName, family,
   varnames <- unique(varnames)
   
   if(!is.null(dataName)){
-    for(v in 1:length(varnames)){
+    for(v in seq_along(varnames)){
       varnames[v]<-paste0(dataName,"$",varnames[v])
       test.string.0 <- paste0(dataName,"$","0")
       test.string.1 <- paste0(dataName,"$","1")
@@ -141,7 +139,6 @@ glmerSLMA2DS <- function(formula, offset, weights, dataName, family,
 
   ################################################################## 
   #sort out offset and weights
-  varname.offset <- paste0(offset)
   
   if(!(is.null(offset))){
     cbindtext.offset <- paste0("cbind(", offset,")")
@@ -151,7 +148,6 @@ glmerSLMA2DS <- function(formula, offset, weights, dataName, family,
     assign(x = 'offset', value = NULL, envir = parent.frame())
   }
   
-  varname.weights<-paste0(weights)
   
   if(!(is.null(weights))){
     cbindtext.weights <- paste0("cbind(", weights,")")
@@ -363,16 +359,16 @@ if(control_type=="check.conv.grad")
     
  
  # sort out start values
-    start = NULL
+    start.values = NULL
     if(!is.null(fixef)){
       fixef <- as.numeric(unlist(strsplit(fixef, split=",")))
     }
     if(!is.null(theta)){
       theta <- as.numeric(unlist(strsplit(theta, split=",")))
       if(is.null(fixef)){
-        start = theta
+        start.values = theta
       }else{
-        start = list(theta=theta, fixef=fixef)
+        start.values = list(theta=theta, fixef=fixef)
       }
     }
     
@@ -381,7 +377,7 @@ if(control_type=="check.conv.grad")
 	 #                                      family = family, nAGQ=nAGQ,verbose = verbose, control=control.obj, start = start)))
 	  
 	  iterations = utils::capture.output(mg <- try(lme4::glmer(formula2use, offset=offset, weights=weights, data=dataDF,
-	                                                           family = family, nAGQ=nAGQ,verbose = verbose, control=control.obj, start = start)))
+	                                                           family = family, nAGQ=nAGQ,verbose = verbose, control=control.obj, start = start.values)))
 	  
 	  if(inherits(mg, "try-error")) {          # error happened
 	    summary_mg = list()

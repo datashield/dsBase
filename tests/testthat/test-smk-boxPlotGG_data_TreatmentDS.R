@@ -32,7 +32,7 @@ test_that("boxPlotGG_data_TreatmentDS fails when table.name references nonexiste
 })
 
 test_that("boxPlotGG_data_TreatmentDS fails when a variable is not numeric or integer", {
-    D <- data.frame(v1 = c("a", "b", "c"))
+    D <- data.frame(v1 = c("a", "b", "c"), stringsAsFactors = FALSE)
     expect_error(boxPlotGG_data_TreatmentDS("D", variables = c("v1")), "must be of type numeric or integer")
 })
 

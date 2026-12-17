@@ -76,7 +76,7 @@ getWGSRDS <- function(sex, firstPart, secondPart, index, standing=NA, thirdPart=
   #wgsrData <- zscorer:::wgsrData
   
   ## Avoid missing and impossible values in 'standing' by coding NA and other values to '3'
-  if(is.na(standing) | !(standing %in% c(1, 2, 3))) {
+  if(is.na(standing) || !(standing %in% c(1, 2, 3))) {
     standing = 3
   }
   
@@ -103,17 +103,17 @@ getWGSRDS <- function(sex, firstPart, secondPart, index, standing=NA, thirdPart=
   
   z <- rep(NA, length(sex))
   
-  for (i in 1:length(z)){
+  for (i in seq_along(z)){
     
     index <- input.index
     
     # If 'thirdPart' (age) is missing for BMI-for-age return NA
-    if(index == "bfa" & is.na(thirdPart[i])) {
+    if(index == "bfa" && is.na(thirdPart[i])) {
       z[i] <- NA
     }else{
   
     ## 'secondPart' is zero then BMI cannot be calculated
-    if(index == "bfa" & (secondPart[i] == 0 | is.na(secondPart[i]))){
+    if(index == "bfa" && (secondPart[i] == 0 || is.na(secondPart[i]))){
       z[i] <- NA
     }else{
       
@@ -123,59 +123,59 @@ getWGSRDS <- function(sex, firstPart, secondPart, index, standing=NA, thirdPart=
       }else{
       
         ## Missing data for 'sex', 'firstPart', or 'secondPart' - return NA
-        if(is.na(sex[i]) | is.na(firstPart[i]) | is.na(secondPart[i])){
+        if(is.na(sex[i]) || is.na(firstPart[i]) || is.na(secondPart[i])){
           z[i] <- NA
         }else{ 
         
           ## Rules for length-for-age and height-for-age indices
-          if(standing == 1 & (index == "lfa" | index == "hfa") & secondPart[i] < 731) {
+          if(standing == 1 && (index == "lfa" || index == "hfa") && secondPart[i] < 731) {
             index <- "lfa"
             firstPart[i] <- firstPart[i] + 0.7
           }
-          if(standing == 2 & (index == "lfa" | index == "hfa") & secondPart[i] < 731) {
+          if(standing == 2 && (index == "lfa" || index == "hfa") && secondPart[i] < 731) {
             index <- "lfa"
           }
-          if(standing == 3 & (index == "lfa" | index == "hfa") & secondPart[i] < 731) {
+          if(standing == 3 && (index == "lfa" || index == "hfa") && secondPart[i] < 731) {
             index <- "lfa"
           }
-          if(standing == 1 & (index == "lfa" | index == "hfa") & secondPart[i] >= 731) {
+          if(standing == 1 && (index == "lfa" || index == "hfa") && secondPart[i] >= 731) {
             index <- "hfa"
           }
-          if(standing == 2 & (index == "lfa" | index == "hfa") & secondPart[i] >= 731) {
+          if(standing == 2 && (index == "lfa" || index == "hfa") && secondPart[i] >= 731) {
             index <- "hfa"
             firstPart[i] <- firstPart[i] - 0.7
           }
-          if(standing == 3 & (index == "lfa" | index == "hfa") & secondPart[i] >= 731) {
+          if(standing == 3 && (index == "lfa" || index == "hfa") && secondPart[i] >= 731) {
             index <- "hfa"
           }
           
           ## Rules for weight-for-length and weight-for-height indices
-          if(standing == 1 & (index == "wfl" | index == "wfh") & secondPart[i] < 65) {
+          if(standing == 1 && (index == "wfl" || index == "wfh") && secondPart[i] < 65) {
             index = "wfl"
             secondPart[i] <- secondPart[i] + 0.7
           }
-          if(standing == 1 & (index == "wfl" | index == "wfh") & secondPart[i] >= 65) {
+          if(standing == 1 && (index == "wfl" || index == "wfh") && secondPart[i] >= 65) {
             index = "wfh"
           }
-          if(standing == 2 & (index == "wfl" | index == "wfh") & secondPart[i] <= 110) {
+          if(standing == 2 && (index == "wfl" || index == "wfh") && secondPart[i] <= 110) {
             index = "wfl"
           }
-          if(standing == 2 & (index == "wfl" | index == "wfh") & secondPart[i] > 110) {
+          if(standing == 2 && (index == "wfl" || index == "wfh") && secondPart[i] > 110) {
             index = "wfh"
             secondPart[i] <- secondPart[i] - 0.7
           }
-          if(standing == 3 & (index == "wfl" | index == "wfh") & secondPart[i] < 87) {
+          if(standing == 3 && (index == "wfl" || index == "wfh") && secondPart[i] < 87) {
             index = "wfl"
           }
-          if(standing == 3 & (index == "wfl" | index == "wfh") & secondPart[i] >= 87) {
+          if(standing == 3 && (index == "wfl" || index == "wfh") && secondPart[i] >= 87) {
             index = "wfh"
           }
           
           ## Rules for BMI-for-age index
-          if(standing == 1 & index == "bfa" & thirdPart[i] < 731) {
+          if(standing == 1 && index == "bfa" && thirdPart[i] < 731) {
             secondPart[i] <- secondPart[i] + 0.7
           }
-          if(standing == 2 & index == "bfa" & thirdPart[i] >= 731) {
+          if(standing == 2 && index == "bfa" && thirdPart[i] >= 731) {
             secondPart[i] <- secondPart[i] - 0.7
           }
           ## Calculate BMI (as 'firstPart') and place age in 'secondPart'
@@ -185,7 +185,7 @@ getWGSRDS <- function(sex, firstPart, secondPart, index, standing=NA, thirdPart=
           }
           ## If 'secondPart' is out of range for specified 'index' - return NA
           rangeSecondPart <- range(wgsrData$given[wgsrData$index == index])
-          if(secondPart[i] < rangeSecondPart[1] | secondPart[i] > rangeSecondPart[2]) {
+          if(secondPart[i] < rangeSecondPart[1] || secondPart[i] > rangeSecondPart[2]) {
             z[i] <- NA
           }else{
           

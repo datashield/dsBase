@@ -91,7 +91,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   family <- gsub("right_parenthesis", ")", family, fixed = TRUE)
   family <- gsub("equal_symbol", "=", family, fixed = TRUE)
   family <- gsub("comma_symbol", ",", family, fixed = TRUE)
-  family <- gamlss.dist::as.family(eval(parse(text=family)))
+  family <- as.family(eval(parse(text=family)))
   
   formula <- gsub("left_parenthesis", "(", formula, fixed = TRUE)
   formula <- gsub("right_parenthesis", ")", formula, fixed = TRUE)
@@ -136,7 +136,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   # }
   
   if(method=='RS'){
-    results <- gamlss::gamlss(formula = formula, sigma.formula = sigma.formula, 
+    results <- gamlss(formula = formula, sigma.formula = sigma.formula, 
                               nu.formula = nu.formula, tau.formula = tau.formula, 
                               family = family, data = data, method = RS(),
                               mu.fix = mu.fix, sigma.fix = sigma.fix, nu.fix = nu.fix, 
@@ -149,7 +149,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
                                                        bf.cyc=c2[3], bf.tol=c2[4]))
   }
   if(method=='CG'){
-    results <- gamlss::gamlss(formula = formula, sigma.formula = sigma.formula, 
+    results <- gamlss(formula = formula, sigma.formula = sigma.formula, 
                               nu.formula = nu.formula, tau.formula = tau.formula, 
                               family = family, data = data, method = CG(),
                               mu.fix = mu.fix, sigma.fix = sigma.fix, nu.fix = nu.fix, 
@@ -162,7 +162,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
                                                        bf.cyc=c2[3], bf.tol=c2[4]))
   } 
   if(method=='mixed'){
-    results <- gamlss::gamlss(formula = formula, sigma.formula = sigma.formula, 
+    results <- gamlss(formula = formula, sigma.formula = sigma.formula, 
                               nu.formula = nu.formula, tau.formula = tau.formula, 
                               family = family, data = data, method = mixed(),
                               mu.fix = mu.fix, sigma.fix = sigma.fix, nu.fix = nu.fix, 
@@ -189,9 +189,9 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   # save the residuals on the server-side
   base::assign(newobj, results$residuals, envir = parent.frame())
   
-  if(centiles==TRUE){
+  if(centiles){
     xvar <- .loadServersideObject(xvar)
-    centiles_out <- gamlss::centiles(obj = results, xvar = xvar, points = FALSE,
+    centiles_out <- centiles(obj = results, xvar = xvar, points = FALSE,
                                      save = TRUE)
   }else{
     centiles_out <- NA

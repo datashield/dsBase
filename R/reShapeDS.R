@@ -43,8 +43,8 @@ reShapeDS <- function(data.name, varying.transmit, v.names.transmit, timevar.nam
   # Check Permissive Privacy Control Level.
   dsBase::checkPermissivePrivacyControlLevel(c('permissive', 'banana', 'carrot'))
 
-  data <- .loadServersideObject(data.name)
-  data <- data.frame(data)
+  input.data <- .loadServersideObject(data.name)
+  input.data <- data.frame(input.data)
 
   timevar <- timevar.name
   idvar <- idvar.name
@@ -68,14 +68,14 @@ reShapeDS <- function(data.name, varying.transmit, v.names.transmit, timevar.nam
 
 
   if(!is.null(drop.transmit)){
-    drop<-unlist(strsplit(drop.transmit, split=","))
+    drop.vars<-unlist(strsplit(drop.transmit, split=","))
   }else{
-    drop<-NULL
+    drop.vars<-NULL
   }
 
 
 
-  split = if (sep == "") {
+  split.args = if (sep == "") {
     list(regexp = "[A-Za-z][0-9]", include = TRUE)
   } else {
     list(regexp = sep, include = FALSE, fixed = TRUE)
@@ -86,13 +86,13 @@ reShapeDS <- function(data.name, varying.transmit, v.names.transmit, timevar.nam
  # times<-t(matrix(times))
 
  if(direction=="wide"){
- output <- stats::reshape(data=data, varying=varying, v.names=v.names, timevar=timevar,
+ output <- stats::reshape(data=input.data, varying=varying, v.names=v.names, timevar=timevar,
                           idvar=idvar,
-                          drop=drop, direction=direction, new.row.names = NULL, sep=sep, split=split)
+                          drop=drop.vars, direction=direction, new.row.names = NULL, sep=sep, split=split.args)
  }
 
  if(direction=="long"){
-    output <- stats::reshape(data=data, varying=varying, timevar=timevar,
+    output <- stats::reshape(data=input.data, varying=varying, timevar=timevar,
                              idvar=idvar,
                              direction=direction)
  }

@@ -181,7 +181,6 @@ sampleDS <- function(x.transmit, size.transmit, replace.transmit=NULL, prob.tran
   if(is.character(x.transmit))
   {
   in.sample.vector<-rep(0,length=object.length)
-  in.sample.order.vector<-rep(0,length=size.transmit)
   
   
   seq.id<-1:object.length
@@ -209,7 +208,6 @@ sampleDS <- function(x.transmit, size.transmit, replace.transmit=NULL, prob.tran
   
   object.2.subset.marked.up<-object.2.subset
   object.in.sample<-object.2.subset.marked.up[in.sample.vector==1,]
-  object.non.sample<-object.2.subset.marked.up[in.sample.vector==0,]
   object.in.sample.marked.up<-data.frame(object.in.sample,into.sample.order.vector)
   
   colnames(object.in.sample.marked.up)<-c(colnames(object.2.subset),"sampling.order")
@@ -233,7 +231,7 @@ sampleDS <- function(x.transmit, size.transmit, replace.transmit=NULL, prob.tran
   detect.idx <- grep('[$]', colnames.act1)
   if(length(detect.idx) > 0){
     detach.names <- strsplit(colnames.act1[detect.idx], "\\$", perl=TRUE)
-    for(i in 1:length(detach.names)){
+    for(i in seq_along(detach.names)){
       detach.names[i] <- detach.names[[i]][2]
     }
     colnames.act1[detect.idx] <- detach.names

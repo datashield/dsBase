@@ -33,7 +33,6 @@ booleDS <- function(V1.name=NULL, V2.name=NULL, Boolean.operator.n=NULL, na.assi
 
 #########################################################################
 # DataSHIELD MODULE: CAPTURE THE nfilter SETTINGS                       #
-thr <- dsBase::listDisclosureSettingsDS()                               #
 #nfilter.tab<-as.numeric(thr$nfilter.tab)                               #
 #nfilter.glm<-as.numeric(thr$nfilter.glm)                               #
 #nfilter.subset<-as.numeric(thr$nfilter.subset)                         #
@@ -79,12 +78,12 @@ if(is.character(V2)){
 V1.length<-length(V1)   
 V2.length<-length(V2)
 
-if(!((V1.length == V2.length) | (V2.length==1))){
+if(!((V1.length == V2.length) || (V2.length==1))){
    studysideMessage<-"FAILED: V_ii must either be of length one or of length equal to V_i"
    stop(studysideMessage, call. = FALSE)
 }
 
-if(!is.numeric(Boolean.operator.n) | Boolean.operator.n==0){
+if(!is.numeric(Boolean.operator.n) || Boolean.operator.n==0){
    studysideMessage<-"FAILED: Boolean.operator specified incorrectly. Must be: '==', '!=', '<', '<=', '>' or '>='"
    stop(studysideMessage, call. = FALSE)
 }
@@ -159,7 +158,7 @@ outobj<-Boolean.indicator
 
 
 
-if(numeric.output==TRUE){
+if(numeric.output){
    Boole.obj<-outobj
    }else{Boole.obj<-outobj.b}
 return(Boole.obj)

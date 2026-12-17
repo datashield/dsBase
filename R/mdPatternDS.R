@@ -57,7 +57,7 @@ mdPatternDS <- function(x){
   x <- x.val
 
   # Call mice::md.pattern with plot=FALSE
-  pattern <- mice::md.pattern(x, plot = FALSE)
+  pattern <- md.pattern(x, plot = FALSE)
 
   # Apply disclosure control
   # Pattern counts are stored in row names (except last row which is empty/summary)

@@ -90,7 +90,7 @@ miceDS <- function(data=data, m=m, maxit=maxit, method=method, post=post, seed=s
   }
 
   # call the mice function to do the imputation
-  imputed <- mice::mice(data=data, m=m, maxit=maxit, method=method, post=post, seed=seed,
+  imputed <- mice(data=data, m=m, maxit=maxit, method=method, post=post, seed=seed,
               predictorMatrix=predictorMatrix)
 
   # save the imputed object

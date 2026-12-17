@@ -35,7 +35,7 @@ table2DS <- function(newobj,rvar.transmit,cvar.transmit,stvar.transmit){
 
 table.obj <- .loadServersideObject(newobj)
 out.table.real <- table.obj[[2]]
-out.table.cell.IDs<-as.vector(1:length(out.table.real))
+out.table.cell.IDs<-as.vector(seq_along(out.table.real))
 
 out.table.dim <- table.obj[[3]]
 
