@@ -34,7 +34,6 @@
 glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
                 control_type=NULL, control_value.transmit=NULL, nAGQ=1L, verbose = 0, theta = NULL, fixef = NULL){
  
-  errorMessage <- "No errors"
 
   #############################################################
   # MODULE 1: CAPTURE THE nfilter SETTINGS
@@ -73,7 +72,6 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
   formulatext <- Reduce(paste, deparse(formula))
   
   # First save original model formala
-  originalFormula <- formulatext
   
   # Convert formula string into separate variable names split by |
   formulatext <- gsub(" ", "", formulatext, fixed=TRUE)
@@ -89,52 +87,21 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
   formulatext <- gsub("||", "|", formulatext, fixed=TRUE)
   
   
-  # Remember model.variables and then varnames INCLUDE BOTH yvect AND linear predictor components 
+  # Remember model.variables INCLUDE BOTH yvect AND linear predictor components 
   model.variables <- unlist(strsplit(formulatext, split="|", fixed=TRUE))
   
-  varnames <- c()
-  for(i in 1:length(model.variables)){
+  for(i in seq_along(model.variables)){
     elt <- unlist(strsplit(model.variables[i], split="$", fixed=TRUE))
     if(length(elt) > 1){
       assign(elt[length(elt)], eval(parse(text=model.variables[i]), envir = parent.frame()), envir = parent.frame())
-      originalFormula.modified <- gsub(model.variables[i], elt[length(elt)], originalFormula, fixed=TRUE)
-      varnames <- append(varnames, elt[length(elt)])
-    }else{
-      varnames <- append(varnames, elt)
     }
   }
-  varnames <- unique(varnames)
   
-  if(!is.null(dataName)){
-    for(v in 1:length(varnames)){
-      varnames[v]<-paste0(dataName,"$",varnames[v])
-      test.string.0 <- paste0(dataName,"$","0")
-      test.string.1 <- paste0(dataName,"$","1")
-      if(varnames[v]==test.string.0) varnames[v] <- "0"
-      if(varnames[v]==test.string.1) varnames[v] <- "1"
-    }
-    cbindraw.text <- paste0("cbind(", paste(varnames, collapse=","), ")")		
-  }else{
-    cbindraw.text <- paste0("cbind(", paste(varnames, collapse=","), ")")
-  }
-  
-  # Identify and use variable names to count missings
-  all.data <- eval(parse(text=cbindraw.text), envir = parent.frame())
-  
-  Ntotal <- dim(all.data)[1]
-  
-  nomiss.any <- stats::complete.cases(all.data)
-  nomiss.any.data <- all.data[nomiss.any,]
-  N.nomiss.any <- dim(nomiss.any.data)[1]
-  
-  Nvalid <- N.nomiss.any
-  Nmissing <- Ntotal-Nvalid
   
   formula2use <- stats::as.formula(paste0(Reduce(paste, deparse(formula))), env = parent.frame()) # here we need the formula as a 'call' object
 
   ################################################################## 
   #sort out offset and weights
-  varname.offset <- paste0(offset)
   
   if(!(is.null(offset))){
     cbindtext.offset <- paste0("cbind(", offset,")")
@@ -144,7 +111,6 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
     assign(x = 'offset', value = NULL, envir = parent.frame())
   }
   
-  varname.weights<-paste0(weights)
   
   if(!(is.null(weights))){
     cbindtext.weights <- paste0("cbind(", weights,")")
@@ -180,10 +146,6 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
   
   if(num.p>(nfilter.glm*num.N)){
     glm.saturation.invalid<-1
-    errorMessage.gos<-paste0("ERROR: Model is oversaturated (too many model parameters relative to sample size)",
-                             "leading to a possible risk of disclosure - please simplify model. With ",
-                             num.p," parameters and nfilter.glm = ",round(nfilter.glm,4)," you need ",
-                             round((num.p/nfilter.glm),0)," observations")
   }
   
   
@@ -202,7 +164,6 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
     min.category<-min(tabvar)
     if(min.category<nfilter.tab){
       y.invalid<-1
-      errorMessage.y<-"ERROR: y (response) vector is binary with one category less than filter threshold for table cell size"
     }
   }
   
@@ -212,7 +173,6 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
   #observations at either level 
   
   Xpar.invalid<-rep(0,num.p)
-  x.invalid<-0 #Any x parameter invalid
   
   for(pj in 1:num.p){
     unique.values.noNA<-unique((X.mat[,pj])[stats::complete.cases(X.mat[,pj])]) 
@@ -222,8 +182,6 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
       min.category<-min(tabvar)
       if(min.category<nfilter.tab){
         Xpar.invalid[pj]<-1
-        x.invalid<-1
-        errorMessage.x<-"ERROR: at least one column in X matrix is binary with one category less than filter threshold for table cell size"
       }
     }
   }
@@ -245,7 +203,6 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
       min.category<-min(tabvar)
       if(min.category<nfilter.tab){
         w.invalid<-1
-        errorMessage.w<-"ERROR: weights vector is binary with one category less than filter threshold for table cell size"
       }
     }
   }
@@ -265,7 +222,6 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
       min.category<-min(tabvar)
       if(min.category<nfilter.tab){
         o.invalid<-1
-        errorMessage.o<-"ERROR: offset vector is binary with one category less than filter threshold for table cell size"
       }
     }
   }
@@ -356,23 +312,23 @@ if(control_type=="check.conv.grad")
     
  
  # sort out start values
-    start = NULL
+    start.values = NULL
     if(!is.null(fixef)){
       fixef <- as.numeric(unlist(strsplit(fixef, split=",")))
     }
     if(!is.null(theta)){
       theta <- as.numeric(unlist(strsplit(theta, split=",")))
       if(is.null(fixef)){
-        start = theta
+        start.values = theta
       }else{
-        start = list(theta=theta, fixef=fixef)
+        start.values = list(theta=theta, fixef=fixef)
       }
     }
     
     #mg <- lme4::lmer(formula2use, offset=offset, weights=weights, data=dataDF, REML = REML, verbose = verbose, control = control.obj)
     
 	  mg <- lme4::glmer(formula2use, offset=offset, weights=weights, data=dataDF,
-	                                       family = family, nAGQ=nAGQ,verbose = verbose, control=control.obj, start = start)
+	                                       family = family, nAGQ=nAGQ,verbose = verbose, control=control.obj, start = start.values)
     outlist <- mg
     
   }

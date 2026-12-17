@@ -26,20 +26,20 @@ asFactor2DS <- function(input.var.name=NULL, all.unique.levels.transmit=NULL, fi
   code.c <- unlist(strsplit(code.input, split=","))
   levels.var <- code.c
 
-  if(fixed.dummy.vars==FALSE){
+  if(!fixed.dummy.vars){
     factor.obj <- factor(input.var,levels=levels.var)
   }else{
 
     dummy.matrix <- matrix(NA,nrow=length(input.var),ncol=length(levels.var))
     varnames.list <- NULL
 
-    for(g in 1:length(levels.var)){
+    for(g in seq_along(levels.var)){
       varnames.list <- c(varnames.list,paste0("DV",levels.var[g]))
       dummy.matrix[,g] <- as.numeric(input.var==levels.var[g])
     }
 
     dimnames(dummy.matrix) <- list(NULL,varnames.list)
-    non.baseline.levels <- (1:length(levels.var))
+    non.baseline.levels <- (seq_along(levels.var))
     non.baseline.levels <- non.baseline.levels[non.baseline.levels!=baseline.level]
     factor.obj <- dummy.matrix[,non.baseline.levels]
   }

@@ -11,7 +11,7 @@ extract <- function(input){
   input <- unlist(input)
   output1 <- c()
   output2 <- c()
-  for (i in 1:length(input)){
+  for (i in seq_along(input)){
     inputterms <- unlist(strsplit(input[i], "\\$", perl=TRUE))
     if(length(inputterms) > 1){
       obj1 <- strsplit(input[i], "\\$", perl=TRUE)[[1]][1]

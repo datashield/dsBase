@@ -45,7 +45,6 @@ dataFrameSortDS <- function(df.name=NULL,sort.key.name=NULL,sort.descending,sort
   #nfilter.tab <- as.numeric(thr$nfilter.tab)
   #nfilter.glm <- as.numeric(thr$nfilter.glm)
   nfilter.subset <- as.numeric(thr$nfilter.subset)
-  nfilter.string <- as.numeric(thr$nfilter.string)
   nfilter.stringShort <- as.numeric(thr$nfilter.stringShort)
   #nfilter.kNN <- as.numeric(thr$nfilter.kNN)
   #datashield.privacyLevel <- as.numeric(thr$datashield.privacyLevel)
@@ -70,7 +69,7 @@ dataFrameSortDS <- function(df.name=NULL,sort.key.name=NULL,sort.descending,sort
   sort.key  <- .loadServersideObject(sort.key.name)
 
   # TYPE CHECK
-  if(any(class(sort.key) %in% 'factor')){
+  if(is.factor(sort.key)){
     studysideMessage <- "specified sort.key variable is of type 'factor'"
     stop(studysideMessage, call. = FALSE)
   }

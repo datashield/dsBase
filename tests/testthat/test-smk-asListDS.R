@@ -42,7 +42,7 @@ test_that("asListDS converts a numeric vector to a list of its elements", {
 
 # context("asListDS::smk::data.frame")
 test_that("asListDS converts a data.frame to a named list of its columns", {
-    input <- data.frame(a = c(1, 2, 3), b = c("x", "y", "z"))
+    input <- data.frame(a = c(1, 2, 3), b = c("x", "y", "z"), stringsAsFactors = FALSE)
 
     res <- asListDS("input")
 

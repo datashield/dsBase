@@ -185,14 +185,6 @@ if(!is.null(V2.name)){
      V1<-rep(1,length=length.ONES)
      V2<-rep(1,length=length.ONES)
      Boolean.operator.n<-1
-     #if using "ONES" for V1 or V2 then need to ensure a variable called "ONES" exists
-     #when it comes to generating the Boolean indicator below. If it doesn't exist
-     #generate it. If it does exist (for another purpose) then just leave as it is
-     #because its form doesn't matter, it just has to exist
-     if(!exists("ONES"))
-     {
-       ONES<-V1
-     }
    }else{
      V1<-tryCatch(.loadServersideObject(V1.name), error = function(e) {
        numeric.val <- suppressWarnings(as.numeric(V1.name))

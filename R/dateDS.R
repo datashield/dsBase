@@ -113,7 +113,7 @@ dateDS <- function(x=NULL, type=NULL,
     day_vec   <- as.numeric(inputs[[3]])
     
     # Basic plausibility checks
-    if (length(unique(sapply(list(year_vec, month_vec, day_vec), length))) != 1) {
+    if (length(unique(lengths(list(year_vec, month_vec, day_vec)))) != 1) {
       stop("Inputs for 'makedate' must be of equal length.", call. = FALSE)
     }
     
@@ -142,13 +142,13 @@ dateDS <- function(x=NULL, type=NULL,
   if (type == "timebetween") {
     
     # inputs[[1]] = start date, inputs[[2]] = end date
-    units <- list(
+    unit.lengths <- list(
       years  = lubridate::period(years  = 1),
       months = lubridate::period(months  = 1),
       days   = lubridate::period(days  = 1)
     )
     
-    result <- lubridate::interval(inputs[[1]], inputs[[2]]) %/% units[[unit]]
+    result <- lubridate::interval(inputs[[1]], inputs[[2]]) %/% unit.lengths[[unit]]
   }
   
   # Save result based on add.column
@@ -156,9 +156,9 @@ dateDS <- function(x=NULL, type=NULL,
     return(result)
   } else {
     # Assign to common_df as a new column
-    df <- .loadServersideObject(common_df)
-    df[[newobj]] <- result
-    return(df)
+    df.out <- .loadServersideObject(common_df)
+    df.out[[newobj]] <- result
+    return(df.out)
   }
   
 }

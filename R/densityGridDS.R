@@ -48,8 +48,8 @@ densityGridDS  <- function(x, y, limits=FALSE, x.min=NULL, x.max=NULL, y.min=NUL
   xvect <- xvect.save[x.and.y.present==1]
   yvect <- yvect.save[x.and.y.present==1]
   
-  if(limits==FALSE){ 
-    if((!is.null(x.min)) | (!is.null(x.max)) | (!is.null(y.min)) | (!is.null(y.max))){
+  if(!limits){ 
+    if((!is.null(x.min)) || (!is.null(x.max)) || (!is.null(y.min)) || (!is.null(y.max))){
       stop('Density grid range should not be defined when variable limits is FALSE') 
 	}else{
       y.min <- min(yvect)
@@ -58,8 +58,8 @@ densityGridDS  <- function(x, y, limits=FALSE, x.min=NULL, x.max=NULL, y.min=NUL
       x.max <- max(xvect)
     }
   }else{
-    if(limits==TRUE){
-      if((is.null(x.min)) | (is.null(x.max)) | (is.null(y.min)) | (is.null(y.max))){
+    if(limits){
+      if((is.null(x.min)) || (is.null(x.max)) || (is.null(y.min)) || (is.null(y.max))){
         stop('All ranges for density grid should be defined')
       }
 	  }
@@ -87,7 +87,7 @@ densityGridDS  <- function(x, y, limits=FALSE, x.min=NULL, x.max=NULL, y.min=NUL
   for(j in 1:numints){
     for(k in 1:numints){
       grid.density[j,k] <- sum(1*(yvect >= y.cuts[k] & yvect < y.cuts[k+1] & xvect >= x.cuts[j] & xvect < x.cuts[j+1]), na.rm=TRUE)
-      if((grid.density[j,k] > 0) & (grid.density[j,k] < nfilter.tab)){
+      if((grid.density[j,k] > 0) && (grid.density[j,k] < nfilter.tab)){
         grid.density[j,k]  <- 0
         cell.count  <- cell.count + 1
       }

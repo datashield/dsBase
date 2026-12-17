@@ -29,9 +29,9 @@ test_that("mdPatternDS: sample 1 complete data.frame", {
 
     expect_length(res, 4)
     expect_length(class(res), 1)
-    expect_true(all(class(res) %in% c("list")))
+    expect_identical(class(res), "list")
     expect_length(class(res$pattern), 2)
-    expect_true(all(class(res$pattern) %in% c("matrix", "array")))
+    expect_identical(class(res$pattern), c("matrix", "array"))
 
     expect_length(colnames(res$pattern), 3)
     expect_equal(colnames(res$pattern)[1], "v1")
@@ -49,10 +49,10 @@ test_that("mdPatternDS: sample 1 complete data.frame", {
     expect_equal(res$pattern[2, 3], 0)
 	
     expect_length(class(res$valid), 1)
-    expect_true(all(class(res$valid) %in% c("logical")))
+    expect_identical(class(res$valid), "logical")
     expect_true(res$valid)
     expect_length(class(res$message), 1)
-    expect_true(all(class(res$message) %in% c("character")))
+    expect_identical(class(res$message), "character")
     expect_equal(res$message, "Valid: all pattern counts meet disclosure requirements")
 })
 
@@ -66,9 +66,9 @@ test_that("mdPatternDS: sample 2 complete data.frame", {
 
     expect_length(res, 4)
     expect_length(class(res), 1)
-    expect_true(all(class(res) %in% c("list")))
+    expect_identical(class(res), "list")
     expect_length(class(res$pattern), 2)
-    expect_true(all(class(res$pattern) %in% c("matrix", "array")))
+    expect_identical(class(res$pattern), c("matrix", "array"))
 
     expect_length(colnames(res$pattern), 3)
     expect_equal(colnames(res$pattern)[1], "v1")
@@ -87,10 +87,10 @@ test_that("mdPatternDS: sample 2 complete data.frame", {
     expect_equal(res$pattern[2, 3], 0)
 	
     expect_length(class(res$valid), 1)
-    expect_true(all(class(res$valid) %in% c("logical")))
+    expect_identical(class(res$valid), "logical")
     expect_true(res$valid)
     expect_length(class(res$message), 1)
-    expect_true(all(class(res$message) %in% c("character")))
+    expect_identical(class(res$message), "character")
     expect_equal(res$message, "Valid: all pattern counts meet disclosure requirements")
 })
 

@@ -32,7 +32,7 @@ boxPlotGGDS <- function(data_table.name, group = NULL, group2 = NULL){
   nfilter.subset <- as.numeric(thr$nfilter.subset)                  #
   ###################################################################
   
-  if(!is.null(group) & is.null(group2)){
+  if(!is.null(group) && is.null(group2)){
     stats_full <- stats::aggregate(.~group+x, data_table, function(x){stats::quantile(x,c(0.05,0.25,0.5,0.75,0.95))})
     stats_n <- stats::aggregate(.~group+x, data_table, function(x){length(x)})$value
     stats <- data.frame(stats_full$value)
@@ -42,7 +42,7 @@ boxPlotGGDS <- function(data_table.name, group = NULL, group2 = NULL){
     
     results <- list(data = stats_full, "single_group")
   }
-  else if(!is.null(group) & !is.null(group2)){
+  else if(!is.null(group) && !is.null(group2)){
     stats_full <- stats::aggregate(.~group+group2+x, data_table, function(x){stats::quantile(x,c(0.05,0.25,0.5,0.75,0.95))})
     stats_n <- stats::aggregate(.~group+group2+x, data_table, function(x){length(x)})$value
     stats <- data.frame(stats_full$value)
@@ -53,7 +53,7 @@ boxPlotGGDS <- function(data_table.name, group = NULL, group2 = NULL){
     results <- list(data = stats_full, "double_group")
   }
   else{
-    if("data.frame" %in% class(data_table)){
+    if(inherits(data_table, "data.frame")){
       stats_full <- stats::aggregate(.~x, data_table, function(x){stats::quantile(x,c(0.05,0.25,0.5,0.75,0.95))})
       stats_n <- stats::aggregate(.~x, data_table, function(x){length(x)})$value
       stats <- data.frame(stats_full$value)

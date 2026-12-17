@@ -39,10 +39,10 @@ replaceNaDS <- function(x, replacements){
     xvect[indx] <- replacements
   }else{
     # if the input vector is not valid and is of size > 0
-    xvect[1:length(xvect)] <- NA
+    xvect[seq_along(xvect)] <- NA
   }
   
-  if(msg==TRUE){
+  if(msg){
     xvect <- as.factor(xvect)
   }
   
