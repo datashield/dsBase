@@ -78,7 +78,7 @@ ClassDisclosure
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
-		\itemize{ \item \strong{Disclosure Control: }
+		\itemize{ \item \strong{Platform Disclosure Control: }
 nfilter.tab
 
 
@@ -97,7 +97,7 @@ Differencing
 
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
-		\itemize{ \item \strong{Disclosure Control: }
+		\itemize{ \item \strong{Platform Disclosure Control: }
 nfilter.tab
 
 
@@ -116,7 +116,7 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{Disclosure Control: }
+		\itemize{ \item \strong{Platform Disclosure Control: }
 nfilter.tab
 
 

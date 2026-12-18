@@ -13,8 +13,8 @@
 #' @return List with results from the group statistics
 #'
 #' @statbarnClass LinearAggregations @ Mean
-#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Dominance: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
+#' @hasRiskEvaluation Dominance: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @statbarnClass Shape @ StandardDeviation

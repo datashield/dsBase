@@ -89,8 +89,8 @@ LowDegreesOfFreedom
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
 }
-		\itemize{ \item \strong{Disclosure Control: }
-Additional Automated Method Used (Suppression)
+		\itemize{ \item \strong{Platform Disclosure Control: }
+AdditionalAutomatedMethodUsed(Suppression)
 
 
 Only returns non-disclosive components computed from a general linear model used for the prediction of regression responses.

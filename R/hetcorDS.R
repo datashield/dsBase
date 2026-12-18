@@ -28,7 +28,7 @@
 #'
 #' @statbarnClass CorrelationCoefficients @ CorrelationCoefficients
 #' @statbarnClass StatisticalHypothesisTests @ PearsonsProductMomentCorrelationCoefficient
-#' @hasRiskEvaluation LowDegreesOfFreedom: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowDegreesOfFreedom: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
 #'
 #' @export
 #'

@@ -11,7 +11,7 @@
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
 #' @statbarnClass NotClassifiedYet @ AUCSpecificityCurves
-#' @hasRiskEvaluation TBD: TBD @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation TBD: TBD @ NoAutomatedDisclosureMethodAvailable
 #'
 #' @export
 #'

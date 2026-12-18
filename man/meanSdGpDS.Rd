@@ -51,14 +51,14 @@ Differencing
 
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
-		\itemize{ \item \strong{Disclosure Control: }
-No Automated Disclosure Method Available
+		\itemize{ \item \strong{Platform Disclosure Control: }
+NoAutomatedDisclosureMethodAvailable
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-Technical Mitigation Recommended
+Non-TechnicalMitigationRecommended
 
 
 Manual check recommended
@@ -70,14 +70,14 @@ Dominance
 
 The risk that a small number of individuals contribute a disproportionately large share of a cells value, making it easier to identify or infer their data.
 }
-		\itemize{ \item \strong{Disclosure Control: }
-No Automated Disclosure Method Available
+		\itemize{ \item \strong{Platform Disclosure Control: }
+NoAutomatedDisclosureMethodAvailable
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-Technical Mitigation Recommended
+Non-TechnicalMitigationRecommended
 
 
 Manual check recommended
@@ -89,7 +89,7 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{Disclosure Control: }
+		\itemize{ \item \strong{Platform Disclosure Control: }
 nfilter.tab
 
 
@@ -121,7 +121,7 @@ LowDegreesOfFreedom
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
 }
-		\itemize{ \item \strong{Disclosure Control: }
+		\itemize{ \item \strong{Platform Disclosure Control: }
 nfilter.tab
 
 

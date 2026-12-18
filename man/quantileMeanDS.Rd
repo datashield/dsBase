@@ -46,14 +46,14 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{Disclosure Control: }
-No Automated Disclosure Method Available
+		\itemize{ \item \strong{Platform Disclosure Control: }
+NoAutomatedDisclosureMethodAvailable
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-Technical Mitigation Recommended
+Non-TechnicalMitigationRecommended
 
 
 Manual check recommended
@@ -65,14 +65,14 @@ Dominance
 
 The risk that a small number of individuals contribute a disproportionately large share of a cells value, making it easier to identify or infer their data.
 }
-		\itemize{ \item \strong{Disclosure Control: }
-No Automated Disclosure Method Available
+		\itemize{ \item \strong{Platform Disclosure Control: }
+NoAutomatedDisclosureMethodAvailable
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-Technical Mitigation Recommended
+Non-TechnicalMitigationRecommended
 
 
 Manual check recommended
@@ -84,14 +84,14 @@ Differencing
 
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
-		\itemize{ \item \strong{Disclosure Control: }
-No Automated Disclosure Method Available
+		\itemize{ \item \strong{Platform Disclosure Control: }
+NoAutomatedDisclosureMethodAvailable
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-Technical Mitigation Recommended
+Non-TechnicalMitigationRecommended
 
 
 Manual check recommended
@@ -116,14 +116,14 @@ ClassDisclosure
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
-		\itemize{ \item \strong{Disclosure Control: }
-No Automated Disclosure Method Available
+		\itemize{ \item \strong{Platform Disclosure Control: }
+NoAutomatedDisclosureMethodAvailable
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-Technical Mitigation Recommended
+Non-TechnicalMitigationRecommended
 
 
 Manual check recommended
@@ -135,8 +135,8 @@ LowCount
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
-		\itemize{ \item \strong{Disclosure Control: }
-Additional Automated Method Used (Other)
+		\itemize{ \item \strong{Platform Disclosure Control: }
+AdditionalAutomatedMethodUsed(Other)
 
 
 This function uses the isValidDS fuction to check input vector is not smaller than pre-defined threshold using nfilter.tab.

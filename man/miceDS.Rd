@@ -104,14 +104,14 @@ LowDegreesOfFreedom
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
 }
-		\itemize{ \item \strong{Disclosure Control: }
-No Automated Disclosure Method Available
+		\itemize{ \item \strong{Platform Disclosure Control: }
+NoAutomatedDisclosureMethodAvailable
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-Technical Mitigation Recommended
+Non-TechnicalMitigationRecommended
 
 
 Manual check recommended

@@ -34,7 +34,7 @@
 #' @hasRiskEvaluation LowCount: Noise @ nfilter.noise
 #'
 #' @hasRiskEvaluation ClassDisclosure: Suppression @ nfilter.levels.density
-#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @export

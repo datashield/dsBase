@@ -16,25 +16,25 @@
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
 #' @statbarnClass Frequencies @ FrequencyTable
-#' @hasRiskEvaluation ClassDisclosure: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation ClassDisclosure: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
+#' @hasRiskEvaluation Differencing: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @statbarnClass LinearAggregations @ Mean
-#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Dominance: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
+#' @hasRiskEvaluation Dominance: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @statbarnClass NotClassifiedYet @ Quantiles
-#' @hasRiskEvaluation ClassDisclosure: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation ClassDisclosure: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @statbarnClass Shape @ StandardDeviation
 #' @hasRiskEvaluation LowDegreesOfFreedom: Suppression @ nfilter.tab
 #'
 #' @statbarnClass LinearAggregations @ Sum
-#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Dominance: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation Differencing: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
+#' @hasRiskEvaluation Dominance: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
 #' @hasRiskEvaluation LowCount: Suppression @ nfilter.tab
 #'
 #' @export

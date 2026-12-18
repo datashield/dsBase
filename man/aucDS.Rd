@@ -50,8 +50,8 @@ TBD
 
 This statistical term has not yet been classified by Statbarn. Therefore its associated risks are not yet known.
 }
-		\itemize{ \item \strong{Disclosure Control: }
-No Automated Disclosure Method Available
+		\itemize{ \item \strong{Platform Disclosure Control: }
+NoAutomatedDisclosureMethodAvailable
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.

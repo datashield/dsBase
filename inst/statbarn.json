@@ -2,5 +2,1217 @@
   "package": "dsbase_v7.0",
   "generated_by": "statbarnR",
   "schema_version": "0.1.0",
-  "functions": []
+  "custom_platform_responses": [],
+  "functions": [
+    {
+      "function_name": "aucDS",
+      "title": "aucDS an aggregate function called by ds.auc",
+      "classes": [
+        {
+          "statbarn": "NotClassifiedYet",
+          "statistic": "AUCSpecificityCurves"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "TBD",
+          "mitigation_control": "TBD",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        }
+      ],
+      "source": {
+        "file": "aucDS.R",
+        "line": 18
+      }
+    },
+    {
+      "function_name": "boxPlotGGDS",
+      "title": "Create the identity stats and necessary data to draw a plot on the client",
+      "classes": [
+        {
+          "statbarn": "Position",
+          "statistic": "BoxPlot"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.subset"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.subset"
+        }
+      ],
+      "source": {
+        "file": "boxPlotGGDS.R",
+        "line": 30
+      }
+    },
+    {
+      "function_name": "corDS",
+      "title": "Computes the sum of each variable and the sum of products for each pair of variables",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "ZeroOrderCorrelation"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.glm"
+        },
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "corDS.R",
+        "line": 28
+      }
+    },
+    {
+      "function_name": "corTestDS",
+      "title": "Tests for correlation between paired samples",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "CorrelationCoefficients"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        }
+      ],
+      "source": {
+        "file": "corTestDS.R",
+        "line": 24
+      }
+    },
+    {
+      "function_name": "covDS",
+      "title": "Computes the sum of each variable and the sum of products for each pair of variables",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "VarianceCovarianceMatrix"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.glm"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "covDS.R",
+        "line": 37
+      }
+    },
+    {
+      "function_name": "densityGridDS",
+      "title": "Generates a density grid with or without a priori defined limits",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "Crosstabs"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "densityGridDS.R",
+        "line": 28
+      }
+    },
+    {
+      "function_name": "gamlssDS",
+      "title": "gamlssDS an aggregate function called by ds.gamlss",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "GeneralLinearModel"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.glm"
+        }
+      ],
+      "source": {
+        "file": "gamlssDS.R",
+        "line": 81
+      }
+    },
+    {
+      "function_name": "glmDS1",
+      "title": "glmDS1 called by ds.glm",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "GeneralLinearModel"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.glm"
+        },
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "glmDS1.R",
+        "line": 30
+      }
+    },
+    {
+      "function_name": "glmDS2",
+      "title": "glmDS2 called by ds.glm",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "GeneralLinearModel"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.glm"
+        },
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "glmDS2.R",
+        "line": 33
+      }
+    },
+    {
+      "function_name": "glmPredictDS.ag",
+      "title": "predict regression responses from a glm object",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "GeneralLinearModel"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "AdditionalAutomatedMethodUsed(Suppression)"
+        }
+      ],
+      "source": {
+        "file": "glmPredictDS.ag.R",
+        "line": 44
+      }
+    },
+    {
+      "function_name": "glmSLMADS1",
+      "title": "Fit a Generalized Linear Model (GLM) with pooling via Study Level Meta-Analysis (SLMA)",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "GeneralLinearModel"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.glm"
+        },
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "glmSLMADS1.R",
+        "line": 28
+      }
+    },
+    {
+      "function_name": "glmSLMADS2",
+      "title": "Fit a Generalized Linear Model (GLM) with pooling via Study Level Meta-Analysis (SLMA)",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "LinearRegressionCoefficients"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.glm"
+        },
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "glmSLMADS2.R",
+        "line": 32
+      }
+    },
+    {
+      "function_name": "glmSummaryDS.ag",
+      "title": "summarize a glm object on the serverside",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "GeneralLinearModel"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "AdditionalAutomatedMethodUsed(Suppression)"
+        }
+      ],
+      "source": {
+        "file": "glmSummaryDS.ag.R",
+        "line": 27
+      }
+    },
+    {
+      "function_name": "glmerSLMADS2",
+      "title": "Fitting generalized linear mixed effect models - serverside function",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "GeneralLinearModel"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.glm"
+        },
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "glmerSLMADS2.R",
+        "line": 46
+      }
+    },
+    {
+      "function_name": "heatmapPlotDS",
+      "title": "Calculates the coordinates of the centroid of each n nearest neighbours",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "Crosstabs"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Noise",
+          "disclosure_control": "AdditionalAutomatedMethodUsed(MultiplicativeNoise)"
+        }
+      ],
+      "source": {
+        "file": "heatmapPlotDS.R",
+        "line": 41
+      }
+    },
+    {
+      "function_name": "hetcorDS",
+      "title": "Heterogeneous Correlation Matrix",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "CorrelationCoefficients"
+        },
+        {
+          "statbarn": "StatisticalHypothesisTests",
+          "statistic": "PearsonsProductMomentCorrelationCoefficient"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        }
+      ],
+      "source": {
+        "file": "hetcorDS.R",
+        "line": 35
+      }
+    },
+    {
+      "function_name": "histogramDS1",
+      "title": "returns the minimum and the maximum of the input numeric vector",
+      "classes": [
+        {
+          "statbarn": "EndPoints",
+          "statistic": "Maximum"
+        },
+        {
+          "statbarn": "EndPoints",
+          "statistic": "Minimum"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "AdditionalAutomatedMethodUsed(MultiplicativeNoise)"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Noise",
+          "disclosure_control": "AdditionalAutomatedMethodUsed(MultiplicativeNoise)"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        }
+      ],
+      "source": {
+        "file": "histogramDS1.R",
+        "line": 37
+      }
+    },
+    {
+      "function_name": "histogramDS2",
+      "title": "Computes a histogram of the input variable without plotting.",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "Histogram"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.levels.density"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.levels.density"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.levels.density"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "histogramDS2.R",
+        "line": 42
+      }
+    },
+    {
+      "function_name": "kurtosisDS1",
+      "title": "Calculates the kurtosis of a numeric variable",
+      "classes": [
+        {
+          "statbarn": "Shape",
+          "statistic": "Kurtosis"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "kurtosisDS1.R",
+        "line": 19
+      }
+    },
+    {
+      "function_name": "kurtosisDS2",
+      "title": "Calculates the kurtosis of a numeric variable",
+      "classes": [
+        {
+          "statbarn": "Shape",
+          "statistic": "Kurtosis"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "kurtosisDS2.R",
+        "line": 22
+      }
+    },
+    {
+      "function_name": "lengthDS",
+      "title": "Returns the length of a vector or list",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "FrequencyTable"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        }
+      ],
+      "source": {
+        "file": "lengthDS.R",
+        "line": 19
+      }
+    },
+    {
+      "function_name": "lexisDS1",
+      "title": "lexisDS1",
+      "classes": [
+        {
+          "statbarn": "EndPoints",
+          "statistic": "Maximum"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "AdditionalAutomatedMethodUsed(MultiplicativeNoise)"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.string"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Noise",
+          "disclosure_control": "AdditionalAutomatedMethodUsed(MultiplicativeNoise)"
+        }
+      ],
+      "source": {
+        "file": "lexisDS1.R",
+        "line": 21
+      }
+    },
+    {
+      "function_name": "lmerSLMADS2",
+      "title": "Fitting linear mixed effect models - serverside function",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "GeneralLinearModel"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.glm"
+        },
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "lmerSLMADS2.R",
+        "line": 37
+      }
+    },
+    {
+      "function_name": "mdPatternDS",
+      "title": "Missing data pattern with disclosure control",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "FrequencyTable"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "mdPatternDS.R",
+        "line": 51
+      }
+    },
+    {
+      "function_name": "meanDS",
+      "title": "Computes statistical mean of a vector",
+      "classes": [
+        {
+          "statbarn": "LinearAggregations",
+          "statistic": "Mean"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Dominance",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "meanDS.R",
+        "line": 20
+      }
+    },
+    {
+      "function_name": "meanSdGpDS",
+      "title": "MeanSdGpDS",
+      "classes": [
+        {
+          "statbarn": "LinearAggregations",
+          "statistic": "Mean"
+        },
+        {
+          "statbarn": "Shape",
+          "statistic": "StandardDeviation"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Dominance",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        },
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "meanSdGpDS.R",
+        "line": 25
+      }
+    },
+    {
+      "function_name": "miceDS",
+      "title": "Aggregate function called by ds.mice",
+      "classes": [
+        {
+          "statbarn": "CorrelationCoefficients",
+          "statistic": "CorrelationCoefficients"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        }
+      ],
+      "source": {
+        "file": "miceDS.R",
+        "line": 54
+      }
+    },
+    {
+      "function_name": "numNaDS",
+      "title": "Counts the number of missing values",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "FrequencyTable"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        }
+      ],
+      "source": {
+        "file": "numNaDS.R",
+        "line": 19
+      }
+    },
+    {
+      "function_name": "quantileMeanDS",
+      "title": "Generates quantiles and mean information without maximum and minimum",
+      "classes": [
+        {
+          "statbarn": "LinearAggregations",
+          "statistic": "Mean"
+        },
+        {
+          "statbarn": "NotClassifiedYet",
+          "statistic": "Quantiles"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Dominance",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "AdditionalAutomatedMethodUsed(Other)"
+        }
+      ],
+      "source": {
+        "file": "quantileMeanDS.R",
+        "line": 23
+      }
+    },
+    {
+      "function_name": "rangeDS",
+      "title": "returns the minimum and maximum of a numeric vector",
+      "classes": [
+        {
+          "statbarn": "EndPoints",
+          "statistic": "Range"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "AdditionalAutomatedMethodUsed(MultiplicativeNoise)"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Noise",
+          "disclosure_control": "AdditionalAutomatedMethodUsed(MultiplicativeNoise)"
+        }
+      ],
+      "source": {
+        "file": "rangeDS.R",
+        "line": 16
+      }
+    },
+    {
+      "function_name": "scatterPlotDS",
+      "title": "Calculates the coordinates of the data to be plot",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "ScatterGraph"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.kNN"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Noise",
+          "disclosure_control": "nfilter.noise"
+        }
+      ],
+      "source": {
+        "file": "scatterPlotDS.R",
+        "line": 42
+      }
+    },
+    {
+      "function_name": "skewnessDS1",
+      "title": "Calculates the skewness of a numeric variable",
+      "classes": [
+        {
+          "statbarn": "Shape",
+          "statistic": "Skewness"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "skewnessDS1.R",
+        "line": 19
+      }
+    },
+    {
+      "function_name": "skewnessDS2",
+      "title": "Calculates the skewness of a numeric variable",
+      "classes": [
+        {
+          "statbarn": "Shape",
+          "statistic": "Skewness"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "skewnessDS2.R",
+        "line": 22
+      }
+    },
+    {
+      "function_name": "table1DDS",
+      "title": "Creates 1-dimensional contingency tables",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "FrequencyTable"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "table1DDS.R",
+        "line": 22
+      }
+    },
+    {
+      "function_name": "tableDS",
+      "title": "tableDS is the first of two serverside aggregate functions\ncalled by ds.table",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "Crosstabs"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "tableDS.R",
+        "line": 44
+      }
+    },
+    {
+      "function_name": "tableDS2",
+      "title": "tableDS is the second of two serverside aggregate functions\ncalled by ds.table",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "Crosstabs"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        }
+      ],
+      "source": {
+        "file": "tableDS2.R",
+        "line": 39
+      }
+    },
+    {
+      "function_name": "tapplyDS",
+      "title": "tapplyDS called by ds.tapply",
+      "classes": [
+        {
+          "statbarn": "Frequencies",
+          "statistic": "FrequencyTable"
+        },
+        {
+          "statbarn": "LinearAggregations",
+          "statistic": "Mean"
+        },
+        {
+          "statbarn": "NotClassifiedYet",
+          "statistic": "Quantiles"
+        },
+        {
+          "statbarn": "Shape",
+          "statistic": "StandardDeviation"
+        },
+        {
+          "statbarn": "LinearAggregations",
+          "statistic": "Sum"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Dominance",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        },
+        {
+          "risk": "ClassDisclosure",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        },
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        },
+        {
+          "risk": "Differencing",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "Dominance",
+          "mitigation_control": "Non-TechnicalMitigationRecommended",
+          "disclosure_control": "NoAutomatedDisclosureMethodAvailable"
+        },
+        {
+          "risk": "LowCount",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "tapplyDS.R",
+        "line": 41
+      }
+    },
+    {
+      "function_name": "varDS",
+      "title": "Computes the variance of vector",
+      "classes": [
+        {
+          "statbarn": "Shape",
+          "statistic": "Variance"
+        }
+      ],
+      "risks": [
+        {
+          "risk": "LowDegreesOfFreedom",
+          "mitigation_control": "Suppression",
+          "disclosure_control": "nfilter.tab"
+        }
+      ],
+      "source": {
+        "file": "varDS.R",
+        "line": 19
+      }
+    }
+  ]
 }

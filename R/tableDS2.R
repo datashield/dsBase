@@ -31,9 +31,9 @@
 #' @author Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 #'
 #' @statbarnClass Frequencies @ Crosstabs
-#' @hasRiskEvaluation ClassDisclosure: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation LowCount: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation ClassDisclosure: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
+#' @hasRiskEvaluation Differencing: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
+#' @hasRiskEvaluation LowCount: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
 #'
 #' @export
 tableDS2 <- function(newobj,rvar.transmit,cvar.transmit,stvar.transmit){

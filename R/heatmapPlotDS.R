@@ -32,9 +32,9 @@
 #' @hasRiskEvaluation Differencing: Noise @ nfilter.noise
 #' @hasRiskEvaluation LowCount: Noise @ nfilter.noise
 #'
-#' @hasRiskEvaluation ClassDisclosure: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation Differencing: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
-#' @hasRiskEvaluation LowCount: Noise @ Additional Automated Method Used (Multiplicative Noise)
+#' @hasRiskEvaluation ClassDisclosure: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
+#' @hasRiskEvaluation Differencing: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
+#' @hasRiskEvaluation LowCount: Noise @ AdditionalAutomatedMethodUsed(MultiplicativeNoise)
 #'
 #' @export
 #'

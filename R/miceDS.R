@@ -47,7 +47,7 @@
 #' @import mice
 #'
 #' @statbarnClass CorrelationCoefficients @ CorrelationCoefficients
-#' @hasRiskEvaluation LowDegreesOfFreedom: Non-Technical Mitigation Recommended @ No Automated Disclosure Method Available
+#' @hasRiskEvaluation LowDegreesOfFreedom: Non-TechnicalMitigationRecommended @ NoAutomatedDisclosureMethodAvailable
 #'
 #' @export
 #'

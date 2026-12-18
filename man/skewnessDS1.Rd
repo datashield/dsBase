@@ -51,7 +51,7 @@ LowDegreesOfFreedom
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
 }
-		\itemize{ \item \strong{Disclosure Control: }
+		\itemize{ \item \strong{Platform Disclosure Control: }
 nfilter.tab
 
 
