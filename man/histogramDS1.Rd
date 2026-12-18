@@ -113,7 +113,7 @@ Class Disclosure
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-nfilter.k N N
+nfilter.k NN
 
 
 For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
@@ -132,7 +132,7 @@ Low Count
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-nfilter.k N N
+nfilter.k NN
 
 
 For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
