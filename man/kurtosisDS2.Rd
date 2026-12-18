@@ -49,7 +49,7 @@ A statistical measure that describes the “tailedness” or peakedness of a dat
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowDegreesOfFreedom
+Low Degrees Of Freedom
 
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.

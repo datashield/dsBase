@@ -31,7 +31,7 @@ Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 	\itemize{
 \item \strong{Statbarn and Statistical Classifications }
 		\itemize{ \item \strong{Statbarn Class: }
-LinearAggregations
+Linear Aggregations
 
 
 This class covers sums, means, ratios etc. These are stats that provide a snapshot of the datas characteristics that dont relate to any one data point and instead are calculated with many or all of the points in a data set. This class also includes linear concentration ratios (eg share of the top N observations).
@@ -50,13 +50,13 @@ Differencing
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-NoAutomatedDisclosureMethodAvailable
+No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-TechnicalMitigationRecommended
+Non-Technical Mitigation Recommended
 
 
 Manual check recommended
@@ -69,20 +69,20 @@ Dominance
 The risk that a small number of individuals contribute a disproportionately large share of a cells value, making it easier to identify or infer their data.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-NoAutomatedDisclosureMethodAvailable
+No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-TechnicalMitigationRecommended
+Non-Technical Mitigation Recommended
 
 
 Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowCount
+Low Count
 
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.

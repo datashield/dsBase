@@ -82,20 +82,20 @@ Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 	\itemize{
 \item \strong{Statbarn and Statistical Classifications }
 		\itemize{ \item \strong{Statbarn Class: }
-CorrelationCoefficients
+Correlation Coefficients
 
 
 Correlation coefficients are statistical measures that quantify the relationship between two or more variables. This includes measures such as regression estimates, as well as single statistics such as Pearsons r, Spearmanss rank correlation coefficient (p) and Kendalls rank correlation coefficient tau.
 }
 		\itemize{ \item \strong{Statistical Term: }
-GeneralLinearModel
+General Linear Model
 
 
 Models a continuous outcome as a linear combination of predictor variables.
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowDegreesOfFreedom
+Low Degrees Of Freedom
 
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
@@ -114,7 +114,7 @@ Sensitive cells or values are deliberately withheld or hidden to prevent disclos
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowDegreesOfFreedom
+Low Degrees Of Freedom
 
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.

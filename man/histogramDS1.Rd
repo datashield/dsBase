@@ -43,7 +43,7 @@ Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 	\itemize{
 \item \strong{Statbarn and Statistical Classifications }
 		\itemize{ \item \strong{Statbarn Class: }
-EndPoints
+End Points
 
 
 Minimum and maximum values for a variable.
@@ -56,7 +56,7 @@ The highest observed or recorded values of outcome.
 }
 \item \strong{Statbarn and Statistical Classifications }
 		\itemize{ \item \strong{Statbarn Class: }
-EndPoints
+End Points
 
 
 Minimum and maximum values for a variable.
@@ -69,13 +69,13 @@ The lowest observed or recorded values of outcome.
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-ClassDisclosure
+Class Disclosure
 
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-AdditionalAutomatedMethodUsed(MultiplicativeNoise)
+Additional Automated Method Used (Multiplicative Noise)
 
 
 Values multipled by small random seed.
@@ -88,13 +88,13 @@ Random or controlled perturbation added to data or outputs to mask individual co
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowCount
+Low Count
 
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-AdditionalAutomatedMethodUsed(MultiplicativeNoise)
+Additional Automated Method Used (Multiplicative Noise)
 
 
 Values multipled by small random seed.
@@ -107,13 +107,13 @@ Random or controlled perturbation added to data or outputs to mask individual co
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-ClassDisclosure
+Class Disclosure
 
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-nfilter.kNN
+nfilter.k N N
 
 
 For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
@@ -126,13 +126,13 @@ Random or controlled perturbation added to data or outputs to mask individual co
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowCount
+Low Count
 
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-nfilter.kNN
+nfilter.k N N
 
 
 For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
@@ -145,7 +145,7 @@ Sensitive cells or values are deliberately withheld or hidden to prevent disclos
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-ClassDisclosure
+Class Disclosure
 
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
@@ -164,7 +164,7 @@ Random or controlled perturbation added to data or outputs to mask individual co
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowCount
+Low Count
 
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.

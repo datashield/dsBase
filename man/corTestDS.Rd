@@ -41,32 +41,32 @@ Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 	\itemize{
 \item \strong{Statbarn and Statistical Classifications }
 		\itemize{ \item \strong{Statbarn Class: }
-CorrelationCoefficients
+Correlation Coefficients
 
 
 Correlation coefficients are statistical measures that quantify the relationship between two or more variables. This includes measures such as regression estimates, as well as single statistics such as Pearsons r, Spearmanss rank correlation coefficient (p) and Kendalls rank correlation coefficient tau.
 }
 		\itemize{ \item \strong{Statistical Term: }
-CorrelationCoefficients
+Correlation Coefficients
 
 
 Correlation coefficients are statistical measures that quantify the relationship between two or more variables.
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowDegreesOfFreedom
+Low Degrees Of Freedom
 
 
 The risk that statistical outputs are based on very few independent pieces of information make it easier to deduce individual data or sensitive values.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-NoAutomatedDisclosureMethodAvailable
+No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-TechnicalMitigationRecommended
+Non-Technical Mitigation Recommended
 
 
 Manual check recommended

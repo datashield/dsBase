@@ -55,26 +55,26 @@ Frequencies
 This class covers frequencies ie counts of things, either in tables (most common), in certain graphs such as histograms or bar charts, or single as in a description of the number of survey participants. This also includes frequencies expressed as a proportion of some total.
 }
 		\itemize{ \item \strong{Statistical Term: }
-VarianceCovarianceMatrix
+Variance Covariance Matrix
 
 
 A square matrix that displays the variances of variables along the diagonal and the covariances between variables in the off-diagonal elements.
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-ClassDisclosure
+Class Disclosure
 
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-NoAutomatedDisclosureMethodAvailable
+No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-TechnicalMitigationRecommended
+Non-Technical Mitigation Recommended
 
 
 Manual check recommended
@@ -87,20 +87,20 @@ Differencing
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-NoAutomatedDisclosureMethodAvailable
+No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-TechnicalMitigationRecommended
+Non-Technical Mitigation Recommended
 
 
 Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowCount
+Low Count
 
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
@@ -119,7 +119,7 @@ Sensitive cells or values are deliberately withheld or hidden to prevent disclos
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowCount
+Low Count
 
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.

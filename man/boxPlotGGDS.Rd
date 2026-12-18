@@ -43,14 +43,14 @@ Position
 Position refers to a statistic that provides information on a central or typical value in a dataset. These include data points such as median, percentiles, or inter-quartile range.
 }
 		\itemize{ \item \strong{Statistical Term: }
-BoxPlot
+Box Plot
 
 
 A graphical display that summarises the distribution of a dataset using its minimum, first quartile, median, third quartile, and maximum.
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-ClassDisclosure
+Class Disclosure
 
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
@@ -69,7 +69,7 @@ Sensitive cells or values are deliberately withheld or hidden to prevent disclos
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowCount
+Low Count
 
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.

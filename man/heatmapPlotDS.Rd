@@ -61,13 +61,13 @@ A tabular method for displaying the frequency distribution of two or more catego
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-ClassDisclosure
+Class Disclosure
 
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-nfilter.kNN
+nfilter.k N N
 
 
 For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
@@ -86,7 +86,7 @@ Differencing
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-nfilter.kNN
+nfilter.k N N
 
 
 For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
@@ -99,13 +99,13 @@ Random or controlled perturbation added to data or outputs to mask individual co
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowCount
+Low Count
 
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-nfilter.kNN
+nfilter.k N N
 
 
 For any data point greater than pre-defined minimum value threshold k, the centroids of nearest neighbours (k-1) for each are calculated and used to scale data, new min and max values are calculated using new scaled data.
@@ -118,7 +118,7 @@ Sensitive cells or values are deliberately withheld or hidden to prevent disclos
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-ClassDisclosure
+Class Disclosure
 
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
@@ -156,7 +156,7 @@ Random or controlled perturbation added to data or outputs to mask individual co
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowCount
+Low Count
 
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
@@ -175,19 +175,19 @@ Random or controlled perturbation added to data or outputs to mask individual co
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-ClassDisclosure
+Class Disclosure
 
 
 The risk that released statistical outputs allow an attacker to infer details about an individual, as a result of their membership of a sensitive category or class who all share the same values for some variables.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-NoAutomatedDisclosureMethodAvailable
+No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-TechnicalMitigationRecommended
+Non-Technical Mitigation Recommended
 
 
 Manual check recommended
@@ -200,26 +200,26 @@ Differencing
 A risk that combining multiple outputs allows to deduce sensitive information about individuals by analyzing changes or differences between them.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-NoAutomatedDisclosureMethodAvailable
+No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-Non-TechnicalMitigationRecommended
+Non-Technical Mitigation Recommended
 
 
 Manual check recommended
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-LowCount
+Low Count
 
 
 The disclosure risk that arises when cells in a table have very few observations, making it easier to identify or infer information about the individuals contributing to those cells.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-AdditionalAutomatedMethodUsed(MultiplicativeNoise)
+Additional Automated Method Used (Multiplicative Noise)
 
 
 Values multipled by small random seed.

@@ -32,32 +32,32 @@ Tim Cadman, Genomics Coordination Centre, UMCG, Netherlands
 	\itemize{
 \item \strong{Statbarn and Statistical Classifications }
 		\itemize{ \item \strong{Statbarn Class: }
-NotClassifiedYet
+Not Classified Yet
 
 
 Statistical term has not yet been classified into a Statbarn.
 }
 		\itemize{ \item \strong{Statistical Term: }
-AUCSpecificityCurves
+A U C Specificity Curves
 
 
 A graphical display that shows the discriminatory power of a predictive model
 }
 \item \strong{Associated Risks and Mitigation Measures }
 		\itemize{ \item \strong{Risk: }
-TBD
+T B D
 
 
 This statistical term has not yet been classified by Statbarn. Therefore its associated risks are not yet known.
 }
 		\itemize{ \item \strong{Platform Disclosure Control: }
-NoAutomatedDisclosureMethodAvailable
+No Automated Disclosure Method Available
 
 
 There are no automated disclosure settings for this risk in this function. Acceptable use policy (AUP), Captured in logging.
 }
 		\itemize{ \item \strong{Is Mitigated By Measure: }
-TBD
+T B D
 
 
 This statistical term has not yet been classified by Statbarn. Therefore it is currently not possible to map any mitigation methods until its associated risks are known.
