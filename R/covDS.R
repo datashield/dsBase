@@ -41,7 +41,7 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
   x.val <- .loadServersideObject(x)
   .checkClass(obj = x.val, obj_name = x, permitted_classes = c("numeric", "integer", "factor", "matrix", "data.frame"))
 
-  if (!is.null(y) && !any(class(x.val) %in% c("matrix", "data.frame"))){
+  if (!is.null(y) && !inherits(x.val, c("matrix", "data.frame"))){
     y.val <- .loadServersideObject(y)
     .checkClass(obj = y.val, obj_name = y, permitted_classes = c("numeric", "integer", "factor", "matrix", "data.frame"))
   }
@@ -49,7 +49,7 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
     y.val <- NULL
   }
 
-  if (is.null(y.val) && any(class(x.val) %in% c("numeric", "integer", "factor"))) {
+  if (is.null(y.val) && inherits(x.val, c("numeric", "integer", "factor"))) {
     stop("If x is a numeric vector, y must also be a numeric vector.", call. = FALSE)
   }
 
@@ -142,7 +142,7 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
   # if any of the vectors in X matrix is invalid then the function returns all the
   # outputs by replacing their values with NAs
 
-  if(is.element('1', Xpar.invalid)==TRUE & varcov.saturation.invalid==0){
+  if(is.element('1', Xpar.invalid) && varcov.saturation.invalid==0){
 
     sums.of.products <- matrix(NA, ncol=N.vars, nrow=N.vars)
     rownames(sums.of.products) <- cls
@@ -186,7 +186,7 @@ covDS <- function(x=NULL, y=NULL, use=NULL){
 
   # if all vectors in X matrix are valid then the output matrices are calculated
 
-  if(is.element('1', Xpar.invalid)==FALSE & varcov.saturation.invalid==0){
+  if(!is.element('1', Xpar.invalid) && varcov.saturation.invalid==0){
 
   if (use=='casewise.complete'){
 

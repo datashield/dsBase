@@ -475,7 +475,7 @@ else
 
 
 #CREATE newobj
-out.vect<-rep(x=x1.use,times=times.use,length.out=length.out.use,each=each.use)
+rep(x=x1.use,times=times.use,length.out=length.out.use,each=each.use)
 }
 
 #assign function

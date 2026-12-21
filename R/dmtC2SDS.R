@@ -107,7 +107,7 @@ dmtC2SDS <- function(dfdata.mat.transmit, inout.object.transmit, from, nrows.tra
 
     serverside.df<-data.frame(serverside.matrix)
 
-    serverside.tbl<-dplyr::tibble(serverside.matrix)
+    serverside.tbl<-tibble(serverside.matrix)
 
     for(m in 1:ncols)
     {

@@ -69,7 +69,7 @@ lexis2DS <- function(datatext=NULL, intervalWidth, maxmaxtime, idCol, entryCol, 
   #CREATE A NEW ORDERED SEQUENTIAL ID - INDEPENDENT FROM ORIGINAL idCol
   #THIS WILL ENABLE SORTING REGARDLESS OF THE NATURE OF THE ORIGINAL idCol 
   #USE exitCol FOR LENGTH BECAUSE idCol MAY POTENTIALLY BE NULL
-  idSeq <- 1:length(SURVTIME)
+  idSeq <- seq_along(SURVTIME)
   length.collapseDF <- length(idSeq)
   
   #IDENTIFY VARIABLES TO BE CARRIED WITH THE EXPANDED SURVIVAL DATA

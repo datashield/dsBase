@@ -120,7 +120,6 @@ mergeDS <- function(x.name, y.name, by.x.names.transmit, by.y.names.transmit, al
 
 	#convert colname format from transmittable to actionable form (a vector of character strings)
 	by.x.colnames <- unlist(strsplit(by.x.names.transmit, split=","))
-	by.y.colnames <- unlist(strsplit(by.y.names.transmit, split=","))
 
   # manage suffixes
 	# check text to be activated is not too long because of disclosure risk

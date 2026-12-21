@@ -17,61 +17,61 @@
 
 boxPlotGG_data_TreatmentDS <- function(table.name, variables, group = NULL, group2 = NULL){
 
-  table <- .loadServersideObject(table.name)
+  input.table <- .loadServersideObject(table.name)
 
   for(variable in variables){
-    .checkClass(obj = table[[variable]], obj_name = variable, permitted_classes = c("numeric", "integer"))
+    .checkClass(obj = input.table[[variable]], obj_name = variable, permitted_classes = c("numeric", "integer"))
   }
 
-  if(is.null(group) & !is.null(group2)){
+  if(is.null(group) && !is.null(group2)){
     group <- group2
     group2 <- NULL
   }
 
   if(is.null(group2)){
     if(is.null(group)){
-      data <- table[, c(variables)]
+      plot.data <- input.table[, c(variables)]
     }
     else{
-      .checkClass(obj = table[[group]], obj_name = group, permitted_classes = c("factor"))
-      data <- table[, c(variables, group)]
+      .checkClass(obj = input.table[[group]], obj_name = group, permitted_classes = c("factor"))
+      plot.data <- input.table[, c(variables, group)]
     }
 
   }
   else{
-    .checkClass(obj = table[[group]], obj_name = group, permitted_classes = c("factor"))
-    .checkClass(obj = table[[group2]], obj_name = group2, permitted_classes = c("factor"))
-    data <- table[, c(variables, group, group2)]
+    .checkClass(obj = input.table[[group]], obj_name = group, permitted_classes = c("factor"))
+    .checkClass(obj = input.table[[group2]], obj_name = group2, permitted_classes = c("factor"))
+    plot.data <- input.table[, c(variables, group, group2)]
     # Handle case group == group2 
     if(group == group2){
-      data$group2 <- data[, group]
+      plot.data$group2 <- plot.data[, group]
       group2 <- "group2"
     }
   }
 
-  data <- reshape2::melt(data, measure.vars = variables, rm.na = TRUE,
+  plot.data <- reshape2::melt(plot.data, measure.vars = variables, rm.na = TRUE,
                  variable.name="x")
 
   if(!is.null(group)){
-    names(data)[names(data) == group] <- 'group'
-    data[, "group"] <- as.factor(data[, "group"])
-    data <- data[stats::complete.cases(data), ]
+    names(plot.data)[names(plot.data) == group] <- 'group'
+    plot.data[, "group"] <- as.factor(plot.data[, "group"])
+    plot.data <- plot.data[stats::complete.cases(plot.data), ]
   }
   else{
     if(length(variables) == 1){
-      data <- data[stats::complete.cases(data), ]
-      names(data) <- variables
+      plot.data <- plot.data[stats::complete.cases(plot.data), ]
+      names(plot.data) <- variables
     }
     else{
-      data <- data[stats::complete.cases(data), ]
+      plot.data <- plot.data[stats::complete.cases(plot.data), ]
     }
   }
   if(!is.null(group2)){
-    names(data)[names(data) == group2] <- 'group2'
-    data[, "group2"] <- as.factor(data[, "group2"])
-    data <- data[stats::complete.cases(data), ]
+    names(plot.data)[names(plot.data) == group2] <- 'group2'
+    plot.data[, "group2"] <- as.factor(plot.data[, "group2"])
+    plot.data <- plot.data[stats::complete.cases(plot.data), ]
   }
 
-  return(data)
+  return(plot.data)
   
 }

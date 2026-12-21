@@ -164,7 +164,7 @@ if(!is.null(newdataname.transmit))
 
 #prevent non-list output if output is complex (ie more than a single fit of class numeric)
 
-if(output.type=="terms" && se.fit==FALSE)
+if(output.type=="terms" && !se.fit)
 {
   se.fit<-TRUE
 }

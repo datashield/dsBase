@@ -12,11 +12,11 @@
 
 boxPlotGG_data_Treatment_numericDS <- function(vector.name){
 
-  vector <- .loadServersideObject(vector.name)
-  .checkClass(obj = vector, obj_name = vector.name, permitted_classes = c("numeric", "integer"))
+  values <- .loadServersideObject(vector.name)
+  .checkClass(obj = values, obj_name = vector.name, permitted_classes = c("numeric", "integer"))
 
-  data <- data.frame(x = vector.name, value = vector)
+  plot.data <- data.frame(x = vector.name, value = values)
 
-  return(data)
+  return(plot.data)
 
 }

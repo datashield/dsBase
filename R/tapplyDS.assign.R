@@ -18,9 +18,6 @@
 tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
   
   # DataSHIELD MODULE: CAPTURE THE nfilter SETTINGS
-  thr <- dsBase::listDisclosureSettingsDS()
-  nfilter.tab <- as.numeric(thr$nfilter.tab)
-  nfilter.subset <- as.numeric(thr$nfilter.subset)
   
   if(is.character(X.name)){
     X <- .loadServersideObject(X.name)
@@ -58,16 +55,16 @@ tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
   }
   
   # select complete cases on X and all INDEX factors only
-  df <- as.data.frame(cbind(X, do.call(cbind, INDEX)))
-  colnames(df) <- c(X.name, INDEX.factors)
-  df.complete <- df[stats::complete.cases(df),]
+  df.combined <- as.data.frame(cbind(X, do.call(cbind, INDEX)))
+  colnames(df.combined) <- c(X.name, INDEX.factors)
+  df.complete <- df.combined[stats::complete.cases(df.combined),]
   
   X.complete <- df.complete[,X.name]
   INDEX.complete <- df.complete[,c(INDEX.factors)]
   
   INDEX.complete.list <- list()
   if(num.factors > 1){
-    for(i in 1:ncol(INDEX.complete)) {
+    for(i in seq_len(ncol(INDEX.complete))) {
       INDEX.complete.list[[i]] <- INDEX.complete[,i]
     }
     names(INDEX.complete.list) <- colnames(INDEX.complete) 
@@ -89,7 +86,7 @@ tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
     if(num.factors==1){
       factor1.levels <- levels(factor(INDEX[[1]]))
       factor1.level.names <- factor1.levels
-      for(u in 1:length(factor1.levels)){
+      for(u in seq_along(factor1.levels)){
         factor1.level.names[u] <- paste0(INDEX.factors[1], ".", factor1.levels[u])
       }
       dimnames(N.count)[[1]] <- factor1.level.names
@@ -100,10 +97,10 @@ tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
       factor1.level.names <- factor1.levels
       factor2.levels <- levels(factor(INDEX[[2]]))
       factor2.level.names <- factor2.levels
-      for(u in 1:length(factor1.levels)){
+      for(u in seq_along(factor1.levels)){
         factor1.level.names[u] <- paste0(INDEX.factors[1], ".", factor1.levels[u])
       }
-      for(v in 1:length(factor2.levels)){
+      for(v in seq_along(factor2.levels)){
         factor2.level.names[v] <- paste0(INDEX.factors[2], ".", factor2.levels[v])
       }
       dimnames(N.count)[[1]] <- factor1.level.names
@@ -124,7 +121,7 @@ tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
     if(num.factors==1){
       factor1.levels <- levels(factor(INDEX[[1]]))
       factor1.level.names <- factor1.levels
-      for(u in 1:length(factor1.levels)){
+      for(u in seq_along(factor1.levels)){
         factor1.level.names[u] <- paste0(INDEX.factors[1], ".", factor1.levels[u])
       }
       dimnames(Mean)[[1]] <- factor1.level.names
@@ -136,10 +133,10 @@ tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
       factor1.level.names <- factor1.levels
       factor2.levels <- levels(factor(INDEX[[2]]))
       factor2.level.names <- factor2.levels
-      for(u in 1:length(factor1.levels)){
+      for(u in seq_along(factor1.levels)){
         factor1.level.names[u] <- paste0(INDEX.factors[1], ".", factor1.levels[u])
       }
-      for(v in 1:length(factor2.levels)){
+      for(v in seq_along(factor2.levels)){
         factor2.level.names[v] <- paste0(INDEX.factors[2], ".", factor2.levels[v])
       }
       dimnames(Mean)[[1]] <- factor1.level.names
@@ -161,7 +158,7 @@ tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
     if(num.factors==1){
       factor1.levels <- levels(factor(INDEX[[1]]))
       factor1.level.names <- factor1.levels
-      for(u in 1:length(factor1.levels)){
+      for(u in seq_along(factor1.levels)){
         factor1.level.names[u] <- paste0(INDEX.factors[1], ".", factor1.levels[u])
       }
       dimnames(SD)[[1]] <- factor1.level.names
@@ -173,10 +170,10 @@ tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
       factor1.level.names <- factor1.levels
       factor2.levels <- levels(factor(INDEX[[2]]))
       factor2.level.names <- factor2.levels
-      for(u in 1:length(factor1.levels)){
+      for(u in seq_along(factor1.levels)){
         factor1.level.names[u] <- paste0(INDEX.factors[1], ".", factor1.levels[u])
       }
-      for(v in 1:length(factor2.levels)){
+      for(v in seq_along(factor2.levels)){
         factor2.level.names[v] <- paste0(INDEX.factors[2], ".", factor2.levels[v])
       }
       dimnames(SD)[[1]] <- factor1.level.names
@@ -198,7 +195,7 @@ tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
     if(num.factors==1){
       factor1.levels <- levels(factor(INDEX[[1]]))
       factor1.level.names <- factor1.levels
-      for(u in 1:length(factor1.levels)){
+      for(u in seq_along(factor1.levels)){
         factor1.level.names[u] <- paste0(INDEX.factors[1], ".", factor1.levels[u])
       }
       dimnames(Sum)[[1]] <- factor1.level.names
@@ -210,10 +207,10 @@ tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
       factor1.level.names <- factor1.levels
       factor2.levels <- levels(factor(INDEX[[2]]))
       factor2.level.names <- factor2.levels
-      for(u in 1:length(factor1.levels)){
+      for(u in seq_along(factor1.levels)){
         factor1.level.names[u] <- paste0(INDEX.factors[1], ".", factor1.levels[u])
       }
-      for(v in 1:length(factor2.levels)){
+      for(v in seq_along(factor2.levels)){
         factor2.level.names[v] <- paste0(INDEX.factors[2], ".", factor2.levels[v])
       }
       dimnames(Sum)[[1]] <- factor1.level.names
@@ -239,7 +236,7 @@ tapplyDS.assign <- function(X.name, INDEX.names.transmit, FUN.name){
     
     factor1.levels <- levels(factor(INDEX[[1]]))
     factor1.level.names <- factor1.levels
-    for(u in 1:length(factor1.levels)){
+    for(u in seq_along(factor1.levels)){
       factor1.level.names[u] <- paste0(INDEX.factors[1], ".", factor1.levels[u])
     }
     dimnames(Quantile)[[1]] <- factor1.level.names

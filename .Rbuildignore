@@ -15,3 +15,4 @@
 PULL_REQUEST_TEMPLATE.md
 .claude
 .idea
+^\.lintr$

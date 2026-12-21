@@ -45,10 +45,8 @@ if(family=="Gamma.link_log")
 {family<-"Gamma(link=log)"}
 #############
 
-final.family.object<-eval(parse(text=family))
 #########################################
 
-errorMessage2<-"No errors"
 # Get the value of the 'data' parameter provided as character on the client side
 # Same is done for offset and weights lower down function
 
@@ -61,7 +59,6 @@ errorMessage2<-"No errors"
 
  
 	#formula2use <- stats::as.formula(paste0(Reduce(paste, deparse(originalFormula))), env = parent.frame()) # here we need the formula as a 'call' object
-  formula2use <- formula
   
 	################################################################## 
 	#sort out offset and weights
@@ -238,7 +235,7 @@ if(disclosure.risk==0)
 	
 	outlist<-list(rank=mg$rank, aic=mg$aic, 
              iter=mg$iter, converged=mg$converged,
-			 boundary=mg$boundary, na.action=options("na.action"), call=summary(mg)$call, terms=summary(mg)$terms,
+			 boundary=mg$boundary, na.action=list(na.action=getOption("na.action")), call=summary(mg)$call, terms=summary(mg)$terms,
 			 contrasts=summary(mg)$contrasts, aliased=summary(mg)$aliased, dispersion=summary(mg)$dispersion,
 			 data=dataName, df=summary(mg)$df, Ntotal=Ntotal, Nvalid=Nvalid, Nmissing=Nmissing,
 			 cov.unscaled=summary(mg)$cov.unscaled, cov.scaled=summary(mg)$cov.scaled,

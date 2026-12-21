@@ -76,7 +76,7 @@ dataFrameDS <- function(vectors=NULL, r.names=NULL, ch.rows=FALSE, ch.names=TRUE
   detect.idx <- grep('[$]', colnames.act1)
   if(length(detect.idx) > 0){
     detach.names <- strsplit(colnames.act1[detect.idx], "\\$", perl=TRUE)
-    for(i in 1:length(detach.names)){
+    for(i in seq_along(detach.names)){
       detach.names[i] <- detach.names[[i]][2]
     }
     colnames.act1[detect.idx] <- detach.names
@@ -89,19 +89,19 @@ dataFrameDS <- function(vectors=NULL, r.names=NULL, ch.rows=FALSE, ch.names=TRUE
   
   # remove any rows with missing values if completeCases is TRUE
   if(completeCases){
-    dt <- dtemp[stats::complete.cases(dtemp),]
+    df.out <- dtemp[stats::complete.cases(dtemp),]
   }else{
-    dt <- dtemp
+    df.out <- dtemp
   }
 
   # check if the resulting dataframe is of valid length and output accordingly
-  if(dim(dt)[1] < nfilter.subset){
-    dt[] <- NA
+  if(dim(df.out)[1] < nfilter.subset){
+    df.out[] <- NA
     studysideMessage <- "nfilter.trap: dataframe has less than nfilter.subset rows"
     stop(studysideMessage, call. = FALSE)
   }
 
-  return(dt)
+  return(df.out)
 
 }
 # ASSIGN FUNCTION

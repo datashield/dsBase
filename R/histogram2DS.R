@@ -94,7 +94,7 @@ histogram2DS <- function (x, num.breaks, min, max, method.indicator, k, noise){
     
     # Check if k is integer and has a value greater than or equal to the pre-specified threshold 
     # and less than or equal to the length of rows of data.complete minus the pre-specified threshold
-    if(k < nfilter.kNN | k > (N.data - nfilter.kNN)){
+    if(k < nfilter.kNN || k > (N.data - nfilter.kNN)){
       stop(paste0("k must be greater than or equal to ", nfilter.kNN, " and less than or equal to ", (N.data-nfilter.kNN), "."), call.=FALSE)
     }else{
       neighbours = k

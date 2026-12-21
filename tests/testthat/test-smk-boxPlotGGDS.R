@@ -12,7 +12,7 @@ set.standard.disclosure.settings()
 
 # context("boxPlotGGDS::smk")
 test_that("boxPlotGGDS, no grouping", {
-    boxPlotRawData <- data.frame(x = rep("v1", 20), value = c(1:20))
+    boxPlotRawData <- data.frame(x = rep("v1", 20), value = c(1:20), stringsAsFactors = FALSE)
 
     res <- boxPlotGGDS("boxPlotRawData")
 
@@ -21,7 +21,7 @@ test_that("boxPlotGGDS, no grouping", {
 })
 
 test_that("boxPlotGGDS, single grouping", {
-    boxPlotRawData <- data.frame(x = rep("v1", 20), value = c(1:20), group = factor(rep(c("a", "b"), 10)))
+    boxPlotRawData <- data.frame(x = rep("v1", 20), value = c(1:20), group = factor(rep(c("a", "b"), 10)), stringsAsFactors = FALSE)
 
     res <- boxPlotGGDS("boxPlotRawData", group = "group")
 

@@ -41,7 +41,7 @@ bp_standardsDS <- function(sex=sex, age=age, height=height, bp=bp, systolic=syst
   males_idx <- which(sex==1)
   females_idx <- which(sex==2)
   mu <- rep(NA, times=length(sex))
-  if(systolic==TRUE){
+  if(systolic){
     mu[males_idx] <- 102.19768 + 1.82416 * (age[males_idx]-10) + 0.12776 * (age[males_idx]-10)^2 + 
       0.00249 * (age[males_idx]-10)^3 - 0.00135 * (age[males_idx]-10)^4 + 2.73157 * Zht[males_idx] - 
       0.19618 * Zht[males_idx]^2 - 0.04659 * Zht[males_idx]^3 + 0.00947 * Zht[males_idx]^4 
@@ -49,7 +49,7 @@ bp_standardsDS <- function(sex=sex, age=age, height=height, bp=bp, systolic=syst
       0.00789 * (age[females_idx]-10)^3 - 0.00059 * (age[females_idx]-10)^4 + 2.03526 * Zht[females_idx] + 
       0.02534 * Zht[females_idx]^2 - 0.01884 * Zht[females_idx]^3 + 0.00121 * Zht[females_idx]^4 
   }  
-  if(systolic==FALSE){
+  if(!systolic){
     mu[males_idx] <- 61.01217 + 0.68314 * (age[males_idx]-10) - 0.09835 * (age[males_idx]-10)^2 + 
       0.01711 * (age[males_idx]-10)^3 + 0.00045 * (age[males_idx]-10)^4 + 1.46993 * Zht[males_idx] - 
       0.07849 * Zht[males_idx]^2 - 0.03144 * Zht[males_idx]^3 + 0.00967 * Zht[males_idx]^4 
@@ -60,11 +60,11 @@ bp_standardsDS <- function(sex=sex, age=age, height=height, bp=bp, systolic=syst
 
   # convert the observed BP to a Z-score (Zbp) using sigmas given in table B-1
   Zbp <- rep(NA, times=length(mu))
-  if(systolic==TRUE){
+  if(systolic){
     Zbp[males_idx] <- (bp[males_idx]-mu[males_idx])/10.7128
     Zbp[females_idx] <- (bp[females_idx]-mu[females_idx])/10.4855
   } 
-  if(systolic==FALSE){
+  if(!systolic){
     Zbp[males_idx] <- (bp[males_idx]-mu[males_idx])/11.6032
     Zbp[females_idx] <- (bp[females_idx]-mu[females_idx])/10.9573
   } 

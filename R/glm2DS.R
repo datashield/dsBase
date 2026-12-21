@@ -69,11 +69,10 @@ glm2DS <- function (formula, family, beta.vect, offset, weights, dataName) {
   model.variables <- unlist(strsplit(formulatext, split="|", fixed=TRUE))
   
   varnames <- c()
-  for(i in 1:length(model.variables)){
+  for(i in seq_along(model.variables)){
     elt <- unlist(strsplit(model.variables[i], split="$", fixed=TRUE))
     if(length(elt) > 1){
       assign(elt[length(elt)], eval(parse(text=model.variables[i]), envir = parent.frame()), envir = parent.frame())
-      originalFormula.modified <- gsub(model.variables[i], elt[length(elt)], originalFormula, fixed=TRUE)
       varnames <- append(varnames, elt[length(elt)])
     }else{
       varnames <- append(varnames, elt)
@@ -84,7 +83,7 @@ glm2DS <- function (formula, family, beta.vect, offset, weights, dataName) {
   #varnames.with.df<-varnames
   
   if(!is.null(dataName)){
-    for(v in 1:length(varnames)){
+    for(v in seq_along(varnames)){
       varnames[v] <- paste0(dataName,"$",varnames[v])
       test.string.0 <- paste0(dataName,"$","0")
       test.string.1 <- paste0(dataName,"$","1")
@@ -378,7 +377,6 @@ glm2DS <- function (formula, family, beta.vect, offset, weights, dataName) {
   
   if(y.invalid>0||w.invalid>0||o.invalid>0||sum(Xpar.invalid)>0||glm.saturation.invalid>0){
     info.matrix <- NA
-    score.vector <- NA
     disclosure.risk <- 1
     errorMessage.combined <- c(errorMessage.combined,"MODEL FAILED: model or data invalid, info.matrix and score.vector destroyed")
   }else{

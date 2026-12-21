@@ -383,13 +383,13 @@ test_that("simple corDS, casewise, full", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums.of.products), 1)
-        expect_true("matrix" %in% class(res$sums.of.products))
+        expect_true(inherits(res$sums.of.products, "matrix"))
     }
     else
     {
         expect_length(class(res$sums.of.products), 2)
-        expect_true("matrix" %in% class(res$sums.of.products))
-        expect_true("array" %in% class(res$sums.of.products))
+        expect_true(inherits(res$sums.of.products, "matrix"))
+        expect_true(inherits(res$sums.of.products, "array"))
     }
     expect_length(res$sums.of.products, 4)
 
@@ -401,13 +401,13 @@ test_that("simple corDS, casewise, full", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums), 1)
-        expect_true("matrix" %in% class(res$sums))
+        expect_true(inherits(res$sums, "matrix"))
     }
     else
     {
         expect_length(class(res$sums), 2)
-        expect_true("matrix" %in% class(res$sums))
-        expect_true("array" %in% class(res$sums))
+        expect_true(inherits(res$sums, "matrix"))
+        expect_true(inherits(res$sums, "array"))
     }
     expect_length(res$sums, 4)
 
@@ -419,13 +419,13 @@ test_that("simple corDS, casewise, full", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$complete.counts), 1)
-        expect_true("matrix" %in% class(res$complete.counts))
+        expect_true(inherits(res$complete.counts, "matrix"))
     }
     else
     {
         expect_length(class(res$complete.counts), 2)
-        expect_true("matrix" %in% class(res$complete.counts))
-        expect_true("array" %in% class(res$complete.counts))
+        expect_true(inherits(res$complete.counts, "matrix"))
+        expect_true(inherits(res$complete.counts, "array"))
     }
     expect_length(res$complete.counts, 4)
 
@@ -440,13 +440,13 @@ test_that("simple corDS, casewise, full", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums.of.squares), 1)
-        expect_true("matrix" %in% class(res$sums.of.squares))
+        expect_true(inherits(res$sums.of.squares, "matrix"))
     }
     else
     {
         expect_length(class(res$sums.of.squares), 2)
-        expect_true("matrix" %in% class(res$sums.of.squares))
-        expect_true("array" %in% class(res$sums.of.squares))
+        expect_true(inherits(res$sums.of.squares, "matrix"))
+        expect_true(inherits(res$sums.of.squares, "array"))
     }
     expect_length(res$sums.of.squares, 4)
 
@@ -470,13 +470,13 @@ test_that("simple corDS, casewise, neg. full", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums.of.products), 1)
-        expect_true("matrix" %in% class(res$sums.of.products))
+        expect_true(inherits(res$sums.of.products, "matrix"))
     }
     else
     {
         expect_length(class(res$sums.of.products), 2)
-        expect_true("matrix" %in% class(res$sums.of.products))
-        expect_true("array" %in% class(res$sums.of.products))
+        expect_true(inherits(res$sums.of.products, "matrix"))
+        expect_true(inherits(res$sums.of.products, "array"))
     }
     expect_length(res$sums.of.products, 4)
 
@@ -488,13 +488,13 @@ test_that("simple corDS, casewise, neg. full", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums), 1)
-        expect_true("matrix" %in% class(res$sums))
+        expect_true(inherits(res$sums, "matrix"))
     }
     else
     {
         expect_length(class(res$sums), 2)
-        expect_true("matrix" %in% class(res$sums))
-        expect_true("array" %in% class(res$sums))
+        expect_true(inherits(res$sums, "matrix"))
+        expect_true(inherits(res$sums, "array"))
     }
     expect_length(res$sums, 4)
 
@@ -506,13 +506,13 @@ test_that("simple corDS, casewise, neg. full", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$complete.counts), 1)
-        expect_true("matrix" %in% class(res$complete.counts))
+        expect_true(inherits(res$complete.counts, "matrix"))
     }
     else
     {
         expect_length(class(res$complete.counts), 2)
-        expect_true("matrix" %in% class(res$complete.counts))
-        expect_true("array" %in% class(res$complete.counts))
+        expect_true(inherits(res$complete.counts, "matrix"))
+        expect_true(inherits(res$complete.counts, "array"))
     }
     expect_length(res$complete.counts, 4)
 
@@ -527,13 +527,13 @@ test_that("simple corDS, casewise, neg. full", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums.of.squares), 1)
-        expect_true("matrix" %in% class(res$sums.of.squares))
+        expect_true(inherits(res$sums.of.squares, "matrix"))
     }
     else
     {
         expect_length(class(res$sums.of.squares), 2)
-        expect_true("matrix" %in% class(res$sums.of.squares))
-        expect_true("array" %in% class(res$sums.of.squares))
+        expect_true(inherits(res$sums.of.squares, "matrix"))
+        expect_true(inherits(res$sums.of.squares, "array"))
     }
     expect_length(res$sums.of.squares, 4)
 
@@ -557,13 +557,13 @@ test_that("simple corDS, casewise, some", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums.of.products), 1)
-        expect_true("matrix" %in% class(res$sums.of.products))
+        expect_true(inherits(res$sums.of.products, "matrix"))
     }
     else
     {
         expect_length(class(res$sums.of.products), 2)
-        expect_true("matrix" %in% class(res$sums.of.products))
-        expect_true("array" %in% class(res$sums.of.products))
+        expect_true(inherits(res$sums.of.products, "matrix"))
+        expect_true(inherits(res$sums.of.products, "array"))
     }
     expect_length(res$sums.of.products, 4)
 
@@ -575,13 +575,13 @@ test_that("simple corDS, casewise, some", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums), 1)
-        expect_true("matrix" %in% class(res$sums))
+        expect_true(inherits(res$sums, "matrix"))
     }
     else
     {
         expect_length(class(res$sums), 2)
-        expect_true("matrix" %in% class(res$sums))
-        expect_true("array" %in% class(res$sums))
+        expect_true(inherits(res$sums, "matrix"))
+        expect_true(inherits(res$sums, "array"))
     }
     expect_length(res$sums, 4)
 
@@ -593,13 +593,13 @@ test_that("simple corDS, casewise, some", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$complete.counts), 1)
-        expect_true("matrix" %in% class(res$complete.counts))
+        expect_true(inherits(res$complete.counts, "matrix"))
     }
     else
     {
         expect_length(class(res$complete.counts), 2)
-        expect_true("matrix" %in% class(res$complete.counts))
-        expect_true("array" %in% class(res$complete.counts))
+        expect_true(inherits(res$complete.counts, "matrix"))
+        expect_true(inherits(res$complete.counts, "array"))
     }
     expect_length(res$complete.counts, 4)
 
@@ -614,13 +614,13 @@ test_that("simple corDS, casewise, some", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums.of.squares), 1)
-        expect_true("matrix" %in% class(res$sums.of.squares))
+        expect_true(inherits(res$sums.of.squares, "matrix"))
     }
     else
     {
         expect_length(class(res$sums.of.squares), 2)
-        expect_true("matrix" %in% class(res$sums.of.squares))
-        expect_true("array" %in% class(res$sums.of.squares))
+        expect_true(inherits(res$sums.of.squares, "matrix"))
+        expect_true(inherits(res$sums.of.squares, "array"))
     }
     expect_length(res$sums.of.squares, 4)
 
@@ -645,13 +645,13 @@ test_that("simple corDS, casewise, some", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums.of.products), 1)
-        expect_true("matrix" %in% class(res$sums.of.products))
+        expect_true(inherits(res$sums.of.products, "matrix"))
     }
     else
     {
         expect_length(class(res$sums.of.products), 2)
-        expect_true("matrix" %in% class(res$sums.of.products))
-        expect_true("array" %in% class(res$sums.of.products))
+        expect_true(inherits(res$sums.of.products, "matrix"))
+        expect_true(inherits(res$sums.of.products, "array"))
     }
     expect_length(res$sums.of.products, 4)
 
@@ -663,13 +663,13 @@ test_that("simple corDS, casewise, some", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums), 1)
-        expect_true("matrix" %in% class(res$sums))
+        expect_true(inherits(res$sums, "matrix"))
     }
     else
     {
         expect_length(class(res$sums), 2)
-        expect_true("matrix" %in% class(res$sums))
-        expect_true("array" %in% class(res$sums))
+        expect_true(inherits(res$sums, "matrix"))
+        expect_true(inherits(res$sums, "array"))
     }
     expect_length(res$sums, 4)
 
@@ -681,13 +681,13 @@ test_that("simple corDS, casewise, some", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$complete.counts), 1)
-        expect_true("matrix" %in% class(res$complete.counts))
+        expect_true(inherits(res$complete.counts, "matrix"))
     }
     else
     {
         expect_length(class(res$complete.counts), 2)
-        expect_true("matrix" %in% class(res$complete.counts))
-        expect_true("array" %in% class(res$complete.counts))
+        expect_true(inherits(res$complete.counts, "matrix"))
+        expect_true(inherits(res$complete.counts, "array"))
     }
     expect_length(res$complete.counts, 4)
 
@@ -702,13 +702,13 @@ test_that("simple corDS, casewise, some", {
     if (base::getRversion() < '4.0.0')
     {
         expect_length(class(res$sums.of.squares), 1)
-        expect_true("matrix" %in% class(res$sums.of.squares))
+        expect_true(inherits(res$sums.of.squares, "matrix"))
     }
     else
     {
         expect_length(class(res$sums.of.squares), 2)
-        expect_true("matrix" %in% class(res$sums.of.squares))
-        expect_true("array" %in% class(res$sums.of.squares))
+        expect_true(inherits(res$sums.of.squares, "matrix"))
+        expect_true(inherits(res$sums.of.squares, "array"))
     }
     expect_length(res$sums.of.squares, 4)
 

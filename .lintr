@@ -1,0 +1,16 @@
+exclusions: list(
+    "tests/testthat.R" = list(undesirable_function_linter = Inf, unused_import_linter = Inf),
+    "tests/testthat/setup.R" = list(undesirable_function_linter = Inf, unused_import_linter = Inf),
+    "tests/testthat/data_files" = list(undesirable_function_linter = Inf, unused_import_linter = Inf),
+    "tests/testthat/disclosure" = list(undesirable_function_linter = Inf),
+    "tests/testthat/random" = list(undesirable_function_linter = Inf),
+    "tests/testthat/perf_tests" = list(undesirable_operator_linter = Inf),
+    "tests/testthat/test-smk-levelsDS.R" = list(undesirable_function_linter = Inf),
+    "tests/testthat/test-smk-matrixDet1DS.R" = list(undesirable_function_linter = Inf),
+    "R/boxPlotGGDS.R" = list(nonportable_path_linter = Inf),
+    "R/dataFrameSubset1DS.R" = list(nonportable_path_linter = Inf),
+    "R/miceDS.R" = list(nonportable_path_linter = Inf),
+    "R/recodeValuesDS.R" = list(nonportable_path_linter = Inf),
+    "tests/testthat/test-smk-dataFrameSubset1DS.R" = list(nonportable_path_linter = Inf),
+    "tests/testthat/test-smk-meanSdGpDS.R" = list(nonportable_path_linter = Inf)
+  )

@@ -64,7 +64,7 @@ nfilter.glm <- as.numeric(thr$nfilter.glm)
   model.variables <- unlist(strsplit(formulatext, split="|", fixed=TRUE))
   
   varnames <- c()
-  for(i in 1:length(model.variables)){
+  for(i in seq_along(model.variables)){
     elt <- unlist(strsplit(model.variables[i], split="$", fixed=TRUE))
     if(length(elt) > 1){
       assign(elt[length(elt)], eval(parse(text=model.variables[i]), envir = parent.frame()), envir = parent.frame())

@@ -36,7 +36,6 @@ roundDS <- function(x, type, digits, add.column, newobj) {
   if(grepl("\\$", x)) {
     is_column <- TRUE
     dataframe_name <- strsplit(x, "\\$")[[1]][1]
-    column_name <- strsplit(x, "\\$")[[1]][2]
   } else {
     is_column <- FALSE
   }
@@ -44,7 +43,7 @@ roundDS <- function(x, type, digits, add.column, newobj) {
   
   object <- .loadServersideObject(x)
   if(is_column){
-    df <- .loadServersideObject(dataframe_name)
+    df.obj <- .loadServersideObject(dataframe_name)
   }
   
   result <- switch(type,
@@ -59,8 +58,8 @@ roundDS <- function(x, type, digits, add.column, newobj) {
   } else if((is_column)&&!add.column){  # if the object was a column and add.column is FALSE, save the result in a new object
     return(result)
   } else if((is_column)&&add.column){ # if the object was a column and add.column is TRUE, save the result as a column
-    df[[newobj]] <- result
-    return(df)
+    df.obj[[newobj]] <- result
+    return(df.obj)
   }
   
 }

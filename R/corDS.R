@@ -32,7 +32,7 @@ corDS <- function(x=NULL, y=NULL){
   x.val <- .loadServersideObject(x)
   .checkClass(obj = x.val, obj_name = x, permitted_classes = c("numeric", "integer", "factor", "matrix", "data.frame"))
 
-  if (!is.null(y) && !any(class(x.val) %in% c("matrix", "data.frame"))){
+  if (!is.null(y) && !inherits(x.val, c("matrix", "data.frame"))){
     y.val <- .loadServersideObject(y)
     .checkClass(obj = y.val, obj_name = y, permitted_classes = c("numeric", "integer", "factor", "matrix", "data.frame"))
   }
@@ -40,7 +40,7 @@ corDS <- function(x=NULL, y=NULL){
     y.val <- NULL
   }
 
-  if (is.null(y.val) && any(class(x.val) %in% c("numeric", "integer", "factor"))) {
+  if (is.null(y.val) && inherits(x.val, c("numeric", "integer", "factor"))) {
     stop("If x is a numeric vector, y must also be a numeric vector.", call. = FALSE)
   }
 
@@ -103,7 +103,7 @@ corDS <- function(x=NULL, y=NULL){
   
   # if any of the vectors in X matrix is invalid then the function returns an error
   
-  if(is.element('1', Xpar.invalid)==TRUE & varcov.saturation.invalid==0){
+  if(is.element('1', Xpar.invalid) && varcov.saturation.invalid==0){
     
     studysideMessage <- "ERROR: at least one variable is binary with one category less than the filter threshold for table cell size"
     stop(studysideMessage, call. = FALSE)
@@ -112,7 +112,7 @@ corDS <- function(x=NULL, y=NULL){
   
   # if all vectors in X matrix are valid then the output matrices are calculated
   
-  if(is.element('1', Xpar.invalid)==FALSE & varcov.saturation.invalid==0){
+  if(!is.element('1', Xpar.invalid) && varcov.saturation.invalid==0){
     
       # calculate the number of NAs in each variable separately
       column.NAs <- matrix(ncol=N.vars, nrow=1)

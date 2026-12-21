@@ -16,12 +16,12 @@ MolgenisArmadillo::armadillo.login_basic(armadillo = 'http://127.0.0.1:8080', us
 if (! 'datashield' %in% MolgenisArmadillo::armadillo.list_projects())
     MolgenisArmadillo::armadillo.create_project('datashield')
 
-upload_testing_dataset_table('datashield', 'cnsim', 'CNSIM1', 'CNSIM/CNSIM1.rda')
-upload_testing_dataset_table('datashield', 'cnsim', 'CNSIM2', 'CNSIM/CNSIM2.rda')
-upload_testing_dataset_table('datashield', 'cnsim', 'CNSIM3', 'CNSIM/CNSIM3.rda')
+upload_testing_dataset_table('datashield', 'cnsim', 'CNSIM1', file.path('CNSIM', 'CNSIM1.rda'))
+upload_testing_dataset_table('datashield', 'cnsim', 'CNSIM2', file.path('CNSIM', 'CNSIM2.rda'))
+upload_testing_dataset_table('datashield', 'cnsim', 'CNSIM3', file.path('CNSIM', 'CNSIM3.rda'))
 
-upload_testing_dataset_table('datashield', 'dasim', 'DASIM1', 'DASIM/DASIM1.rda')
-upload_testing_dataset_table('datashield', 'dasim', 'DASIM2', 'DASIM/DASIM2.rda')
-upload_testing_dataset_table('datashield', 'dasim', 'DASIM3', 'DASIM/DASIM3.rda')
+upload_testing_dataset_table('datashield', 'dasim', 'DASIM1', file.path('DASIM', 'DASIM1.rda'))
+upload_testing_dataset_table('datashield', 'dasim', 'DASIM2', file.path('DASIM', 'DASIM2.rda'))
+upload_testing_dataset_table('datashield', 'dasim', 'DASIM3', file.path('DASIM', 'DASIM3.rda'))
 
 print(MolgenisArmadillo::armadillo.list_tables('datashield'))

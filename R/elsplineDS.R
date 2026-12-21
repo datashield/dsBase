@@ -36,10 +36,9 @@ elsplineDS <- function(x = x, n = n, marginal = FALSE, names = NULL){
     }
     n <- length(x)
     nvars <- length(knots) + 1
-    namex <- deparse(substitute(x))
     knots <- sort(knots)
     if (marginal) {
-      rval <- cbind(x, sapply(knots, function(k) ifelse((x - k) > 0, x - k, 0)))
+      rval <- cbind(x, vapply(knots, function(k) ifelse((x - k) > 0, x - k, 0), numeric(n)))
     }
     else {
       rval <- matrix(0, nrow = n, ncol = nvars)
@@ -52,7 +51,10 @@ elsplineDS <- function(x = x, n = n, marginal = FALSE, names = NULL){
       }
     }
     colnames(rval) <- seq(1, ncol(rval))
-    structure(rval, knots = knots, marginal = marginal, class = c("lspline", "matrix"))
+    attr(rval, "knots") <- knots
+    attr(rval, "marginal") <- marginal
+    class(rval) <- c("lspline", "matrix")
+    rval
   }
   
   x <- .loadServersideObject(x)
@@ -62,7 +64,7 @@ elsplineDS <- function(x = x, n = n, marginal = FALSE, names = NULL){
 
   out <- lspline_copy(x = x, knots = k, marginal = marginal, names = names)
   
-  for(i in 1:ncol(out)){
+  for(i in seq_len(ncol(out))){
     if(length(unique(out[,i])) <= nfilter.tab){
       stop(paste0("One of the spline segments has less than ", nfilter.tab, 
                   " observations. Please redefine the value of n"), call.=FALSE)

@@ -18,10 +18,10 @@ library(RANN)
 library(stringr)
 library(lme4)
 
-source("disclosure/set_disclosure_settings.R")
-source("random/set_random_seed_settings.R")
+source(file.path("disclosure", "set_disclosure_settings.R"))
+source(file.path("random", "set_random_seed_settings.R"))
 
-options(perf.profile = "perf_files/performance_refactor_profile.csv")
-source("perf_tests/perf_rate.R")
+options(perf.profile = file.path("perf_files", "performance_refactor_profile.csv"))
+source(file.path("perf_tests", "perf_rate.R"))
 
 # context("setup - done")

@@ -66,21 +66,21 @@ heatmapPlotDS <- function(x.name, y.name, k, noise, method.indicator){
     y.standardised <- (y-mean(y))/stats::sd(y)
     
     # Create a data.frame for the variables
-    data <- data.frame(x.standardised, y.standardised)
+    plot.data <- data.frame(x.standardised, y.standardised)
     
     # Calculate the length of the data.frame after ommitting any rows with NAs 
-    N.data <- dim(data)[1]
+    N.data <- dim(plot.data)[1]
     
     # Check if k is integer and has a value greater than or equal to the pre-specified threshold 
     # and less than or equal to the length of rows of data.complete minus the pre-specified threshold
-    if(k < nfilter.kNN | k > (N.data - nfilter.kNN)){
+    if(k < nfilter.kNN || k > (N.data - nfilter.kNN)){
       stop(paste0("k must be greater than or equal to ", nfilter.kNN, "and less than or equal to ", (N.data-nfilter.kNN), "."), call.=FALSE)
     }else{
       neighbours = k
     }
     
     # Find the k-1 nearest neighbours of each data point 
-    nearest <- RANN::nn2(data, k = neighbours)
+    nearest <- RANN::nn2(plot.data, k = neighbours)
     
     # Calculate the centroid of each n nearest data points 
     x.centroid <- matrix()
@@ -107,10 +107,10 @@ heatmapPlotDS <- function(x.name, y.name, k, noise, method.indicator){
   if (method.indicator==2){
     
     # Create a data.frame for the variables
-    data <- data.frame(x, y)
+    plot.data <- data.frame(x, y)
     
     # Calculate the length of the data.frame after ommitting any rows with NAs 
-    N.data <- dim(data)[1]
+    N.data <- dim(plot.data)[1]
     
     # Check if the percentage of the variance that is specified in the argument 'noise'
     # and is used as the variance of the embedded noise is a greater

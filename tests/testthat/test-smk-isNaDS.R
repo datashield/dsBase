@@ -112,7 +112,7 @@ test_that("isNaDS accepts an integer vector", {
 })
 
 test_that("isNaDS accepts a data.frame", {
-    input <- data.frame(v1 = c(1, NA), v2 = c("x", "y"))
+    input <- data.frame(v1 = c(1, NA), v2 = c("x", "y"), stringsAsFactors = FALSE)
 
     res <- isNaDS("input")
 

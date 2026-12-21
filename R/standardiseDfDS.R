@@ -25,8 +25,8 @@ getClassAllColsDS <- function(df.name){
 fixClassDS <- function(df.name, target_vars, target_class) {
   dsBase::checkPermissivePrivacyControlLevel(c('permissive', 'banana', 'carrot'))
   
-  df <- eval(parse(text = df.name), envir = parent.frame())
-  df_transformed <- df %>%
+  df.obj <- eval(parse(text = df.name), envir = parent.frame())
+  df_transformed <- df.obj %>%
     mutate(
       across(all_of(target_vars),
              ~ .convertClass(.x, target_class[which(target_vars == cur_column())])))
@@ -61,9 +61,9 @@ fixColsDS <- function(.data, cols) {
   dsBase::checkPermissivePrivacyControlLevel(c('permissive', 'banana', 'carrot'))
   
   .data <- eval(parse(text = .data), envir = parent.frame())
-  missing <- setdiff(cols, colnames(.data))
+  missing.cols <- setdiff(cols, colnames(.data))
   out <- .data %>%
-    mutate(!!!set_names(rep(list(NA), length(missing)), missing)) %>%
+    mutate(!!!set_names(rep(list(NA), length(missing.cols)), missing.cols)) %>%
     select(sort(peek_vars()))
   return(out)
 }
@@ -78,12 +78,12 @@ fixColsDS <- function(.data, cols) {
 getAllLevelsDS <- function(df.name, factor_vars) {
   dsBase::checkPermissivePrivacyControlLevel(c('permissive', 'banana', 'carrot'))
   
-  df <- eval(parse(text = df.name), envir = parent.frame())
+  df.obj <- eval(parse(text = df.name), envir = parent.frame())
   factor_vars_split <- strsplit(factor_vars, ",\\s*")[[1]]
-  levels <- purrr::map(df[factor_vars_split], base::levels)
+  var.levels <- map(df.obj[factor_vars_split], base::levels)
   
-  disclosure_check <- imap(levels, function(lvls, var) {
-    .checkLevelsDisclosure(df = df, var = var, levels = lvls)
+  disclosure_check <- imap(var.levels, function(lvls, var) {
+    .checkLevelsDisclosure(df = df.obj, var = var, levels = lvls)
   })
   
   failed_vars <- names(disclosure_check)[unlist(disclosure_check)]
@@ -91,7 +91,7 @@ getAllLevelsDS <- function(df.name, factor_vars) {
   if(length(failed_vars) > 0) {
   stop("Based on the value of nfilter.levels.density, these factor variables", " {", failed_vars, "} ", "have too many levels compared to the length of the variable. Please reduce the numnber of levels or change the variable type and try again")
   } else {
-    return(levels)  
+    return(var.levels)  
   }
 }
 
@@ -128,6 +128,6 @@ fixLevelsDS <- function(df.name, vars, levels) {
   dsBase::checkPermissivePrivacyControlLevel(c('permissive', 'banana', 'carrot'))
   
   df.name <- eval(parse(text = df.name), envir = parent.frame())
-  out <- df.name %>%
-    mutate(across(all_of(vars), ~factor(., levels = levels[[dplyr::cur_column()]])))
+  df.name %>%
+    mutate(across(all_of(vars), ~factor(., levels = levels[[cur_column()]])))
 }

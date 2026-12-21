@@ -74,7 +74,6 @@ lmerSLMA2DS <- function(formula, offset, weights, dataName, REML = TRUE,
   formulatext <- Reduce(paste, deparse(stats::as.formula(formula)))
 
   # First save original model formala
-  originalFormula <- formulatext
 
   # Convert formula string into separate variable names split by |
   formulatext <- gsub(" ", "", formulatext, fixed=TRUE)
@@ -94,11 +93,10 @@ lmerSLMA2DS <- function(formula, offset, weights, dataName, REML = TRUE,
   model.variables <- unlist(strsplit(formulatext, split="|", fixed=TRUE))
 
   varnames <- c()
-  for(i in 1:length(model.variables)){
+  for(i in seq_along(model.variables)){
     elt <- unlist(strsplit(model.variables[i], split="$", fixed=TRUE))
     if(length(elt) > 1){
       assign(elt[length(elt)], eval(parse(text=model.variables[i]), envir = parent.frame()), envir = parent.frame())
-      originalFormula.modified <- gsub(model.variables[i], elt[length(elt)], originalFormula, fixed=TRUE)
       varnames <- append(varnames, elt[length(elt)])
     }else{
       varnames <- append(varnames, elt)
@@ -107,7 +105,7 @@ lmerSLMA2DS <- function(formula, offset, weights, dataName, REML = TRUE,
   varnames <- unique(varnames)
 
   if(!is.null(dataName)){
-    for(v in 1:length(varnames)){
+    for(v in seq_along(varnames)){
       varnames[v]<-paste0(dataName,"$",varnames[v])
       test.string.0 <- paste0(dataName,"$","0")
       test.string.1 <- paste0(dataName,"$","1")
@@ -140,11 +138,8 @@ lmerSLMA2DS <- function(formula, offset, weights, dataName, REML = TRUE,
    # so they are assigned in both.
    if(is.null(offset))
    {
-     varname.offset<-NULL
      offset.to.use <- NULL
      assign("offset.to.use", NULL, envir = parent.frame())
-   }else{
-     varname.offset <- paste0(offset)
    }
    
    if(!(is.null(offset)))
@@ -156,11 +151,8 @@ lmerSLMA2DS <- function(formula, offset, weights, dataName, REML = TRUE,
    
    if(is.null(weights))
    {
-     varname.weights<-NULL
      weights.to.use <- NULL
      assign("weights.to.use", NULL, envir = parent.frame())
-   }else{
-     varname.weights <- paste0(weights)
    }
    
    

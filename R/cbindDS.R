@@ -45,7 +45,7 @@ cbindDS <- function(x.names.transmit=NULL, colnames.transmit=NULL){
   detect.idx <- grep('[$]', colnames.act1)
   if(length(detect.idx) > 0){
     detach.names <- strsplit(colnames.act1[detect.idx], "\\$", perl=TRUE)
-    for(i in 1:length(detach.names)){
+    for(i in seq_along(detach.names)){
       detach.names[i] <- detach.names[[i]][2]
     }
     colnames.act1[detect.idx] <- detach.names

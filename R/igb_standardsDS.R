@@ -55,7 +55,7 @@ igb_standardsDS <- function(gagebrth=gagebrth, z=z, p=p, val=val, var=var, sex=s
           idx <- match(x, coefs$ga)
           na_idx <- is.na(idx)
           res <- rep(NA, length(idx))
-          res[!na_idx] <- gamlss.dist::qST3(y[!na_idx] / 100,
+          res[!na_idx] <- qST3(y[!na_idx] / 100,
                                             coefs$mu[idx][!na_idx],
                                             coefs$sigma[idx][!na_idx],
                                             coefs$nu[idx][!na_idx],
@@ -97,16 +97,16 @@ igb_standardsDS <- function(gagebrth=gagebrth, z=z, p=p, val=val, var=var, sex=s
       }
       
       dat <- data.frame(dat %>%
-                          dplyr::group_by(var, sex) %>%
-                          dplyr::mutate(res = ig_centile2value_single_pars(x, p, var[1], sex[1])))
+                          group_by(var, sex) %>%
+                          mutate(res = ig_centile2value_single_pars(x, p, var[1], sex[1])))
       
       # if born earlier than 33 weeks, use early preterm standard
       idx <- which(dat$x < 33 * 7 & dat$x >= 24 * 7)
       if (length(idx) > 0) {
         edat <- dat[idx, ]
         edat <- edat %>%
-          dplyr::group_by(var, sex) %>%
-          dplyr::mutate(res = ig_centile2value_single_pars_e(x, p, var[1], sex[1]))
+          group_by(var, sex) %>%
+          mutate(res = ig_centile2value_single_pars_e(x, p, var[1], sex[1]))
         
         dat$res[idx] <- edat$res
       }
@@ -158,7 +158,7 @@ igb_standardsDS <- function(gagebrth=gagebrth, z=z, p=p, val=val, var=var, sex=s
         idx <- match(x, coefs$ga)
         na_idx <- is.na(idx)
         res <- rep(NA, length(idx))
-        res[!na_idx] <- gamlss.dist::pST3(y[!na_idx],
+        res[!na_idx] <- pST3(y[!na_idx],
                                           coefs$mu[idx][!na_idx],
                                           coefs$sigma[idx][!na_idx],
                                           coefs$nu[idx][!na_idx],
@@ -202,16 +202,16 @@ igb_standardsDS <- function(gagebrth=gagebrth, z=z, p=p, val=val, var=var, sex=s
     }
     
     dat <- dat %>%
-      dplyr::group_by(var, sex) %>%
-      dplyr::mutate(res = ig_value2centile_single_pars(x, y, var[1], sex[1]))
+      group_by(var, sex) %>%
+      mutate(res = ig_value2centile_single_pars(x, y, var[1], sex[1]))
     
     # if born earlier than 33 weeks, use early preterm standard
     idx <- which(dat$x < 33 * 7 & dat$x >= 24 * 7)
     if (length(idx) > 0) {
       edat <- dat[idx, ]
       edat <- edat %>%
-        dplyr::group_by(var, sex) %>%
-        dplyr::mutate(res = ig_value2centile_single_pars_e(x, y, var[1], sex[1]))
+        group_by(var, sex) %>%
+        mutate(res = ig_value2centile_single_pars_e(x, y, var[1], sex[1]))
       
       dat$res[idx] <- edat$res
     }

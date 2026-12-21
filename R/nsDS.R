@@ -42,7 +42,7 @@ nsDS <- function(x, df, knots, intercept, Boundary.knots){
   
   out <- splines::ns(x = x, df = df, knots = knots, intercept = intercept, Boundary.knots = Boundary.knots)
   
-  for(i in 1:ncol(out)){
+  for(i in seq_len(ncol(out))){
     if(length(unique(out[,i])) <= nfilter.tab){
       stop(paste0("One of the spline segments has less than ", nfilter.tab, 
                   " observations. Please redefine the knot positions"), call.=FALSE)
