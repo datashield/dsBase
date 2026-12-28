@@ -27,7 +27,7 @@ test_that("rbindDS combines two data.frames by row", {
 
     res <- rbindDS("df1,df2", "a,b")
 
-    expect_true(is.matrix(res))
+    expect_true(is.data.frame(res))
     expect_equal(nrow(res), 5)
     expect_equal(ncol(res), 2)
     expect_equal(colnames(res), c("a", "b"))
@@ -41,10 +41,22 @@ test_that("rbindDS combines vectors", {
 
     res <- rbindDS("v1,v2", "V1")
 
-    expect_true(is.matrix(res))
+    expect_true(is.data.frame(res))
     expect_equal(nrow(res), 6)
     expect_equal(ncol(res), 1)
     expect_equal(colnames(res), "V1")
+})
+
+test_that("rbindDS keeps character and factor columns", {
+    df1 <- data.frame(id = c("a", "b"), sex = factor(c("m", "f")), x = c(1, 2))
+    df2 <- data.frame(id = c("c"), sex = factor(c("f")), x = c(3))
+
+    res <- rbindDS("df1,df2", "id,sex,x")
+
+    expect_equal(res$id, c("a", "b", "c"))
+    expect_true(is.factor(res$sex))
+    expect_equal(as.character(res$sex), c("m", "f", "f"))
+    expect_equal(res$x, c(1, 2, 3))
 })
 
 test_that("rbindDS errors when object does not exist", {

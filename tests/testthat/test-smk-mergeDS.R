@@ -33,6 +33,16 @@ test_that("mergeDS happy path, simple merge", {
     expect_equal(nrow(res), 3)
 })
 
+test_that("mergeDS merges on by.y when the key columns have different names", {
+    x.df <- data.frame(id = c(1, 2, 3), val_x = c("a", "b", "c"))
+    y.df <- data.frame(pid = c(3, 2, 1), id = c(9, 9, 9), val_y = c("f", "e", "d"))
+
+    res <- mergeDS("x.df", "y.df", "id", "pid", FALSE, FALSE, TRUE, ".x,.y", TRUE, NULL)
+
+    expect_equal(nrow(res), 3)
+    expect_equal(res$val_x, c("a", "b", "c"))
+    expect_equal(res$val_y, c("d", "e", "f"))
+})
 test_that("mergeDS errors when x.name object does not exist", {
     y.df <- data.frame(id = c(1, 2, 3), val_y = c("d", "e", "f"))
 

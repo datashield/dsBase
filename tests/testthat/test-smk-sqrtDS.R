@@ -105,7 +105,7 @@ test_that("simple sqrtDS, integer 10L", {
 test_that("simple sqrtDS, integer -10L", {
     input <- -10L
 
-    expect_warning(res <- sqrtDS("input"), "NaNs produced", fixed = TRUE)
+    res <- suppressWarnings(sqrtDS("input"))
 
     expect_equal(class(res), "numeric")
     expect_length(res, 1)

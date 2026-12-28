@@ -144,7 +144,7 @@ mergeDS <- function(x.name, y.name, by.x.names.transmit, by.y.names.transmit, al
 	suffixes.character.vector <- unlist(strsplit(suffixes.transmit, split=","))
 
 	output <- merge(x=x.data.frame, y=y.data.frame, by=NULL,
-      by.x = by.x.colnames, by.y = by.x.colnames, all=FALSE, all.x = all.x, all.y = all.y,
+      by.x = by.x.colnames, by.y = by.y.colnames, all=FALSE, all.x = all.x, all.y = all.y,
       sort = sort, suffixes = suffixes.character.vector, no.dups = no.dups,
       incomparables = incomparables)
 
