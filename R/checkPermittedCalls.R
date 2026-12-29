@@ -1,0 +1,62 @@
+#' Check the R code in a text sent by the client
+#'
+#' Some server-side functions receive R code as text from the client and have to
+#' evaluate it, e.g. a model formula with smoothing terms. This function reads
+#' that text before it is evaluated. It parses the text, without evaluating it,
+#' and stops unless the text is a single expression that only calls functions
+#' named in `permitted.functions` and, when `permitted.symbols` is given, only
+#' refers to objects named in `permitted.symbols`.
+#'
+#' The check is on the names written in the text.
+#'
+#' @param text A character string with the text of the R expression.
+#' @param permitted.functions A character vector with the names of the functions
+#' and operators that the expression may call.
+#' @param permitted.symbols A character vector with the names of the objects that
+#' the expression may refer to. Default NULL, which permits any name.
+#' @param arg.name A character string with the name of the argument that `text`
+#' comes from (used in error messages).
+#' @return No return value, called for side effects.
+#' @noRd
+.checkPermittedCalls <- function(text, permitted.functions, permitted.symbols = NULL, arg.name) {
+  if (!is.character(text) || length(text) != 1) {
+    stop("The '", arg.name, "' argument must be a single character string", call. = FALSE)
+  }
+
+  expr <- tryCatch(parse(text = text, keep.source = FALSE), error = function(e) NULL)
+  if (length(expr) != 1) {
+    stop("The '", arg.name, "' argument must be a single valid R expression", call. = FALSE)
+  }
+
+  check <- function(x) {
+    if (is.call(x)) {
+      fun <- x[[1]]
+      if (!is.symbol(fun) || !(as.character(fun) %in% permitted.functions)) {
+        stop("The '", arg.name, "' argument calls a function that is not permitted: ",
+             deparse(fun, nlines = 1), call. = FALSE)
+      }
+      # in "x" <- 1 the string is the name of an object
+      if (as.character(fun) %in% c("<-", "<<-", "=") && is.character(x[[2]])) {
+        x[[2]] <- as.name(x[[2]])
+      }
+      # in x$name only x is an object, name is the name of one of its components
+      for (k in if (as.character(fun) == "$") 2 else seq_along(x)[-1]) {
+        # an empty argument, such as the first one in x[, 1], has nothing to check
+        if (!identical(x[[k]], quote(expr = ))) {
+          check(x[[k]])
+        }
+      }
+    } else if (is.symbol(x)) {
+      if (!is.null(permitted.symbols) && !(as.character(x) %in% permitted.symbols)) {
+        stop("The '", arg.name, "' argument refers to an object that is not permitted: ",
+             as.character(x), call. = FALSE)
+      }
+    } else if (!is.atomic(x) && !is.null(x)) {
+      # only constants (numbers, strings, TRUE, NULL) are left
+      stop("The '", arg.name, "' argument is not permitted", call. = FALSE)
+    }
+  }
+  check(expr[[1]])
+
+  invisible()
+}
