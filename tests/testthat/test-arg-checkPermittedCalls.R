@@ -69,7 +69,9 @@ test_that("checkPermittedCalls not a formula", {
 
 # context("checkPermittedCalls::arg::computing functions")
 test_that("checkPermittedCalls computing functions", {
-    expect_true(all(vapply(.computingFunctions, exists, logical(1), mode = "function")))
+    # bs and ns are in the splines package, which is not attached here
+    expect_true(all(vapply(setdiff(.computingFunctions, c("bs", "ns")), exists, logical(1), mode = "function")))
+    expect_true(all(c("bs", "ns") %in% getNamespaceExports("splines")))
     expect_silent(.checkPermittedCalls("ifelse(x > 1 & !is.na(x), round(log10(x), 2), mean(x))",
                                        .computingFunctions, arg.name = "post"))
 })

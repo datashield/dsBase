@@ -80,5 +80,8 @@
   "pnorm", "qnorm", "plogis", "qlogis",
   "min", "max", "range", "sum", "prod", "mean", "median", "sd", "var", "any", "all",
   "pmin", "pmax", "ifelse", "is.na", "c",
-  "as.numeric", "as.integer", "as.logical", "as.factor", "factor", "cut", "scale"
+  "as.numeric", "as.integer", "as.logical", "as.factor", "factor", "cut", "scale",
+  # the regression splines of the splines package: they can only be called on a server where
+  # that package is attached, because dsBase does not import them
+  "bs", "ns"
 )
