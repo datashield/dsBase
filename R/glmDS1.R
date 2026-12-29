@@ -10,6 +10,7 @@
 #' variables U on x,y and Z
 #' @param family a glm() family consistent with R syntax eg "gaussian", "poisson",
 #' "binomial"
+#' It must be "gaussian", "binomial" or "poisson".
 #' @param weights an optional variable providing regression weights
 #' @param offset the offset
 #' @param data an
@@ -22,6 +23,10 @@
 #' @export
 #'
 glmDS1 <- function(formula, family, weights, offset, data){
+  if(!is.character(family) || length(family) != 1 || !(family %in% c("gaussian", "binomial", "poisson"))){
+    stop("The 'family' argument must be 'gaussian', 'binomial' or 'poisson'", call. = FALSE)
+  }
+
   
   
 #############################################################

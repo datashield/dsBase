@@ -36,7 +36,11 @@ Columns that need not be imputed have the empty method "".}
 \item{post}{A vector of strings with length ncol(data) specifying expressions as strings. 
 Each string is parsed and executed within the sampler() function to post-process imputed 
 values during the iterations. The default is a vector of empty strings, indicating no 
-post-processing. Multivariate (block) imputation methods ignore the post parameter.}
+post-processing. Multivariate (block) imputation methods ignore the post parameter.
+An expression can only use the objects that mice gives to it (imp, i, j, data, r, where),
+assignment, indexing, squeeze and the usual functions that compute a value: arithmetic,
+comparisons, mathematical functions, summaries such as mean, min and max, ifelse and is.na,
+e.g. imp[[j]][,i] <- squeeze(imp[[j]][,i], c(0,10)). Any other expression is rejected.}
 
 \item{seed}{either NA (default) or "fixed". If seed is set to "fixed" then a fixed
 seed random number generator which is study-specific is used.}

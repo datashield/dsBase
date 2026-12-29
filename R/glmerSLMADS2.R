@@ -14,11 +14,12 @@
 #' as the user is concerned is just a standard R environment, the user can choose to use
 #' any approach to meta-analysis they choose. Additional information about fitting 
 #' glmes using the glmer engine can be obtained using R help for glmer and the lme4 package
-#' @param formula see help for ds.glmerSLMA
+#' @param formula see help for ds.glmerSLMA. The formula can use the formula operators, I and
+#' the usual functions that compute a value, such as log, exp, sqrt, round and factor.
 #' @param offset see help for ds.glmerSLMA
 #' @param weights see help for ds.glmerSLMA
 #' @param dataName see help for ds.glmerSLMA
-#' @param family see help for ds.glmerSLMA
+#' @param family see help for ds.glmerSLMA. It must be "binomial" or "poisson".
 #' @param control_type see help for ds.glmerSLMA
 #' @param control_value.transmit see help for argument <control_value> for
 #' function ds.glmerSLMA 
@@ -39,6 +40,10 @@
 #' @export
 glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
                 control_type=NULL, control_value.transmit=NULL, nAGQ=1L, verbose = 0, theta = NULL, fixef = NULL){
+  if(!is.character(family) || length(family) != 1 || !(family %in% c("binomial", "poisson"))){
+    stop("The 'family' argument must be 'binomial' or 'poisson'", call. = FALSE)
+  }
+
  
   errorMessage <- "No errors"
 
@@ -66,6 +71,9 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
    formula <- gsub("zzz", ")", formula, fixed = TRUE)
    formula <- gsub("ppp", "/", formula, fixed = TRUE)
    formula <- gsub("qqq", ":", formula, fixed = TRUE)
+   # the formula can only use the formula operators and functions that compute a value
+   .checkPermittedCalls(formula, c(.computingFunctions, "~", ":", "$", "I"),
+                        arg.name = "formula", must.be.formula = TRUE)
    formula <- stats::as.formula(formula)
   
    

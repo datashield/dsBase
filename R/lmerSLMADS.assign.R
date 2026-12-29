@@ -5,7 +5,8 @@
 #' The analytic work engine is the lmer function in R which sits in the lme4 package.
 #' lmerSLMADS.assign fits a linear mixed effects model (lme) including both fixed and random
 #' effects - on data from each single data source and saves the regression outcomes on the serverside.
-#' @param formula see help for ds.lmerSLMA
+#' @param formula see help for ds.lmerSLMA. The formula can use the formula operators, I and
+#' the usual functions that compute a value, such as log, exp, sqrt, round and factor.
 #' @param offset see help for ds.lmerSLMA
 #' @param weights see help for ds.lmerSLMA
 #' @param dataName see help for ds.lmerSLMA
@@ -50,6 +51,9 @@ lmerSLMADS.assign <- function(formula, offset, weights, dataName, REML = TRUE,
    formula <- gsub("zzz", ")", formula, fixed = TRUE)
    formula <- gsub("ppp", "/", formula, fixed = TRUE)
    formula <- gsub("qqq", ":", formula, fixed = TRUE)
+   # the formula can only use the formula operators and functions that compute a value
+   .checkPermittedCalls(formula, c(.computingFunctions, "~", ":", "$", "I"),
+                        arg.name = "formula", must.be.formula = TRUE)
 
    formula2use <- stats::as.formula(formula, env = parent.frame())
    
@@ -357,7 +361,7 @@ if(!is.null(optimizer)&&optimizer!="nloptwrap")
 	}
 
 
-    mg <- lme4::lmer(formula2use, offset=offset, weights=weights, data=dataDF, REML = REML, verbose = verbose, control = control.obj)
+    mg <- lme4::lmer(formula2use, offset=offset.to.use, weights=weights.to.use, data=dataDF, REML = REML, verbose = verbose, control = control.obj)
     #iterations <- utils::capture.output(try(mg <- lme4::lmer(formula2use, offset=offset.to.use, weights=weights.to.use, data=dataDF, REML = REML, verbose = verbose, control = control.obj)))
 
     outlist <- mg

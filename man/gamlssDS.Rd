@@ -27,8 +27,14 @@ gamlssDS(
 \item{formula}{a formula object, with the response on the left of an ~ operator, 
 and the terms, separated by + operators, on the right. Nonparametric smoothing
 terms are indicated by pb() for penalised beta splines, cs for smoothing splines, 
-lo for loess smooth terms and random or ra for random terms, 
-e.g. y~cs(x,df=5)+x1+x2*x3.}
+lo for loess smooth terms and random or re for random terms, 
+e.g. y~cs(x,df=5)+x1+x2*x3. 
+This and the other three formulas can use the formula operators, these smoothing terms
+and their control functions (pb, pbo, pbp, pbc, cy, pbm, pbz, pvc, cs, scs, ps, ri, pcat,
+random, re, lo, fp, bfp, pp), I, offset, poly, cbind, and the usual functions that compute
+a value: arithmetic, comparisons, mathematical functions such as log, exp, sqrt and round,
+summaries such as mean, min and max, ifelse, and conversions such as as.numeric and factor.
+Any other function is rejected.}
 
 \item{sigma.formula}{a formula object for fitting a model to the sigma parameter,
 as in the formula above, e.g. sigma.formula=~cs(x,df=5).}
@@ -43,7 +49,10 @@ e.g. tau.formula=~cs(x,df=2)}
 and the link functions of the various parameters. The distribution families 
 supported by gamlss() can be found in gamlss.family. Functions such as BI() 
 (binomial) produce a family object. Also can be given without the parentheses
-i.e. BI. Family functions can take arguments, as in BI(mu.link=probit).}
+i.e. BI. Family functions can take arguments, as in BI(mu.link=probit).
+The family must be one of the families of the gamlss.dist package. Its only
+arguments can be the link functions, given by name (mu.link, sigma.link, nu.link,
+tau.link).}
 
 \item{data}{a data frame containing the variables occurring in the formula. 
 If this is missing, the variables should be on the parent environment.}

@@ -11,7 +11,8 @@ glmDS2(formula, family, beta.vect, offset, weights, dataName)
 variables U on x, y and Z}
 
 \item{family}{a glm() family consistent with R syntax eg "gaussian", "poisson",
-"binomial"}
+"binomial"
+It must be "gaussian", "binomial" or "poisson".}
 
 \item{beta.vect}{a numeric vector created by the clientside function specifying the
 vector of regression coefficients at the current iteration}

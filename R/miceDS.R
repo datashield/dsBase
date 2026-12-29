@@ -24,6 +24,10 @@
 #' Each string is parsed and executed within the sampler() function to post-process imputed 
 #' values during the iterations. The default is a vector of empty strings, indicating no 
 #' post-processing. Multivariate (block) imputation methods ignore the post parameter.
+#' An expression can only use the objects that mice gives to it (imp, i, j, data, r, where),
+#' assignment, indexing, squeeze and the usual functions that compute a value: arithmetic,
+#' comparisons, mathematical functions, summaries such as mean, min and max, ifelse and is.na,
+#' e.g. imp[[j]][,i] <- squeeze(imp[[j]][,i], c(0,10)). Any other expression is rejected.
 #' @param seed either NA (default) or "fixed". If seed is set to "fixed" then a fixed
 #' seed random number generator which is study-specific is used. 
 #' @param predictorMatrix A numeric matrix of ncol(data) rows and ncol(data) columns, 
@@ -72,6 +76,15 @@ miceDS <- function(data=data, m=m, maxit=maxit, method=method, post=post, seed=s
     post <- gsub("equal_symbol", "=", post, fixed = TRUE)
     post <- gsub("comma_symbol", ",", post, fixed = TRUE)
     post <- unlist(stringr::str_split(post, pattern="separ_comma"))
+    # mice evaluates each post rule as R code, so a rule can only use these functions
+    # and these objects of the mice sampler
+    for(rule in post[post != ""]){
+      .checkPermittedCalls(rule,
+                           permitted.functions = c(.computingFunctions, "<-", "=", "[", "[[", "$",
+                                                   "squeeze"),
+                           permitted.symbols = c("imp", "i", "j", "data", "r", "where"),
+                           arg.name = "post")
+    }
   }
 
   if(!is.null(ncol.pred.mat)){

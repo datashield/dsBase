@@ -9,7 +9,9 @@ glmSLMADS2(formula, family, offset, weights, newobj, dataName)
 \arguments{
 \item{formula}{a glm formula, specified in call to ds.glmSLMA}
 
-\item{family}{a glm family, specified in call to ds.glmSLMA}
+\item{family}{a glm family, specified in call to ds.glmSLMA
+It must be "gaussian", "binomial", "poisson", "Gamma", "inverse.gaussian", "quasi",
+"quasibinomial", "quasipoisson", "quasigamma.link_log" or "Gamma.link_log".}
 
 \item{offset}{a character string specifying a variable to be used as an offset.
 Specified in call to ds.glmSLMA.}

@@ -12,8 +12,14 @@
 #' @param formula a formula object, with the response on the left of an ~ operator, 
 #' and the terms, separated by + operators, on the right. Nonparametric smoothing
 #' terms are indicated by pb() for penalised beta splines, cs for smoothing splines, 
-#' lo for loess smooth terms and random or ra for random terms, 
+#' lo for loess smooth terms and random or re for random terms, 
 #' e.g. y~cs(x,df=5)+x1+x2*x3. 
+#' This and the other three formulas can use the formula operators, these smoothing terms
+#' and their control functions (pb, pbo, pbp, pbc, cy, pbm, pbz, pvc, cs, scs, ps, ri, pcat,
+#' random, re, lo, fp, bfp, pp), I, offset, poly, cbind, and the usual functions that compute
+#' a value: arithmetic, comparisons, mathematical functions such as log, exp, sqrt and round,
+#' summaries such as mean, min and max, ifelse, and conversions such as as.numeric and factor.
+#' Any other function is rejected.
 #' @param sigma.formula a formula object for fitting a model to the sigma parameter,
 #' as in the formula above, e.g. sigma.formula=~cs(x,df=5).
 #' @param nu.formula a formula object for fitting a model to the nu parameter, 
@@ -25,6 +31,9 @@
 #' supported by gamlss() can be found in gamlss.family. Functions such as BI() 
 #' (binomial) produce a family object. Also can be given without the parentheses
 #' i.e. BI. Family functions can take arguments, as in BI(mu.link=probit).
+#' The family must be one of the families of the gamlss.dist package. Its only
+#' arguments can be the link functions, given by name (mu.link, sigma.link, nu.link,
+#' tau.link).
 #' @param data a data frame containing the variables occurring in the formula. 
 #' If this is missing, the variables should be on the parent environment.
 #' @param method a character indicating the algorithm for GAMLSS. Can be either
@@ -88,13 +97,21 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   family <- gsub("right_parenthesis", ")", family, fixed = TRUE)
   family <- gsub("equal_symbol", "=", family, fixed = TRUE)
   family <- gsub("comma_symbol", ",", family, fixed = TRUE)
-  family <- gamlss.dist::as.family(eval(parse(text=family)))
+  family <- .gamlssFamily(family)
   
+  # the functions and operators that the client may use in the four model formulas
+  formula.functions <- c(.computingFunctions, "~", ":", "$", "I", "offset", "cbind",
+                         "pb", "pbo", "pbp", "pbc", "cy", "pbm", "pbz", "pvc", "cs", "scs", "ps",
+                         "ri", "pcat", "random", "re", "lo", "fp", "bfp", "pp",
+                         "pb.control", "pbo.control", "pbp.control", "pbc.control", "cy.control",
+                         "pbm.control", "pbz.control", "pvc.control", "cs.control")
+
   formula <- gsub("left_parenthesis", "(", formula, fixed = TRUE)
   formula <- gsub("right_parenthesis", ")", formula, fixed = TRUE)
   formula <- gsub("tilde_symbol", "~", formula, fixed = TRUE)
   formula <- gsub("equal_symbol", "=", formula, fixed = TRUE)
   formula <- gsub("comma_symbol", ",", formula, fixed = TRUE)
+  .checkPermittedCalls(formula, formula.functions, arg.name = "formula", must.be.formula = TRUE)
   formula <- stats::as.formula(formula)
   
   sigma.formula <- gsub("left_parenthesis", "(", sigma.formula, fixed = TRUE)
@@ -102,6 +119,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   sigma.formula <- gsub("tilde_symbol", "~", sigma.formula, fixed = TRUE)
   sigma.formula <- gsub("equal_symbol", "=", sigma.formula, fixed = TRUE)
   sigma.formula <- gsub("comma_symbol", ",", sigma.formula, fixed = TRUE)
+  .checkPermittedCalls(sigma.formula, formula.functions, arg.name = "sigma.formula", must.be.formula = TRUE)
   sigma.formula <- stats::as.formula(sigma.formula)
   
   nu.formula <- gsub("left_parenthesis", "(", nu.formula, fixed = TRUE)
@@ -109,6 +127,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   nu.formula <- gsub("tilde_symbol", "~", nu.formula, fixed = TRUE)
   nu.formula <- gsub("equal_symbol", "=", nu.formula, fixed = TRUE)
   nu.formula <- gsub("comma_symbol", ",", nu.formula, fixed = TRUE)
+  .checkPermittedCalls(nu.formula, formula.functions, arg.name = "nu.formula", must.be.formula = TRUE)
   nu.formula <- stats::as.formula(nu.formula)
   
   tau.formula <- gsub("left_parenthesis", "(", tau.formula, fixed = TRUE)
@@ -116,6 +135,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   tau.formula <- gsub("tilde_symbol", "~", tau.formula, fixed = TRUE)
   tau.formula <- gsub("equal_symbol", "=", tau.formula, fixed = TRUE)
   tau.formula <- gsub("comma_symbol", ",", tau.formula, fixed = TRUE)
+  .checkPermittedCalls(tau.formula, formula.functions, arg.name = "tau.formula", must.be.formula = TRUE)
   tau.formula <- stats::as.formula(tau.formula)
   
   c1 <- as.numeric(unlist(strsplit(control, split=",")))
@@ -218,4 +238,55 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   
   return(list(results = results, centiles = centiles_out))
   
+}
+
+#' Build a gamlss family from the text sent by the client
+#'
+#' Reads the name of the family and its link functions from the text, which is
+#' parsed but never evaluated, and calls the family function of gamlss.dist with
+#' those links.
+#'
+#' @param family A character string with a gamlss.dist family, with or without
+#' link arguments, e.g. "NO", "NO()" or "BI(mu.link=probit)".
+#' @return A gamlss.family object.
+#' @noRd
+.gamlssFamily <- function(family) {
+  link.args <- c("mu.link", "sigma.link", "nu.link", "tau.link")
+  permitted.links <- c("identity", "log", "logit", "probit", "cloglog", "cauchit", "inverse",
+                       "sqrt", "1/mu^2", "logshiftto1", "logshiftto2")
+
+  not.a.family <- paste0("The 'family' argument must be a gamlss.dist family, with or without ",
+                         "link arguments, e.g. 'NO', 'NO()' or 'BI(mu.link=probit)'")
+
+  expr <- tryCatch(parse(text = family, keep.source = FALSE), error = function(e) NULL)
+  if (length(expr) != 1) {
+    stop(not.a.family, call. = FALSE)
+  }
+  expr <- expr[[1]]
+  name <- if (is.call(expr)) expr[[1]] else expr
+  args <- if (is.call(expr)) as.list(expr)[-1] else list()
+
+  if (!is.symbol(name) || !(as.character(name) %in% getNamespaceExports("gamlss.dist"))) {
+    stop(not.a.family, call. = FALSE)
+  }
+  family.function <- getExportedValue("gamlss.dist", as.character(name))
+  # the families are the functions exported by gamlss.dist that only have link arguments
+  if (!is.function(family.function) || length(formals(family.function)) == 0 ||
+      !all(names(formals(family.function)) %in% link.args)) {
+    stop(not.a.family, call. = FALSE)
+  }
+
+  # the links as text, e.g. log or 1/mu^2
+  links <- vapply(seq_along(args), function(k) {
+    if (is.character(args[[k]])) args[[k]] else paste(deparse(args[[k]]), collapse = "")
+  }, character(1))
+  if (length(args) > 0 && (is.null(names(args)) || !all(names(args) %in% link.args) ||
+                           anyDuplicated(names(args)) > 0 ||
+                           !all(links %in% permitted.links))) {
+    stop("The 'family' argument can only set ", paste(link.args, collapse = ", "),
+         ", each one once and to one of these links: ", paste(permitted.links, collapse = ", "),
+         call. = FALSE)
+  }
+
+  do.call(family.function, stats::setNames(as.list(links), names(args)))
 }

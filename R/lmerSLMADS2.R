@@ -15,7 +15,8 @@
 #' of lmerSLMDS2 please see the extensive help for ds.lmerSLMA. Additional information
 #' about fitting lmes using the lmer engine can be obtained using R help for lmer and
 #' the lme4 package
-#' @param formula see help for ds.lmerSLMA
+#' @param formula see help for ds.lmerSLMA. The formula can use the formula operators, I and
+#' the usual functions that compute a value, such as log, exp, sqrt, round and factor.
 #' @param offset see help for ds.lmerSLMA
 #' @param weights see help for ds.lmerSLMA
 #' @param dataName see help for ds.lmerSLMA
@@ -59,6 +60,9 @@ lmerSLMADS2 <- function(formula, offset, weights, dataName, REML = TRUE,
    formula <- gsub("zzz", ")", formula, fixed = TRUE)
    formula <- gsub("ppp", "/", formula, fixed = TRUE)
    formula <- gsub("qqq", ":", formula, fixed = TRUE)
+   # the formula can only use the formula operators and functions that compute a value
+   .checkPermittedCalls(formula, c(.computingFunctions, "~", ":", "$", "I"),
+                        arg.name = "formula", must.be.formula = TRUE)
 
    formula2use <- stats::as.formula(formula, env = parent.frame())
    

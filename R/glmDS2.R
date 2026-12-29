@@ -12,6 +12,7 @@
 #' variables U on x, y and Z
 #' @param family a glm() family consistent with R syntax eg "gaussian", "poisson",
 #' "binomial"
+#' It must be "gaussian", "binomial" or "poisson".
 #' @param beta.vect a numeric vector created by the clientside function specifying the
 #' vector of regression coefficients at the current iteration
 #' @param offset an optional variable providing a regression offset
@@ -25,6 +26,10 @@
 #' @export
 #'
 glmDS2 <- function (formula, family, beta.vect, offset, weights, dataName) {
+  if(!is.character(family) || length(family) != 1 || !(family %in% c("gaussian", "binomial", "poisson"))){
+    stop("The 'family' argument must be 'gaussian', 'binomial' or 'poisson'", call. = FALSE)
+  }
+
   
   #############################################################
   #MODULE 1: CAPTURE THE nfilter SETTINGS
