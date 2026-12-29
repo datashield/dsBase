@@ -27,9 +27,9 @@ call.glmSLMADS1 <- function(family) {
 
 # context("glmSLMADS1::arg::family not permitted")
 test_that("glmSLMADS1 family not permitted", {
-    expect_error(call.glmSLMADS1("list"), "The 'family' argument is not one of the families of ds.glmSLMA")
-    expect_error(call.glmSLMADS1(c("gaussian", "poisson")), "The 'family' argument is not one of the families of ds.glmSLMA")
-    expect_error(call.glmSLMADS1(NULL), "The 'family' argument is not one of the families of ds.glmSLMA")
+    expect_error(call.glmSLMADS1("list"), "The 'family' argument must be one of: gaussian, binomial")
+    expect_error(call.glmSLMADS1(c("gaussian", "poisson")), "The 'family' argument must be one of: gaussian, binomial")
+    expect_error(call.glmSLMADS1(NULL), "The 'family' argument must be one of: gaussian, binomial")
 })
 
 # context("glmSLMADS1::arg::family permitted")

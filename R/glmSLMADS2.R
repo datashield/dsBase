@@ -7,7 +7,8 @@
 #' For more detailed information see help for ds.glmSLMA.
 #' @param formula a glm formula, specified in call to ds.glmSLMA
 #' @param family a glm family, specified in call to ds.glmSLMA
-#' It must be one of the families of ds.glmSLMA.
+#' It must be "gaussian", "binomial", "poisson", "Gamma", "inverse.gaussian", "quasi",
+#' "quasibinomial", "quasipoisson", "quasigamma.link_log" or "Gamma.link_log".
 #' @param offset a character string specifying a variable to be used as an offset.
 #' Specified in call to ds.glmSLMA.
 #' @param weights a character string specifying a variable to be used as regression weights.
@@ -25,11 +26,7 @@
 #' @author Paul Burton for DataSHIELD Development Team (14/7/20)
 #' @export
 glmSLMADS2 <- function(formula, family, offset, weights, newobj, dataName){
-  if(!is.character(family) || length(family) != 1 ||
-     !(family %in% c("gaussian", "binomial", "poisson", "Gamma", "inverse.gaussian", "quasi",
-                     "quasibinomial", "quasipoisson", "quasigamma.link_log", "Gamma.link_log"))){
-    stop("The 'family' argument is not one of the families of ds.glmSLMA", call. = FALSE)
-  }
+  .checkGlmSLMAFamily(family)
 
 
 #############################################################

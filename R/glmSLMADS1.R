@@ -7,7 +7,8 @@
 #' For more detailed information see help for ds.glmSLMA.
 #' @param formula a glm formula, specified in call to ds.glmSLMA
 #' @param family a glm family, specified in call to ds.glmSLMA
-#' It must be one of the families of ds.glmSLMA.
+#' It must be "gaussian", "binomial", "poisson", "Gamma", "inverse.gaussian", "quasi",
+#' "quasibinomial", "quasipoisson", "quasigamma.link_log" or "Gamma.link_log".
 #' @param offset a character string specifying a variable to be used as an offset.
 #' Specified in call to ds.glmSLMA.
 #' @param weights a character string specifying a variable to be used as regression weights.
@@ -21,11 +22,7 @@
 #' @export
 
 glmSLMADS1<- function(formula, family, weights, offset, data){
-  if(!is.character(family) || length(family) != 1 ||
-     !(family %in% c("gaussian", "binomial", "poisson", "Gamma", "inverse.gaussian", "quasi",
-                     "quasibinomial", "quasipoisson", "quasigamma.link_log", "Gamma.link_log"))){
-    stop("The 'family' argument is not one of the families of ds.glmSLMA", call. = FALSE)
-  }
+  .checkGlmSLMAFamily(family)
 
 
 errorMessage="No errors"
@@ -224,3 +221,21 @@ if(!is.null(offsetvar))
 }
 #AGGREGATE FUNCTION
 # glmSLMADS1
+
+#' Check the family of the glmSLMA functions
+#'
+#' Stops unless `family` is one of the families that glmSLMADS1, glmSLMADS2 and
+#' glmSLMADS.assign accept.
+#'
+#' @param family A character string with the family.
+#' @return No return value, called for side effects.
+#' @noRd
+.checkGlmSLMAFamily <- function(family) {
+  permitted <- c("gaussian", "binomial", "poisson", "Gamma", "inverse.gaussian", "quasi",
+                 "quasibinomial", "quasipoisson", "quasigamma.link_log", "Gamma.link_log")
+  if (!is.character(family) || length(family) != 1 || !(family %in% permitted)) {
+    stop("The 'family' argument must be one of: ", paste(permitted, collapse = ", "), call. = FALSE)
+  }
+
+  invisible()
+}
