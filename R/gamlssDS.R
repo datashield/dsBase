@@ -111,7 +111,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   formula <- gsub("tilde_symbol", "~", formula, fixed = TRUE)
   formula <- gsub("equal_symbol", "=", formula, fixed = TRUE)
   formula <- gsub("comma_symbol", ",", formula, fixed = TRUE)
-  .checkPermittedCalls(formula, formula.functions, arg.name = "formula")
+  .checkPermittedCalls(formula, formula.functions, arg.name = "formula", must.be.formula = TRUE)
   formula <- stats::as.formula(formula)
   
   sigma.formula <- gsub("left_parenthesis", "(", sigma.formula, fixed = TRUE)
@@ -119,7 +119,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   sigma.formula <- gsub("tilde_symbol", "~", sigma.formula, fixed = TRUE)
   sigma.formula <- gsub("equal_symbol", "=", sigma.formula, fixed = TRUE)
   sigma.formula <- gsub("comma_symbol", ",", sigma.formula, fixed = TRUE)
-  .checkPermittedCalls(sigma.formula, formula.functions, arg.name = "sigma.formula")
+  .checkPermittedCalls(sigma.formula, formula.functions, arg.name = "sigma.formula", must.be.formula = TRUE)
   sigma.formula <- stats::as.formula(sigma.formula)
   
   nu.formula <- gsub("left_parenthesis", "(", nu.formula, fixed = TRUE)
@@ -127,7 +127,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   nu.formula <- gsub("tilde_symbol", "~", nu.formula, fixed = TRUE)
   nu.formula <- gsub("equal_symbol", "=", nu.formula, fixed = TRUE)
   nu.formula <- gsub("comma_symbol", ",", nu.formula, fixed = TRUE)
-  .checkPermittedCalls(nu.formula, formula.functions, arg.name = "nu.formula")
+  .checkPermittedCalls(nu.formula, formula.functions, arg.name = "nu.formula", must.be.formula = TRUE)
   nu.formula <- stats::as.formula(nu.formula)
   
   tau.formula <- gsub("left_parenthesis", "(", tau.formula, fixed = TRUE)
@@ -135,7 +135,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   tau.formula <- gsub("tilde_symbol", "~", tau.formula, fixed = TRUE)
   tau.formula <- gsub("equal_symbol", "=", tau.formula, fixed = TRUE)
   tau.formula <- gsub("comma_symbol", ",", tau.formula, fixed = TRUE)
-  .checkPermittedCalls(tau.formula, formula.functions, arg.name = "tau.formula")
+  .checkPermittedCalls(tau.formula, formula.functions, arg.name = "tau.formula", must.be.formula = TRUE)
   tau.formula <- stats::as.formula(tau.formula)
   
   c1 <- as.numeric(unlist(strsplit(control, split=",")))

@@ -103,6 +103,12 @@ test_that("gamlssDS formula not a single expression", {
                  "The 'formula' argument must be a single valid R expression")
 })
 
+# context("gamlssDS::arg::formula not a formula")
+test_that("gamlssDS formula not a formula", {
+    expect_error(call.gamlssDS(formula = "e3_bw"), "The 'formula' argument must be a formula")
+    expect_error(call.gamlssDS(sigma.formula = "(e3_gac_None)"), "The 'sigma.formula' argument must be a formula")
+})
+
 # context("gamlssDS::arg::formula with smoothing terms")
 test_that("gamlssDS formula with smoothing terms", {
     res <- call.gamlssDS(formula = "e3_bw~cs(e3_gac_None,df=2)", sigma.formula = "~pb(e3_gac_None)")

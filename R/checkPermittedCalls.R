@@ -16,9 +16,11 @@
 #' the expression may refer to. Default NULL, which permits any name.
 #' @param arg.name A character string with the name of the argument that `text`
 #' comes from (used in error messages).
+#' @param must.be.formula If TRUE, the expression must be a formula. Default FALSE.
 #' @return No return value, called for side effects.
 #' @noRd
-.checkPermittedCalls <- function(text, permitted.functions, permitted.symbols = NULL, arg.name) {
+.checkPermittedCalls <- function(text, permitted.functions, permitted.symbols = NULL, arg.name,
+                                 must.be.formula = FALSE) {
   if (!is.character(text) || length(text) != 1) {
     stop("The '", arg.name, "' argument must be a single character string", call. = FALSE)
   }
@@ -57,6 +59,10 @@
     }
   }
   check(expr[[1]])
+
+  if (must.be.formula && !(is.call(expr[[1]]) && identical(expr[[1]][[1]], as.name("~")))) {
+    stop("The '", arg.name, "' argument must be a formula", call. = FALSE)
+  }
 
   invisible()
 }

@@ -57,6 +57,16 @@ test_that("checkPermittedCalls not a single expression", {
     expect_error(check(1), "The 'formula' argument must be a single character string")
 })
 
+# context("checkPermittedCalls::arg::not a formula")
+test_that("checkPermittedCalls not a formula", {
+    expect_silent(.checkPermittedCalls("y ~ x", "~", arg.name = "formula", must.be.formula = TRUE))
+    expect_silent(.checkPermittedCalls("~ x", "~", arg.name = "formula", must.be.formula = TRUE))
+    expect_error(.checkPermittedCalls("x", "~", arg.name = "formula", must.be.formula = TRUE),
+                 "The 'formula' argument must be a formula")
+    expect_error(.checkPermittedCalls("(y ~ x)", c("~", "("), arg.name = "formula", must.be.formula = TRUE),
+                 "The 'formula' argument must be a formula")
+})
+
 #
 # Done
 #
