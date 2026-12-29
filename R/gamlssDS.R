@@ -12,7 +12,7 @@
 #' @param formula a formula object, with the response on the left of an ~ operator, 
 #' and the terms, separated by + operators, on the right. Nonparametric smoothing
 #' terms are indicated by pb() for penalised beta splines, cs for smoothing splines, 
-#' lo for loess smooth terms and random or ra for random terms, 
+#' lo for loess smooth terms and random or re for random terms, 
 #' e.g. y~cs(x,df=5)+x1+x2*x3. 
 #' Only the formula operators, these smoothing terms and their control functions
 #' (pb, pbo, pbp, pbc, cy, pbm, pbz, pvc, cs, scs, ps, ri, pcat, random, re, lo, fp, bfp, pp)
