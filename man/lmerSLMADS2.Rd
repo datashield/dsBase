@@ -17,7 +17,8 @@ lmerSLMADS2(
 )
 }
 \arguments{
-\item{formula}{see help for ds.lmerSLMA}
+\item{formula}{see help for ds.lmerSLMA. Only the formula operators and the functions
+I, log, exp, sqrt, abs, scale and factor can be used in the formula.}
 
 \item{offset}{see help for ds.lmerSLMA}
 
