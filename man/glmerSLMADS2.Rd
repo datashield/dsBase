@@ -19,7 +19,8 @@ glmerSLMADS2(
 )
 }
 \arguments{
-\item{formula}{see help for ds.glmerSLMA}
+\item{formula}{see help for ds.glmerSLMA. Only the formula operators and the functions
+I, log, exp, sqrt, abs, scale and factor can be used in the formula.}
 
 \item{offset}{see help for ds.glmerSLMA}
 
@@ -27,7 +28,7 @@ glmerSLMADS2(
 
 \item{dataName}{see help for ds.glmerSLMA}
 
-\item{family}{see help for ds.glmerSLMA}
+\item{family}{see help for ds.glmerSLMA. It must be "binomial" or "poisson".}
 
 \item{control_type}{see help for ds.glmerSLMA}
 

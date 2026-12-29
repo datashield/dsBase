@@ -6,11 +6,12 @@
 #' glmerSLMADS.assign fits a generalized linear mixed effects model (glme) - e.g. a logistic or
 #' Poisson regression model including both fixed and random effects - on data
 #' from each single data source and saves the regression outcomes on the serverside.
-#' @param formula see help for ds.glmerSLMA
+#' @param formula see help for ds.glmerSLMA. Only the formula operators and the functions
+#' I, log, exp, sqrt, abs, scale and factor can be used in the formula.
 #' @param offset see help for ds.glmerSLMA
 #' @param weights see help for ds.glmerSLMA
 #' @param dataName see help for ds.glmerSLMA
-#' @param family see help for ds.glmerSLMA
+#' @param family see help for ds.glmerSLMA. It must be "binomial" or "poisson".
 #' @param control_type see help for ds.glmerSLMA
 #' @param control_value.transmit see help for argument <control_value> for
 #' function ds.glmerSLMA 
@@ -32,6 +33,10 @@
 #' @export
 glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
                 control_type=NULL, control_value.transmit=NULL, nAGQ=1L, verbose = 0, theta = NULL, fixef = NULL){
+  if(!is.character(family) || length(family) != 1 || !(family %in% c("binomial", "poisson"))){
+    stop("The 'family' argument must be 'binomial' or 'poisson'", call. = FALSE)
+  }
+
  
   errorMessage <- "No errors"
 
@@ -59,6 +64,10 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
    formula <- gsub("zzz", ")", formula, fixed = TRUE)
    formula <- gsub("ppp", "/", formula, fixed = TRUE)
    formula <- gsub("qqq", ":", formula, fixed = TRUE)
+   # the formula can only use the formula operators and these functions
+   .checkPermittedCalls(formula, c("~", "+", "-", "*", "/", ":", "^", "(", "|", "||", "$",
+                                   "I", "log", "exp", "sqrt", "abs", "scale", "factor"),
+                        arg.name = "formula", must.be.formula = TRUE)
    formula <- stats::as.formula(formula)
   
    
