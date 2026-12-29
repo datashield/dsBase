@@ -17,6 +17,7 @@ set.standard.disclosure.settings()
 load(file = 'data_files/CNSIM/CNSIM1.rda')
 D <- study1
 D$group <- rep(1:10, length.out = nrow(D))
+D$weight <- rep(1, nrow(D))
 
 # the encoding that ds.lmerSLMA applies to the formula
 encode.formula <- function(formula) {
@@ -57,6 +58,14 @@ test_that("lmerSLMADS.assign formula permitted", {
     expect_true("lmerMod" %in% class(res))
 
     res <- call.lmerSLMADS.assign("LAB_TSC ~ log(LAB_HDL) + (1 | group)")
+
+    expect_true("lmerMod" %in% class(res))
+})
+
+# context("lmerSLMADS.assign::arg::weights")
+test_that("lmerSLMADS.assign weights", {
+    res <- suppressWarnings(suppressMessages(
+        lmerSLMADS.assign(encode.formula("LAB_TSC ~ LAB_HDL + (1 | group)"), NULL, "D$weight", "D", TRUE, NULL, NULL, NULL, 0)))
 
     expect_true("lmerMod" %in% class(res))
 })
