@@ -100,7 +100,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   family <- .gamlssFamily(family)
   
   # the functions and operators that the client may use in the four model formulas
-  formula.functions <- c(.computingFunctions, "~", ":", "$", "%in%", "I", "offset", "poly", "cbind",
+  formula.functions <- c(.computingFunctions, "~", ":", "$", "I", "offset", "cbind",
                          "pb", "pbo", "pbp", "pbc", "cy", "pbm", "pbz", "pvc", "cs", "scs", "ps",
                          "ri", "pcat", "random", "re", "lo", "fp", "bfp", "pp",
                          "pb.control", "pbo.control", "pbp.control", "pbc.control", "cy.control",

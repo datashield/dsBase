@@ -72,7 +72,10 @@ test_that("checkPermittedCalls computing functions", {
     # bs and ns are in the splines package, which is not attached here
     expect_true(all(vapply(setdiff(.computingFunctions, c("bs", "ns")), exists, logical(1), mode = "function")))
     expect_true(all(c("bs", "ns") %in% getNamespaceExports("splines")))
+    expect_equal(anyDuplicated(.computingFunctions), 0)
     expect_silent(.checkPermittedCalls("ifelse(x > 1 & !is.na(x), round(log10(x), 2), mean(x))",
+                                       .computingFunctions, arg.name = "post"))
+    expect_silent(.checkPermittedCalls("relevel(cut(rev(x), quantile(x)), 2)",
                                        .computingFunctions, arg.name = "post"))
 })
 

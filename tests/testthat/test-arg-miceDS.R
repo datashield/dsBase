@@ -42,12 +42,12 @@ call.miceDS <- function(rule) {
 
 # context("miceDS::arg::post function not permitted")
 test_that("miceDS post function not permitted", {
-    expect_error(call.miceDS("imp[[j]][,i] <- rev(imp[[j]][,i])"),
-                 "The 'post' argument calls a function that is not permitted: rev")
-    expect_error(call.miceDS("imp[[j]][,i] <- base::rev(imp[[j]][,i])"),
-                 "The 'post' argument calls a function that is not permitted: base::rev")
-    expect_error(call.miceDS("rev(imp)"),
-                 "The 'post' argument calls a function that is not permitted: rev")
+    expect_error(call.miceDS("imp[[j]][,i] <- nchar(imp[[j]][,i])"),
+                 "The 'post' argument calls a function that is not permitted: nchar")
+    expect_error(call.miceDS("imp[[j]][,i] <- base::nchar(imp[[j]][,i])"),
+                 "The 'post' argument calls a function that is not permitted: base::nchar")
+    expect_error(call.miceDS("nchar(imp)"),
+                 "The 'post' argument calls a function that is not permitted: nchar")
 })
 
 # context("miceDS::arg::post object not permitted")

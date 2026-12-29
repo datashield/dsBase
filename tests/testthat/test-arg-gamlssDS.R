@@ -79,20 +79,20 @@ test_that("gamlssDS family with links", {
 
 # context("gamlssDS::arg::formula function not permitted")
 test_that("gamlssDS formula function not permitted", {
-    expect_error(call.gamlssDS(formula = "e3_bw~rev(e3_gac_None)"),
-                 "The 'formula' argument calls a function that is not permitted: rev")
-    expect_error(call.gamlssDS(formula = "e3_bw~pb(rev(e3_gac_None))"),
-                 "The 'formula' argument calls a function that is not permitted: rev")
-    expect_error(call.gamlssDS(formula = "e3_bw~base::rev(e3_gac_None)"),
-                 "The 'formula' argument calls a function that is not permitted: base::rev")
-    expect_error(call.gamlssDS(formula = "(rev(e3_gac_None))"),
-                 "The 'formula' argument calls a function that is not permitted: rev")
-    expect_error(call.gamlssDS(sigma.formula = "~rev(e3_gac_None)"),
-                 "The 'sigma.formula' argument calls a function that is not permitted: rev")
-    expect_error(call.gamlssDS(nu.formula = "~rev(e3_gac_None)"),
-                 "The 'nu.formula' argument calls a function that is not permitted: rev")
-    expect_error(call.gamlssDS(tau.formula = "~rev(e3_gac_None)"),
-                 "The 'tau.formula' argument calls a function that is not permitted: rev")
+    expect_error(call.gamlssDS(formula = "e3_bw~nchar(e3_gac_None)"),
+                 "The 'formula' argument calls a function that is not permitted: nchar")
+    expect_error(call.gamlssDS(formula = "e3_bw~pb(nchar(e3_gac_None))"),
+                 "The 'formula' argument calls a function that is not permitted: nchar")
+    expect_error(call.gamlssDS(formula = "e3_bw~base::nchar(e3_gac_None)"),
+                 "The 'formula' argument calls a function that is not permitted: base::nchar")
+    expect_error(call.gamlssDS(formula = "(nchar(e3_gac_None))"),
+                 "The 'formula' argument calls a function that is not permitted: nchar")
+    expect_error(call.gamlssDS(sigma.formula = "~nchar(e3_gac_None)"),
+                 "The 'sigma.formula' argument calls a function that is not permitted: nchar")
+    expect_error(call.gamlssDS(nu.formula = "~nchar(e3_gac_None)"),
+                 "The 'nu.formula' argument calls a function that is not permitted: nchar")
+    expect_error(call.gamlssDS(tau.formula = "~nchar(e3_gac_None)"),
+                 "The 'tau.formula' argument calls a function that is not permitted: nchar")
 })
 
 # context("gamlssDS::arg::formula not a single expression")

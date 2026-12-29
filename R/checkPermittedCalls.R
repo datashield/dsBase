@@ -70,17 +70,29 @@
 # Operators and functions that only compute a value from their arguments. Every function that
 # uses .checkPermittedCalls permits these, plus the few that it needs itself.
 .computingFunctions <- c(
+  # operators
   "(", "+", "-", "*", "/", "^", "%%", "%/%",
-  "==", "!=", "<", ">", "<=", ">=", "&", "&&", "|", "||", "!",
+  "==", "!=", "<", ">", "<=", ">=", "&", "&&", "|", "||", "!", "xor", "%in%",
+  # mathematical functions
   "abs", "sign", "sqrt", "exp", "expm1", "log", "log2", "log10", "log1p",
   "floor", "ceiling", "trunc", "round", "signif",
   "sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh", "asinh", "acosh", "atanh",
   "sinpi", "cospi", "tanpi",
   "gamma", "lgamma", "digamma", "trigamma", "cumsum", "cumprod", "cummax", "cummin",
-  "pnorm", "qnorm", "plogis", "qlogis",
+  # distributions
+  "dnorm", "pnorm", "qnorm", "dlogis", "plogis", "qlogis", "dt", "pt", "qt",
+  "dchisq", "pchisq", "qchisq", "dbinom", "pbinom", "qbinom", "dpois", "ppois", "qpois",
+  # summaries
   "min", "max", "range", "sum", "prod", "mean", "median", "sd", "var", "any", "all",
-  "pmin", "pmax", "ifelse", "is.na", "c",
-  "as.numeric", "as.integer", "as.logical", "as.factor", "factor", "cut", "scale",
+  "quantile", "IQR", "mad", "weighted.mean", "rowSums", "rowMeans", "length", "NROW",
+  # element by element, order and position
+  "pmin", "pmax", "ifelse", "replace", "is.na", "is.nan", "is.finite", "is.infinite",
+  "complete.cases", "c",
+  "order", "sort", "rev", "diff", "unique", "which", "which.min", "which.max",
+  # types and factors
+  "as.numeric", "as.integer", "as.logical", "as.character", "as.factor", "as.ordered",
+  "factor", "ordered", "levels", "nlevels", "droplevels", "relevel", "interaction",
+  "cut", "scale", "poly",
   # the regression splines of the splines package: they can only be called on a server where
   # that package is attached, because dsBase does not import them
   "bs", "ns"

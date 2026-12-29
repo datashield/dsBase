@@ -52,7 +52,7 @@ lmerSLMADS.assign <- function(formula, offset, weights, dataName, REML = TRUE,
    formula <- gsub("ppp", "/", formula, fixed = TRUE)
    formula <- gsub("qqq", ":", formula, fixed = TRUE)
    # the formula can only use the formula operators and functions that compute a value
-   .checkPermittedCalls(formula, c(.computingFunctions, "~", ":", "$", "%in%", "I"),
+   .checkPermittedCalls(formula, c(.computingFunctions, "~", ":", "$", "I"),
                         arg.name = "formula", must.be.formula = TRUE)
 
    formula2use <- stats::as.formula(formula, env = parent.frame())

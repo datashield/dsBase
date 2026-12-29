@@ -41,10 +41,10 @@ call.glmerSLMADS2 <- function(formula, family = "binomial") {
 
 # context("glmerSLMADS2::arg::formula function not permitted")
 test_that("glmerSLMADS2 formula function not permitted", {
-    expect_error(call.glmerSLMADS2("BIN ~ rev(LAB_HDL) + (1 | group)"),
-                 "The 'formula' argument calls a function that is not permitted: rev")
-    expect_error(call.glmerSLMADS2("BIN ~ LAB_HDL + (1 | rev(group))"),
-                 "The 'formula' argument calls a function that is not permitted: rev")
+    expect_error(call.glmerSLMADS2("BIN ~ nchar(LAB_HDL) + (1 | group)"),
+                 "The 'formula' argument calls a function that is not permitted: nchar")
+    expect_error(call.glmerSLMADS2("BIN ~ LAB_HDL + (1 | nchar(group))"),
+                 "The 'formula' argument calls a function that is not permitted: nchar")
 })
 
 # context("glmerSLMADS2::arg::family not permitted")

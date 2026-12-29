@@ -39,10 +39,10 @@ call.lmerSLMADS2 <- function(formula) {
 
 # context("lmerSLMADS2::arg::formula function not permitted")
 test_that("lmerSLMADS2 formula function not permitted", {
-    expect_error(call.lmerSLMADS2("LAB_TSC ~ rev(LAB_HDL) + (1 | group)"),
-                 "The 'formula' argument calls a function that is not permitted: rev")
-    expect_error(call.lmerSLMADS2("LAB_TSC ~ LAB_HDL + (1 | rev(group))"),
-                 "The 'formula' argument calls a function that is not permitted: rev")
+    expect_error(call.lmerSLMADS2("LAB_TSC ~ nchar(LAB_HDL) + (1 | group)"),
+                 "The 'formula' argument calls a function that is not permitted: nchar")
+    expect_error(call.lmerSLMADS2("LAB_TSC ~ LAB_HDL + (1 | nchar(group))"),
+                 "The 'formula' argument calls a function that is not permitted: nchar")
 })
 
 # context("lmerSLMADS2::arg::formula not a formula")
