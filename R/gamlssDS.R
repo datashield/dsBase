@@ -14,10 +14,12 @@
 #' terms are indicated by pb() for penalised beta splines, cs for smoothing splines, 
 #' lo for loess smooth terms and random or re for random terms, 
 #' e.g. y~cs(x,df=5)+x1+x2*x3. 
-#' Only the formula operators, these smoothing terms and their control functions
-#' (pb, pbo, pbp, pbc, cy, pbm, pbz, pvc, cs, scs, ps, ri, pcat, random, re, lo, fp, bfp, pp)
-#' and the functions I, log, exp, sqrt, abs, scale, offset, factor, poly, cbind and c can
-#' be used in this and in the other three formulas. Any other function is rejected.
+#' This and the other three formulas can use the formula operators, these smoothing terms
+#' and their control functions (pb, pbo, pbp, pbc, cy, pbm, pbz, pvc, cs, scs, ps, ri, pcat,
+#' random, re, lo, fp, bfp, pp), I, offset, poly, cbind, and the usual functions that compute
+#' a value: arithmetic, comparisons, mathematical functions such as log, exp, sqrt and round,
+#' summaries such as mean, min and max, ifelse, and conversions such as as.numeric and factor.
+#' Any other function is rejected.
 #' @param sigma.formula a formula object for fitting a model to the sigma parameter,
 #' as in the formula above, e.g. sigma.formula=~cs(x,df=5).
 #' @param nu.formula a formula object for fitting a model to the nu parameter, 
@@ -98,9 +100,7 @@ gamlssDS <- function(formula=formula, sigma.formula=sigma.formula, nu.formula=nu
   family <- .gamlssFamily(family)
   
   # the functions and operators that the client may use in the four model formulas
-  formula.functions <- c("~", "+", "-", "*", "/", ":", "^", "(", "|", "$", "%in%",
-                         "I", "log", "exp", "sqrt", "abs", "scale", "offset", "factor", "poly",
-                         "cbind", "c",
+  formula.functions <- c(.computingFunctions, "~", ":", "$", "%in%", "I", "offset", "poly", "cbind",
                          "pb", "pbo", "pbp", "pbc", "cy", "pbm", "pbz", "pvc", "cs", "scs", "ps",
                          "ri", "pcat", "random", "re", "lo", "fp", "bfp", "pp",
                          "pb.control", "pbo.control", "pbp.control", "pbc.control", "cy.control",

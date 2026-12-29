@@ -14,8 +14,8 @@
 #' as the user is concerned is just a standard R environment, the user can choose to use
 #' any approach to meta-analysis they choose. Additional information about fitting 
 #' glmes using the glmer engine can be obtained using R help for glmer and the lme4 package
-#' @param formula see help for ds.glmerSLMA. Only the formula operators and the functions
-#' I, log, exp, sqrt, abs, scale and factor can be used in the formula.
+#' @param formula see help for ds.glmerSLMA. The formula can use the formula operators, I and
+#' the usual functions that compute a value, such as log, exp, sqrt, round and factor.
 #' @param offset see help for ds.glmerSLMA
 #' @param weights see help for ds.glmerSLMA
 #' @param dataName see help for ds.glmerSLMA
@@ -71,9 +71,8 @@ glmerSLMADS2 <- function(formula, offset, weights, dataName, family,
    formula <- gsub("zzz", ")", formula, fixed = TRUE)
    formula <- gsub("ppp", "/", formula, fixed = TRUE)
    formula <- gsub("qqq", ":", formula, fixed = TRUE)
-   # the formula can only use the formula operators and these functions
-   .checkPermittedCalls(formula, c("~", "+", "-", "*", "/", ":", "^", "(", "|", "||", "$",
-                                   "I", "log", "exp", "sqrt", "abs", "scale", "factor"),
+   # the formula can only use the formula operators and functions that compute a value
+   .checkPermittedCalls(formula, c(.computingFunctions, "~", ":", "$", "%in%", "I"),
                         arg.name = "formula", must.be.formula = TRUE)
    formula <- stats::as.formula(formula)
   

@@ -59,6 +59,10 @@ test_that("lmerSLMADS2 formula permitted", {
     res <- call.lmerSLMADS2("LAB_TSC ~ log(LAB_HDL) + (1 | group)")
 
     expect_true("summary.merMod" %in% class(res))
+
+    res <- call.lmerSLMADS2("LAB_TSC ~ log10(LAB_HDL) + (1 | group)")
+
+    expect_true("summary.merMod" %in% class(res))
 })
 
 #

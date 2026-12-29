@@ -119,6 +119,10 @@ test_that("gamlssDS formula with smoothing terms", {
 
     expect_equal(class(res$results), c("gamlss", "gam", "glm", "lm"))
 
+    res <- call.gamlssDS(formula = "e3_bw~log10(e3_gac_None)+I(e3_gac_None>40)")
+
+    expect_equal(class(res$results), c("gamlss", "gam", "glm", "lm"))
+
     res <- call.gamlssDS(formula = "e3_bw~scale(e3_gac_None)+bfp(e3_gac_None,c(1,2))")
 
     expect_equal(class(res$results), c("gamlss", "gam", "glm", "lm"))

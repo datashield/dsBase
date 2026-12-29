@@ -76,6 +76,11 @@ test_that("miceDS post permitted", {
     expect_gt(length(res$imputed), 0)
     expect_true(all(res$imputed >= 5 & res$imputed <= 6))
 
+    res <- suppressWarnings(call.miceDS("imp[[j]][,i] <- abs(imp[[j]][,i]) %/% 1"))
+
+    expect_gt(length(res$imputed), 0)
+    expect_true(all(res$imputed == floor(res$imputed)))
+
     res <- suppressWarnings(call.miceDS("imp[[j]][,i] = floor(pmax(imp[[j]][,i], 5))"))
 
     expect_gt(length(res$imputed), 0)

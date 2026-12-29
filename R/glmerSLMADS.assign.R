@@ -6,8 +6,8 @@
 #' glmerSLMADS.assign fits a generalized linear mixed effects model (glme) - e.g. a logistic or
 #' Poisson regression model including both fixed and random effects - on data
 #' from each single data source and saves the regression outcomes on the serverside.
-#' @param formula see help for ds.glmerSLMA. Only the formula operators and the functions
-#' I, log, exp, sqrt, abs, scale and factor can be used in the formula.
+#' @param formula see help for ds.glmerSLMA. The formula can use the formula operators, I and
+#' the usual functions that compute a value, such as log, exp, sqrt, round and factor.
 #' @param offset see help for ds.glmerSLMA
 #' @param weights see help for ds.glmerSLMA
 #' @param dataName see help for ds.glmerSLMA
@@ -64,9 +64,8 @@ glmerSLMADS.assign <- function(formula, offset, weights, dataName, family,
    formula <- gsub("zzz", ")", formula, fixed = TRUE)
    formula <- gsub("ppp", "/", formula, fixed = TRUE)
    formula <- gsub("qqq", ":", formula, fixed = TRUE)
-   # the formula can only use the formula operators and these functions
-   .checkPermittedCalls(formula, c("~", "+", "-", "*", "/", ":", "^", "(", "|", "||", "$",
-                                   "I", "log", "exp", "sqrt", "abs", "scale", "factor"),
+   # the formula can only use the formula operators and functions that compute a value
+   .checkPermittedCalls(formula, c(.computingFunctions, "~", ":", "$", "%in%", "I"),
                         arg.name = "formula", must.be.formula = TRUE)
    formula <- stats::as.formula(formula)
   

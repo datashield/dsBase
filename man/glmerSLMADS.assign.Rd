@@ -19,8 +19,8 @@ glmerSLMADS.assign(
 )
 }
 \arguments{
-\item{formula}{see help for ds.glmerSLMA. Only the formula operators and the functions
-I, log, exp, sqrt, abs, scale and factor can be used in the formula.}
+\item{formula}{see help for ds.glmerSLMA. The formula can use the formula operators, I and
+the usual functions that compute a value, such as log, exp, sqrt, round and factor.}
 
 \item{offset}{see help for ds.glmerSLMA}
 

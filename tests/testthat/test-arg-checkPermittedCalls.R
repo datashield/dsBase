@@ -67,6 +67,13 @@ test_that("checkPermittedCalls not a formula", {
                  "The 'formula' argument must be a formula")
 })
 
+# context("checkPermittedCalls::arg::computing functions")
+test_that("checkPermittedCalls computing functions", {
+    expect_true(all(vapply(.computingFunctions, exists, logical(1), mode = "function")))
+    expect_silent(.checkPermittedCalls("ifelse(x > 1 & !is.na(x), round(log10(x), 2), mean(x))",
+                                       .computingFunctions, arg.name = "post"))
+})
+
 #
 # Done
 #
