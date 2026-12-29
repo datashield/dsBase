@@ -11,7 +11,8 @@ glmDS1(formula, family, weights, offset, data)
 variables U on x,y and Z}
 
 \item{family}{a glm() family consistent with R syntax eg "gaussian", "poisson",
-"binomial"}
+"binomial"
+It must be "gaussian", "binomial" or "poisson".}
 
 \item{weights}{an optional variable providing regression weights}
 
