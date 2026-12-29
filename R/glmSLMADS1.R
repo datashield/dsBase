@@ -21,10 +21,9 @@
 #' @export
 
 glmSLMADS1<- function(formula, family, weights, offset, data){
-  # the families that ds.glmSLMA can send
-  families <- c("gaussian", "binomial", "poisson", "Gamma", "inverse.gaussian", "quasi",
-                "quasibinomial", "quasipoisson", "quasigamma.link_log", "Gamma.link_log")
-  if(!is.character(family) || length(family) != 1 || !(family %in% families)){
+  if(!is.character(family) || length(family) != 1 ||
+     !(family %in% c("gaussian", "binomial", "poisson", "Gamma", "inverse.gaussian", "quasi",
+                     "quasibinomial", "quasipoisson", "quasigamma.link_log", "Gamma.link_log"))){
     stop("The 'family' argument is not one of the families of ds.glmSLMA", call. = FALSE)
   }
 
